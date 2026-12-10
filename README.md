@@ -5,13 +5,14 @@ Windows 桌面工具。使用 CnOCR 识别奇波名称和挑战界面，自动�
 ## 安装与启动
 
 1. 在 GitHub 仓库页面选择 **Code → Download ZIP**，下载后解压。
-2. 安装 Python 3.11。在解压后的项目目录打开终端，安装依赖。
+2. 安装 Python 3.11。在解压后的项目目录双击 **setup.bat**。脚本会创建项目专用的 `.venv`，并直接执行 `pip install "cnocr[ort-gpu]"`，同时安装 `requirements.txt` 中的项目依赖。安装使用 pip 的默认包源；安装结束后按任意键关闭窗口。
 
    ```powershell
-   py -3 -m pip install -r requirements.txt
+   py -3 -m venv .venv
+   .venv\Scripts\python.exe -m pip install "cnocr[ort-gpu]" -r requirements.txt
    ```
 
-3. 双击 `run.bat`，或在同一目录运行 `py -3 app.py`。
+3. 双击 `run.bat`，或在同一目录运行 `.venv\Scripts\python.exe app.py`。如果已执行 `setup.bat`，`run.bat` 会自动使用 `.venv` 中的 Python。
 4. 打开游戏，使用 **16:9 的窗口模式或无边框窗口模式**，如 1920×1080 或 1280×720。主界面点击 **刷新**，在 **游戏进程 / 窗口** 中选中游戏。
 
 ## 首次使用

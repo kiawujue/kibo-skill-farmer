@@ -1,5 +1,6 @@
 import unittest
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import task_manager
 
@@ -35,6 +36,90 @@ class TaskManagerHotkeyTests(unittest.TestCase):
         self.assertEqual(calls[0], 'stop')
         self.assertIn('强制停止', calls[1])
         self.assertTrue(manager._forced_stop_requested)
+
+    def test_initialize_confirmation_can_clear_local_progress(self):
+        manager = object.__new__(task_manager.TaskManager)
+        manager.root = object()
+        manager.selected_window = lambda: (123, 'Test game')
+        manager.settings = {
+            'debug': False,
+            'page_switch_delay': 1,
+            'init_page_turn_interval': 1,
+            'scroll_delay': 1,
+            'window_activation_delay': 1,
+            'activation_retry_interval': 1,
+            'activation_timeout': 1,
+            'initial_delay': 1,
+        }
+        manager.progress = {'旧奇波': 50}
+        manager.loaded_ok = True
+        manager.refresh_tasks = lambda: None
+        manager.status_var = SimpleNamespace(set=lambda _status: None)
+        manager._set_running = lambda *_args: None
+
+        with (
+            patch.object(task_manager.select_pets, 'load_config', return_value=('Test game', (1920, 1080), {})),
+            patch.object(task_manager.messagebox, 'askyesno', return_value=True),
+            patch.object(task_manager.select_pets, 'save_progress') as save_progress,
+            patch.object(task_manager.subprocess, 'Popen'),
+            patch.object(task_manager.threading, 'Thread'),
+        ):
+            manager.messages = None
+            manager.initialize()
+
+        self.assertEqual(manager.progress, {})
+        save_progress.assert_called_once_with(task_manager.PROGRESS_PATH, {})
+
+    def test_initialize_confirmation_can_keep_local_progress(self):
+        manager = object.__new__(task_manager.TaskManager)
+        manager.root = object()
+        manager.selected_window = lambda: (123, 'Test game')
+        manager.settings = {
+            'debug': False,
+            'page_switch_delay': 1,
+            'init_page_turn_interval': 1,
+            'scroll_delay': 1,
+            'window_activation_delay': 1,
+            'activation_retry_interval': 1,
+            'activation_timeout': 1,
+            'initial_delay': 1,
+        }
+        manager.progress = {'旧奇波': 50}
+        manager.loaded_ok = True
+        manager.refresh_tasks = lambda: None
+        manager.status_var = SimpleNamespace(set=lambda _status: None)
+        manager._set_running = lambda *_args: None
+
+        with (
+            patch.object(task_manager.select_pets, 'load_config', return_value=('Test game', (1920, 1080), {})),
+            patch.object(task_manager.messagebox, 'askyesno', return_value=False),
+            patch.object(task_manager.select_pets, 'save_progress') as save_progress,
+            patch.object(task_manager.subprocess, 'Popen'),
+            patch.object(task_manager.threading, 'Thread'),
+        ):
+            manager.initialize()
+
+        self.assertEqual(manager.progress, {'旧奇波': 50})
+        save_progress.assert_not_called()
+
+    def test_initialize_keeps_progress_when_clearing_file_fails(self):
+        manager = object.__new__(task_manager.TaskManager)
+        manager.root = object()
+        manager.selected_window = lambda: (123, 'Test game')
+        manager.settings = {'debug': False}
+        manager.progress = {'旧奇波': 50}
+        manager.refresh_tasks = lambda: None
+
+        with (
+            patch.object(task_manager.select_pets, 'load_config', return_value=('Test game', (1920, 1080), {})),
+            patch.object(task_manager.messagebox, 'askyesno', return_value=True),
+            patch.object(task_manager.select_pets, 'save_progress', side_effect=OSError('磁盘只读')),
+            patch.object(task_manager.messagebox, 'showerror') as showerror,
+        ):
+            manager.initialize()
+
+        self.assertEqual(manager.progress, {'旧奇波': 50})
+        showerror.assert_called_once()
 
 
 if __name__ == '__main__':

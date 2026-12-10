@@ -815,6 +815,21 @@ class TaskManager:
             title, size, _regions = select_pets.load_config(calibration.CONFIG_PATH)
             if title != selected[1]:
                 raise ValueError(f'区域标定窗口「{title}」与当前选择「{selected[1]}」不一致。')
+            if messagebox.askyesno(
+                    '删除本机任务进度',
+                    '是否删除本机奇波任务进度数据？\n\n'
+                    '首次启动建议选择“是”。删除后，现有奇波名称和进度将被清空，'
+                    '初始化导入的新数据会从 0 开始。',
+                    parent=self.root):
+                try:
+                    select_pets.save_progress(PROGRESS_PATH, {})
+                except (OSError, ValueError, TypeError) as error:
+                    messagebox.showerror('删除任务进度失败', str(error), parent=self.root)
+                    return
+                self.progress = {}
+                self.loaded_ok = True
+                self.refresh_tasks()
+                self.status_var.set('已清空本机奇波任务进度，准备初始化…')
             self.messages = queue.Queue()
             if self.settings['debug']:
                 INITIALIZATION_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
