@@ -16,8 +16,6 @@ def main() -> None:
     calibration.enable_dpi_awareness()
     root = tk.Tk()
     TaskManager(root)
-    # Makes it immediately apparent that the current source entry point was started.
-    root.title('自动刷奇波特技')
     print(f'启动入口: {Path(__file__).resolve()} | 构建: {APP_BUILD}', flush=True)
     root.mainloop()
 
