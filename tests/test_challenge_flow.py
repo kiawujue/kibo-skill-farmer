@@ -16,7 +16,11 @@ class ChallengeFlowTests(unittest.TestCase):
         self.game.progress = {'甲甲甲': 49, '乙乙乙': 48}
 
     @patch('select_pets.time.sleep')
+<<<<<<< HEAD
     def test_selects_slot_before_page_switch_then_clicks_pet(self, sleep):
+=======
+    def test_selection_delay_waits_after_page_switch_before_clicking_slot(self, sleep):
+>>>>>>> 2df27061d7a68024a7afcbfb61355d2050ae47a2
         game = Mock()
         game.center.side_effect = lambda region: region
         game.size = (1920, 1080)
@@ -28,8 +32,13 @@ class ChallengeFlowTests(unittest.TestCase):
         self.assertEqual(sleep.call_args_list, [call(0.4)])
         game.click.assert_has_calls([call('slot_1'), call((10, 20)), call('start_challenge')])
         self.assertLess(
+<<<<<<< HEAD
             game.mock_calls.index(call.click('slot_1')),
             game.mock_calls.index(call.switch_to_page(4, 0.25)),
+=======
+            game.mock_calls.index(call.switch_to_page(4, 0.25)),
+            game.mock_calls.index(call.click('slot_1')),
+>>>>>>> 2df27061d7a68024a7afcbfb61355d2050ae47a2
         )
 
     @patch('select_pets.time.sleep')

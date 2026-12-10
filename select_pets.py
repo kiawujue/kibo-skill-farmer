@@ -420,6 +420,7 @@ def select_initialized_team(game, records, progress, chosen_names, delay, select
                             coordinate_size=None):
     for slot, name in enumerate(chosen_names, start=1):
         record = next(record for record in records if normalize(record['name']) == name)
+<<<<<<< HEAD
         # Enter slot replacement mode before changing pages. The slot may
         # already contain a pet (including one whose task has just completed);
         # selecting the new pet should replace it directly.
@@ -427,6 +428,12 @@ def select_initialized_team(game, records, progress, chosen_names, delay, select
         game.switch_to_page(record['page'], delay)
         if selection_delay:
             time.sleep(selection_delay)
+=======
+        game.switch_to_page(record['page'], delay)
+        if selection_delay:
+            time.sleep(selection_delay)
+        game.click(game.center(f'slot_{slot}'))
+>>>>>>> 2df27061d7a68024a7afcbfb61355d2050ae47a2
         if record.get('viewport') == 'bottom':
             game.scroll(-1)
         point = (record['x'], record['y'])
