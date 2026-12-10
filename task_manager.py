@@ -315,6 +315,8 @@ class TaskManager:
         )
         challenge_fields = (
             ('entry_delay', '入场等待', '识别关闭提示并按下 W 后，首次按 Shift 前等待'),
+            ('forward_duration', '前进时长', '识别到入场提示后按住 W 的时长'),
+            ('selection_delay', '选择延迟', '切换到宠物所在小屋栏后，点击对应槽位前等待'),
             ('slot_switch_delay', '切换等待', '按 2 或 3 后等待'),
             ('q_press_duration', 'Q 短按时间', '循环按 Q 时每次按住的时间，建议 0.2 秒'),
         )
