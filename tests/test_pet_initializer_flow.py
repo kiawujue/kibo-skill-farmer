@@ -55,11 +55,10 @@ class PetInitializerFlowTests(unittest.TestCase):
                 patch.object(pet_initializer, 'read_page_number', side_effect=lambda *_: next(page_reader)),
                 patch.object(select_pets, 'read_pets', side_effect=read_region),
                 patch.object(select_pets, 'client_to_screen', side_effect=lambda _hwnd, point: point),
-                patch.object(pet_initializer.pag, 'moveTo', side_effect=lambda *a, **kw: (move_calls.append((a, kw)), cursor.update(position=a))),
-                patch.object(pet_initializer.pag, 'position', side_effect=lambda: cursor['position']),
-                patch.object(pet_initializer.pag, 'size', return_value=self.size),
-                patch.object(pet_initializer.pag, 'scroll', side_effect=lambda value: scroll_calls.append(value)),
-                patch.object(pet_initializer.pag, 'click', side_effect=lambda **kw: click_calls.append((cursor['position'], kw))),
+                patch.object(pet_initializer.pyinput, 'moveTo', side_effect=lambda *a, **kw: (move_calls.append((a, kw)), cursor.update(position=a))),
+                patch.object(pet_initializer.pyinput, 'position', side_effect=lambda: cursor['position']),
+                patch.object(pet_initializer.pyinput, 'scroll', side_effect=scroll_calls.append),
+                patch.object(pet_initializer.pyinput, 'click', side_effect=lambda *point, **kw: click_calls.append((point, kw))),
                 patch.object(select_pets, 'load_progress', return_value={}),
                 patch.object(select_pets, 'save_progress') as save_progress,
                 patch.object(pet_initializer, 'save_index') as save_index,
@@ -84,13 +83,13 @@ class PetInitializerFlowTests(unittest.TestCase):
         self.assertEqual([(r['page'], r['viewport'], r['name']) for r in records], [
             (1, 'top', '上方宠物'), (1, 'bottom', '下方宠物'),
         ])
-        self.assertEqual(scrolls, [-800])
+        self.assertEqual(scrolls, [-10])
         self.assertEqual(waits_before_ocr, [1.1, 1.7, 0.2])
         self.assertEqual(clicks, [(select_pets.center(self.regions['pet_page_arrow']),
-                                   {'button': 'left', '_pause': False})])
+                                    {'_pause': False})])
         move_points = [point for point, _kwargs in moves]
         self.assertEqual(move_points.count(select_pets.center(self.regions['pet_list'])), 1)
-        self.assertEqual(move_points.count(select_pets.center(self.regions['pet_page_arrow'])), 1)
+        self.assertEqual(move_points, [select_pets.center(self.regions['pet_list'])])
         self.assertTrue(all('duration' not in kwargs for _point, kwargs in moves), '鼠标移动必须立即执行，不传 duration')
 
     def test_retries_right_arrow_when_page_number_remains_stale(self):
@@ -105,8 +104,8 @@ class PetInitializerFlowTests(unittest.TestCase):
         self.assertEqual([record['page'] for record in records], [1, 1, 2])
         self.assertEqual(len(clicks), 2)
         self.assertEqual(clicks, [(select_pets.center(self.regions['pet_page_arrow']),
-                                   {'button': 'left', '_pause': False})] * 2)
-        self.assertEqual(scrolls, [-800, -800])
+                                    {'_pause': False})] * 2)
+        self.assertEqual(scrolls, [-10, -10])
 
     def test_stops_at_bottom_without_clicking_next_page_when_no_chinese(self):
         top = select_pets.Pet('上方宠物', (100, 300), 95)
@@ -116,7 +115,7 @@ class PetInitializerFlowTests(unittest.TestCase):
 
         self.assertEqual(len(records), 1)
         self.assertEqual(records[0]['viewport'], 'top')
-        self.assertEqual(scrolls, [-800])
+        self.assertEqual(scrolls, [-10])
         self.assertEqual(clicks, [])
         self.assertEqual(waits_before_ocr, [1.1, 1.7])
 
@@ -132,11 +131,10 @@ class PetInitializerFlowTests(unittest.TestCase):
             patch.object(pet_initializer, 'read_page_number', return_value=1),
             patch.object(select_pets, 'read_pets', return_value=([], True)),
             patch.object(select_pets, 'client_to_screen', side_effect=lambda _hwnd, point: point),
-            patch.object(pet_initializer.pag, 'moveTo'),
-            patch.object(pet_initializer.pag, 'position', side_effect=lambda: cursor['position']),
-            patch.object(pet_initializer.pag, 'size', return_value=self.size),
-            patch.object(pet_initializer.pag, 'scroll') as scroll,
-            patch.object(pet_initializer.pag, 'click') as click,
+            patch.object(pet_initializer.pyinput, 'moveTo'),
+            patch.object(pet_initializer.pyinput, 'position', side_effect=lambda: cursor['position']),
+            patch.object(pet_initializer.pyinput, 'scroll') as scroll,
+            patch.object(pet_initializer.pyinput, 'click') as click,
         ):
             with self.assertRaisesRegex(RuntimeError, '鼠标未移动到宠物列表中心'):
                 pet_initializer.initialize(
@@ -167,11 +165,10 @@ class PetInitializerFlowTests(unittest.TestCase):
                 patch.object(pet_initializer, 'read_page_number', return_value=1),
                 patch.object(select_pets, 'read_pets', side_effect=[((top,), True), ([], False)]) as read_pets,
                 patch.object(select_pets, 'client_to_screen', side_effect=lambda _hwnd, point: point),
-                patch.object(pet_initializer.pag, 'moveTo', side_effect=lambda *args, **kwargs: cursor.update(position=args)),
-                patch.object(pet_initializer.pag, 'position', side_effect=lambda: cursor['position']),
-                patch.object(pet_initializer.pag, 'size', return_value=self.size),
-                patch.object(pet_initializer.pag, 'scroll'),
-                patch.object(pet_initializer.pag, 'click'),
+                patch.object(pet_initializer.pyinput, 'moveTo', side_effect=lambda *args, **kwargs: cursor.update(position=args)),
+                patch.object(pet_initializer.pyinput, 'position', side_effect=lambda: cursor['position']),
+                patch.object(pet_initializer.pyinput, 'scroll'),
+                patch.object(pet_initializer.pyinput, 'click'),
                 patch.object(select_pets, 'load_progress', return_value={}),
                 patch.object(select_pets, 'save_progress'),
                 patch.object(pet_initializer, 'save_index'),

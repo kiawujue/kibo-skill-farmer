@@ -1,6 +1,8 @@
 import unittest
 from unittest.mock import Mock, call, patch
 
+from PIL import Image
+
 from select_pets import q_skill_loop, run_challenges, select_initialized_team
 from select_pets import Game
 
@@ -19,22 +21,51 @@ class ChallengeFlowTests(unittest.TestCase):
     def test_selects_slot_before_page_switch_then_clicks_pet(self, sleep):
         game = Mock()
         game.center.side_effect = lambda region: region
-        game.size = (1920, 1080)
+        game.size = (1280, 720)
         records = [{'name': '甲甲甲', 'page': 4, 'x': 10, 'y': 20, 'viewport': 'top'}]
 
-        select_initialized_team(game, records, {'甲甲甲': 0}, ['甲甲甲'], 0.25, 0.4)
+        select_initialized_team(game, records, {'甲甲甲': 0}, ['甲甲甲'], 0.25, 0.4, (1920, 1080))
 
         game.switch_to_page.assert_called_once_with(4, 0.25)
-        self.assertEqual(sleep.call_args_list, [call(0.4)])
-        game.click.assert_has_calls([call('slot_1'), call((10, 20)), call('start_challenge')])
+        self.assertEqual(sleep.call_args_list, [call(0.4), call(0.4)])
+        game.assert_has_calls([
+            call.slot_portrait('slot_1'),
+            call.click((7, 13)),
+            call.wait_for_slot_change('slot_1', game.slot_portrait.return_value),
+            call.click_challenge_button('start_challenge', '开始挑战'),
+        ])
         self.assertLess(
             game.mock_calls.index(call.click('slot_1')),
             game.mock_calls.index(call.switch_to_page(4, 0.25)),
         )
         self.assertLess(
             game.mock_calls.index(call.switch_to_page(4, 0.25)),
-            game.mock_calls.index(call.click((10, 20))),
+            game.mock_calls.index(call.click((7, 13))),
         )
+
+    def test_unconfirmed_pet_click_does_not_advance_to_next_slot(self):
+        game = Mock()
+        game.center.side_effect = lambda region: region
+        game.wait_for_slot_change.side_effect = RuntimeError('点击后未检测到槽位头像变化。')
+        with self.assertRaisesRegex(RuntimeError, '1 号槽选择「甲甲甲」失败'):
+            select_initialized_team(game, self.records, {}, ['甲甲甲', '乙乙乙'], 0.25, 0)
+        self.assertEqual(game.click.call_args_list, [call('slot_1'), call((10, 20))])
+        game.click_challenge_button.assert_not_called()
+
+    @patch('select_pets.time.sleep')
+    @patch('select_pets.calibration.capture_visible_client')
+    def test_slot_confirmation_waits_for_portrait_change(self, capture, sleep):
+        game = object.__new__(Game)
+        game.ensure_ready = Mock()
+        game.hwnd = 123
+        game.regions = {'slot_1': (0, 0, 40, 40)}
+        empty = Image.new('RGB', (40, 40))
+        border = Image.new('RGB', (40, 40), 'white')
+        border.paste(empty.crop((8, 8, 32, 32)), (8, 8))
+        capture.side_effect = [empty, border, Image.new('RGB', (40, 40), 'white')]
+        previous = game.slot_portrait('slot_1')
+        game.wait_for_slot_change('slot_1', previous)
+        sleep.assert_called_once_with(game.ocr_poll_interval)
 
     @patch('select_pets.time.sleep')
     @patch('select_pets.time.monotonic', side_effect=[0, 1])
@@ -83,6 +114,34 @@ class ChallengeFlowTests(unittest.TestCase):
         game.wait_for_text.assert_called_once_with('start_challenge', '开始挑战')
 
     @patch('select_pets.time.sleep')
+    @patch('select_pets.pyinput.click')
+    def test_challenge_button_retries_until_two_consecutive_reads_without_label(self, click, sleep):
+        game = object.__new__(Game)
+        trace = Mock()
+        game.wait_for_text = trace.wait_for_text
+        trace.attach_mock(click, 'click')
+        trace.attach_mock(sleep, 'sleep')
+        game.read_region_text = trace.read_region_text
+        game.read_region_text.side_effect = ['', '重新挑战本间', '重新挑战本间', '其他文字', '']
+        game.center = Mock(return_value=(20, 30))
+        game.position = Mock(return_value=(450, 350))
+
+        with patch('builtins.print'):
+            game.click_challenge_button('challenge_retry', '重新挑战本间')
+
+        self.assertEqual(trace.mock_calls, [
+            call.wait_for_text('challenge_retry', '重新挑战本间'),
+            call.click(450, 350, _pause=False),
+            call.sleep(game.ocr_poll_interval), call.read_region_text('challenge_retry'),
+            call.sleep(game.ocr_poll_interval), call.read_region_text('challenge_retry'),
+            call.click(450, 350, _pause=False),
+            call.sleep(game.ocr_poll_interval), call.read_region_text('challenge_retry'),
+            call.click(450, 350, _pause=False),
+            call.sleep(game.ocr_poll_interval), call.read_region_text('challenge_retry'),
+            call.sleep(game.ocr_poll_interval), call.read_region_text('challenge_retry'),
+        ])
+
+    @patch('select_pets.time.sleep')
     @patch('select_pets.ocr_text', return_value={'text': '点击任意处关闭'})
     @patch('select_pets.calibration.capture_visible_client')
     def test_debug_wait_does_not_write_challenge_crop_images(self, capture, _ocr, sleep):
@@ -100,79 +159,104 @@ class ChallengeFlowTests(unittest.TestCase):
         save_crop.assert_not_called()
         sleep.assert_not_called()
 
-    @patch('select_pets.pyinput.keyUp')
-    @patch('select_pets.pyinput.keyDown')
-    def test_q_loop_taps_repeatedly_and_releases_q_when_stopped(self, key_down, key_up):
-        game = Mock()
-        stop = __import__('threading').Event()
-        stop.set()
-        q_skill_loop(game, stop, 0.2)
-        key_down.assert_not_called()
-        key_up.assert_not_called()
+    @patch('select_pets.pyinput')
+    def test_q_loop_presses_q_once_per_interval_until_stopped(self, keyboard):
+        game = object.__new__(Game)
+        game.ensure_ready = Mock()
+        stop = Mock()
+        stop.is_set.return_value = True
+        q_skill_loop(game, stop, 0.04)
+        self.assertEqual(keyboard.mock_calls, [])
 
-        stop.clear()
-        stop.wait = Mock(side_effect=lambda _duration: stop.set())
-        q_skill_loop(game, stop, 0.2)
-        key_down.assert_called_once_with('q', _pause=False)
-        key_up.assert_called_once_with('q', _pause=False)
+        stop.is_set.side_effect = (False, False, True)
+        trace = Mock()
+        trace.attach_mock(keyboard, 'keyboard')
+        trace.attach_mock(stop.wait, 'wait')
+        q_skill_loop(game, stop, 0.04)
+        self.assertEqual(trace.mock_calls, [
+            call.keyboard.press('q', _pause=False), call.wait(0.04),
+            call.keyboard.press('q', _pause=False), call.wait(0.04),
+        ])
 
     @patch('select_pets.time.sleep')
-    @patch('select_pets.time.monotonic', side_effect=[0, 0.5])
     @patch('select_pets.save_progress')
-    @patch('select_pets.q_skill_loop', side_effect=lambda _game, stop, _duration: stop.wait())
+    @patch('select_pets.q_skill_loop', side_effect=lambda _game, stop, _interval: stop.wait())
     @patch('select_pets.select_initialized_team')
-    def test_waits_after_forward_key_release_before_first_skill(
-            self, select_team, q_loop, save, monotonic, sleep):
+    def test_dismisses_overlay_before_w_then_runs_skill_and_switches_slots(
+            self, select_team, q_loop, save, sleep):
         self.records = self.records[:1]
         self.game.progress = {'甲甲甲': 49}
-        self.game.wait_for_text.return_value = None
-        self.game.center.side_effect = lambda region: region
+        trace = Mock()
+        trace.attach_mock(self.game, 'game')
+        trace.attach_mock(sleep, 'sleep')
         with patch('select_pets.print'):
             run_challenges(
                 self.game, self.records, ['甲甲甲'], {'甲甲甲'}, False, 0.1,
-                None, entry_delay=0.31, forward_duration=0.8, selection_delay=0.2, slot_switch_delay=0,
-                q_press_duration=0.2,
+                None, entry_delay=0.31, forward_duration=0.8, selection_delay=0.2, slot_switch_delay=0.4,
+                q_repeat_interval=0.04,
             )
-        self.game.walk_forward.assert_called_once_with(0.31, 0.8)
-        self.assertEqual(
-            self.game.click.call_args_list.count(call('challenge_dismiss')),
-            1,
-        )
-        self.game.press.assert_has_calls([call('2'), call('3'), call('esc')])
-        q_loop.assert_called_once()
+        trace.assert_has_calls([
+            call.game.click_challenge_button('challenge_dismiss', '点击任意处关闭'),
+            call.game.walk_forward(0.31, 0.8),
+            call.game.press('q'),
+            call.sleep(0.4), call.game.press('2'),
+            call.sleep(0.4), call.game.press('3'),
+            call.sleep(0.4), call.game.press('esc'),
+        ])
 
     @patch('select_pets.time.sleep')
-    @patch('select_pets.calibration.foreground_window', return_value=123)
-    @patch('select_pets.pag.mouseUp')
-    @patch('select_pets.pag.mouseDown')
-    @patch('select_pets.pag.position', return_value=(450, 350))
-    @patch('select_pets.pag.moveTo')
-    def test_mouse_click_holds_button_then_releases(self, move, position, mouse_down,
-                                                   mouse_up, foreground, sleep):
+    @patch('select_pets.pyinput')
+    def test_scrolls_down_only_for_bottom_pet_and_waits_before_clicking(self, mouse, sleep):
         game = object.__new__(Game)
-        game.hwnd = 123
         game.ensure_ready = Mock()
-        game.position = Mock(return_value=(450, 350))
+        game.center = Mock(side_effect=lambda region: region)
+        positions = {'pet_list': (450, 350), 'slot_1': (50, 60), 'slot_2': (50, 80),
+                     (30, 40): (130, 140), (10, 20): (110, 120)}
+        game.position = Mock(side_effect=positions.__getitem__)
+        game.switch_to_page = Mock()
+        game.slot_portrait = Mock()
+        game.wait_for_slot_change = Mock()
+        game.click_challenge_button = Mock()
+        game.pet_scroll_down_delay = 0.65
+        mouse.position.return_value = (450, 350)
+        trace = Mock()
+        trace.attach_mock(mouse, 'mouse')
+        trace.attach_mock(sleep, 'sleep')
+        trace.attach_mock(game.switch_to_page, 'switch_to_page')
         with patch('builtins.print'):
-            game.click((20, 30))
-        mouse_down.assert_called_once_with(button='left', _pause=False)
-        mouse_up.assert_called_once_with(button='left', _pause=False)
-        self.assertIn(call(0.08), sleep.call_args_list)
+            select_initialized_team(game, self.records, {}, ['乙乙乙', '甲甲甲'], 0.25, 0.3)
+        self.assertEqual(trace.mock_calls, [
+            call.mouse.click(50, 60, _pause=False),
+            call.sleep(0.3),
+            call.switch_to_page(2, 0.25),
+            call.sleep(0.3),
+            call.mouse.moveTo(450, 350, _pause=False),
+            call.mouse.position(),
+            call.mouse.scroll(-10),
+            call.sleep(0.65),
+            call.mouse.click(130, 140, _pause=False),
+            call.mouse.click(50, 80, _pause=False),
+            call.sleep(0.3),
+            call.switch_to_page(1, 0.25),
+            call.sleep(0.3),
+            call.mouse.click(110, 120, _pause=False),
+        ])
 
     @patch('select_pets.time.sleep')
     @patch('select_pets.save_progress')
-    @patch('select_pets.q_skill_loop', side_effect=lambda _game, stop, _duration: stop.wait())
+    @patch('select_pets.q_skill_loop', side_effect=lambda _game, stop, _interval: stop.wait())
     @patch('select_pets.select_initialized_team')
     def test_progress_caps_at_50_and_keeps_team_until_everyone_finishes(self, select_team, q_loop, save, sleep):
-        self.game.wait_for_text.return_value = None
-        self.game.wait_for_selection_screen.return_value = None
-        self.game.click.side_effect = [None, None, None, None, None, None, None]
-        self.game.center.side_effect = lambda region: region
+        trace = Mock()
+        trace.attach_mock(self.game.press, 'press')
+        trace.attach_mock(self.game.click_challenge_button, 'challenge_button')
+        trace.attach_mock(sleep, 'sleep')
+        trace.attach_mock(self.game.wait_for_selection_screen, 'wait_for_selection_screen')
         with patch('select_pets.print'):
             run_challenges(
                 self.game, self.records, ['甲甲甲', '乙乙乙'], {'甲甲甲', '乙乙乙'}, False, 0.1,
                 None, entry_delay=0, forward_duration=0.8, selection_delay=0.2,
-                slot_switch_delay=0, q_press_duration=0.2,
+                slot_switch_delay=0, interface_load_delay=0.6,
             )
         self.assertEqual(save.call_args_list, [
             call('progress.json', {'甲甲甲': 50, '乙乙乙': 49}),
@@ -182,34 +266,65 @@ class ChallengeFlowTests(unittest.TestCase):
         self.assertEqual(select_team.call_args_list[0].args[3], ['甲甲甲', '乙乙乙'])
         self.assertEqual(self.game.press.call_args_list.count(call('2')), 2)
         self.assertEqual(self.game.press.call_args_list.count(call('3')), 2)
-        self.assertEqual(self.game.wait_for_text.call_args_list,
-                         [call('challenge_dismiss', '点击任意处关闭')] * 2)
-        self.assertEqual(self.game.click.call_args_list.count(
-            call(self.game.center('challenge_dismiss'))), 2)
-        self.game.wait_for_selection_screen.assert_called_once_with()
-        self.assertNotIn(call(self.game.center('slot_1')), self.game.click.call_args_list)
-        self.assertEqual(sleep.call_args_list.count(call(0.2)), 2)
-        self.assertEqual(sleep.call_args_list.count(call(0.25)), 2)
+        self.assertEqual(self.game.wait_for_selection_screen.call_count, 2)
+        self.assertEqual([event for event in trace.mock_calls if event not in (
+            call.sleep(0), call.press('q'), call.press('2'), call.press('3'),
+        )], [
+            call.wait_for_selection_screen(),
+            call.challenge_button('challenge_dismiss', '点击任意处关闭'),
+            call.press('esc'), call.sleep(0.6), call.challenge_button('challenge_retry', '重新挑战本间'),
+            call.challenge_button('challenge_dismiss', '点击任意处关闭'),
+            call.press('esc'), call.sleep(0.6), call.challenge_button('challenge_edit_team', '编队调整'),
+            call.sleep(0.6), call.challenge_button('challenge_confirm_team', '确认'),
+            call.wait_for_selection_screen(),
+        ])
+        self.assertEqual(sleep.call_args_list.count(call(0.2)), 0)
 
     @patch('select_pets.time.sleep')
     @patch('select_pets.save_progress')
-    @patch('select_pets.q_skill_loop', side_effect=lambda _game, stop, _duration: stop.wait())
+    @patch('select_pets.q_skill_loop', side_effect=lambda _game, stop, _interval: stop.wait())
     @patch('select_pets.select_initialized_team')
     def test_one_available_task_can_finish_without_overfilling_team(self, select_team, q_loop, save, sleep):
         self.records = self.records[:1]
         self.game.progress = {'甲甲甲': 49}
-        self.game.wait_for_text.return_value = None
-        self.game.wait_for_selection_screen.return_value = None
         with patch('select_pets.print'):
             run_challenges(
                 self.game, self.records, ['甲甲甲'], {'甲甲甲'}, False, 0.1,
                 None, entry_delay=0, forward_duration=0.8, selection_delay=0.2,
-                slot_switch_delay=0, q_press_duration=0.2,
+                slot_switch_delay=0,
             )
         self.assertEqual(save.call_args, call('progress.json', {'甲甲甲': 50}))
         self.game.press.assert_has_calls([call('2'), call('3'), call('esc')])
         self.assertEqual(select_team.call_count, 1)
-        self.game.wait_for_selection_screen.assert_called_once_with()
+        self.assertEqual(self.game.wait_for_selection_screen.call_count, 2)
+
+    @patch('select_pets.time.sleep')
+    @patch('select_pets.save_progress')
+    def test_reselects_from_slot_one_after_team_confirmation(self, save, sleep):
+        self.game.progress = {record['name']: 49 for record in self.records}
+        self.game.center.side_effect = lambda region: region
+
+        run_challenges(
+            self.game, self.records, ['甲甲甲'], set(self.game.progress), False, 0.1,
+            None, entry_delay=0, forward_duration=0.8, selection_delay=0,
+            slot_switch_delay=0, interface_load_delay=0,
+        )
+
+        self.game.assert_has_calls([
+            call.click_challenge_button('challenge_edit_team', '编队调整'),
+            call.click_challenge_button('challenge_confirm_team', '确认'),
+            call.wait_for_selection_screen(),
+            call.center('slot_1'),
+            call.click('slot_1'),
+            call.switch_to_page(2, 0.1),
+            call.scroll_down(),
+            call.slot_portrait('slot_1'),
+            call.click((30, 40)),
+            call.wait_for_slot_change('slot_1', self.game.slot_portrait.return_value),
+            call.click_challenge_button('start_challenge', '开始挑战'),
+            call.click_challenge_button('challenge_dismiss', '点击任意处关闭'),
+        ])
+        self.assertEqual(self.game.progress, {'甲甲甲': 50, '乙乙乙': 50})
 
 
 if __name__ == '__main__':

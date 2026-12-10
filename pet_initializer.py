@@ -14,7 +14,7 @@ import uuid
 from itertools import combinations
 from pathlib import Path
 
-import pyautogui as pag
+import pydirectinput as pyinput
 from PIL import Image, ImageOps
 
 import ocr_region_check as calibration
@@ -30,6 +30,8 @@ PAGE_CHANGE_POLL_ATTEMPTS = 6
 PAGE_CHANGE_CLICK_RETRIES = 2
 DEFAULT_SCROLL_DELAY = 0.8
 DEFAULT_INITIAL_DELAY = 0.8
+DEFAULT_ACTIVATION_RETRY_INTERVAL = 1.0
+DEFAULT_ACTIVATION_TIMEOUT = 60.0
 
 
 def read_page_number(image: Image.Image, box, ocr_engine) -> int:
@@ -103,24 +105,8 @@ def initialize(hwnd, title, size, regions, ocr_engine, delay, index_path=INDEX_P
         ensure_game()
         client_point = select_pets.center(regions[region])
         screen_point = select_pets.client_to_screen(hwnd, client_point)
-        before = tuple(pag.position())
-        LOGGER.info('mouse move before click region=%s client=%s screen=%s cursor_before=%s screen_size=%s',
-                    region, client_point, screen_point, before, tuple(pag.size()))
-        # Use an instantaneous move: some games recapture/recenter the cursor
-        # during PyAutoGUI's interpolated movement, leaving it at its old point.
-        pag.moveTo(*screen_point, _pause=False)
-        actual = tuple(pag.position())
-        LOGGER.info('mouse move complete region=%s requested=%s actual=%s',
-                    region, screen_point, actual)
-        if max(abs(actual[i] - screen_point[i]) for i in range(2)) > 5:
-            raise RuntimeError(
-                f'鼠标未移动到 {region} 的目标位置：要求屏幕坐标 {screen_point}，'
-                f'实际光标位置 {actual}。请检查 Windows 缩放或游戏窗口坐标。'
-            )
-        ensure_game()
-        pag.click(button='left', _pause=False)
-        LOGGER.info('left click sent region=%s cursor=%s foreground=%s',
-                    region, tuple(pag.position()), calibration.foreground_window())
+        pyinput.click(*screen_point, _pause=False)
+        LOGGER.info('left click sent region=%s client=%s screen=%s', region, client_point, screen_point)
 
     def capture():
         ensure_game()
@@ -164,20 +150,15 @@ def initialize(hwnd, title, size, regions, ocr_engine, delay, index_path=INDEX_P
         """Scroll the pet list directly to its lower region."""
         ensure_game()
         point = select_pets.client_to_screen(hwnd, select_pets.center(regions['pet_list']))
-        before = tuple(pag.position())
-        # Avoid interpolated movement because fullscreen/raw-input games can
-        # recenter the pointer before the animation reaches the requested point.
-        pag.moveTo(*point)
-        actual = tuple(pag.position())
-        LOGGER.info('mouse move for scroll before=%s requested=%s actual=%s screen_size=%s',
-                    before, point, actual, tuple(pag.size()))
+        pyinput.moveTo(*point, _pause=False)
+        actual = tuple(pyinput.position())
+        LOGGER.info('mouse move for scroll requested=%s actual=%s', point, actual)
         if max(abs(actual[i] - point[i]) for i in range(2)) > 5:
             raise RuntimeError(
                 f'鼠标未移动到宠物列表中心：要求屏幕坐标 {point}，实际光标位置 {actual}。'
             )
-        sleep(0.2)
         ensure_game()
-        pag.scroll(-800)
+        pyinput.scroll(-10)
 
     def wait_for_page_change(page, arrow_region='pet_page_arrow'):
         """Allow the game animation to finish before retrying an unconfirmed click."""
@@ -393,6 +374,9 @@ def main():
     parser.add_argument('--scroll-delay', type=float, default=DEFAULT_SCROLL_DELAY)
     parser.add_argument('--page-turn-interval', type=float, default=select_pets.DEFAULT_PAGE_TURN_INTERVAL)
     parser.add_argument('--initial-delay', type=float, default=DEFAULT_INITIAL_DELAY)
+    parser.add_argument('--window-activation-delay', type=float, default=calibration.DEFAULT_WINDOW_ACTIVATION_DELAY)
+    parser.add_argument('--activation-retry-interval', type=float, default=DEFAULT_ACTIVATION_RETRY_INTERVAL)
+    parser.add_argument('--activation-timeout', type=float, default=DEFAULT_ACTIVATION_TIMEOUT)
     parser.add_argument('--window-title')
     parser.add_argument('--debug', action='store_true')
     args = parser.parse_args()
@@ -411,6 +395,10 @@ def main():
         print(message, flush=True)
 
     try:
+        if any(not select_pets.valid_delay(key, getattr(args, key)) for key in (
+            'window_activation_delay', 'activation_retry_interval', 'activation_timeout',
+        )):
+            raise ValueError(select_pets.DELAY_VALIDATION_MESSAGE)
         title, calibration_size, raw_regions = select_pets.load_config(args.regions)
         logger.info('regions=%s calibration_size=%s', args.regions, calibration_size)
         target_title = args.window_title or title
@@ -421,14 +409,14 @@ def main():
         hwnd = selected[0]
         regions = dict(raw_regions)
         logger.info('selected hwnd=%s title=%s', hwnd, target_title)
-        emit('正在尝试激活游戏窗口；若失败，请点击游戏窗口。等待最多 60 秒…')
-        deadline = time.monotonic() + 60
+        emit(f'正在尝试激活游戏窗口；若失败，请点击游戏窗口。等待最多 {args.activation_timeout:g} 秒…')
+        deadline = time.monotonic() + args.activation_timeout
         while calibration.foreground_window() != hwnd and time.monotonic() < deadline:
-            calibration.activate_window(hwnd)
+            calibration.activate_window(hwnd, delay=args.window_activation_delay)
             if calibration.foreground_window() != hwnd:
-                time.sleep(1)
+                time.sleep(min(args.activation_retry_interval, max(0, deadline - time.monotonic())))
         if calibration.foreground_window() != hwnd:
-            raise RuntimeError('60 秒内无法激活游戏窗口。请检查窗口是否最小化、被系统/UAC阻止或被独占全屏占用。')
+            raise RuntimeError(f'{args.activation_timeout:g} 秒内无法激活游戏窗口。请检查窗口是否最小化、被系统/UAC阻止或被独占全屏占用。')
         emit('游戏窗口已激活，正在检查分辨率与 OCR 环境…')
         ocr_engine = select_pets.get_ocr_engine()
         logger.info('ocr_engine=CnOCR')
@@ -453,7 +441,7 @@ def main():
         logger.info('初始化成功 records=%s', len(index))
         return 0
     except (OSError, RuntimeError, ValueError, KeyError, TypeError,
-            select_pets.subprocess.SubprocessError, pag.FailSafeException,
+            select_pets.subprocess.SubprocessError, pyinput.FailSafeException,
             KeyboardInterrupt) as error:
         logger.exception('初始化失败')
         print(f'初始化失败：{error or "用户中断"}', file=sys.stderr, flush=True)

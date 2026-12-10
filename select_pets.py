@@ -13,7 +13,6 @@ from ctypes import wintypes
 from dataclasses import dataclass
 from pathlib import Path
 
-import pyautogui as pag
 import pydirectinput as pyinput
 import numpy as np
 from PIL import Image, ImageOps
@@ -29,22 +28,35 @@ DEFAULT_CHALLENGE_DELAYS = {
     'forward_duration': 1.0,
     'selection_delay': 0.2,
     'slot_switch_delay': 0.5,
-    'q_press_duration': 0.2,
+    'interface_load_delay': 0.35,
+    'pet_scroll_down_delay': 0.5,
+    'shift_tap_interval': 0.15,
+    'q_repeat_interval': 0.01,
+    'ocr_poll_interval': 0.2,
+    'ocr_wait_timeout': 60.0,
+    'window_activation_delay': calibration.DEFAULT_WINDOW_ACTIVATION_DELAY,
 }
-CHALLENGE_WAIT_TIMEOUT = 60
-CHALLENGE_BUTTON_DELAY = 0.2
-CHALLENGE_RESULT_DELAY = 0.25
-MOUSE_CLICK_HOLD = 0.08
-SHIFT_SECOND_TAP_INTERVAL = 0.15
+DELAY_VALIDATION_MESSAGE = '延迟须为 0 到 10 秒，超时须大于 0 且不超过 600 秒。翻页间隔和画面检查间隔须大于 0。'
+
+
+def valid_delay(key, seconds):
+    upper_limit = 600 if key.endswith('_timeout') else 10
+    requires_positive = key.endswith('_timeout') or key in (
+        'page_turn_interval', 'init_page_turn_interval', 'ocr_poll_interval',
+    )
+    return 0 <= seconds <= upper_limit and (not requires_positive or seconds > 0)
+
+
 COLUMNS = 5
-SCROLL_NOTCHES = 50
-SCROLL_EVENT_DELAY = 0.03
 CHINESE = re.compile(r'[\u3400-\u9fff]')
 NAME = re.compile(r'[\u3400-\u9fff·・]+')
 PREFIXES = re.compile(r'^(?:(?:异色|星彩))+')
 PROGRESS_PATH = calibration.ROOT / 'pet_progress.json'
 _OCR_ENGINE = None
 DEBUG_LOG_PATH = calibration.OUT_DIR / 'challenge.log'
+
+# Timing is controlled by the challenge and pet selection flows.
+pyinput.PAUSE = None
 
 
 def normalize(text):
@@ -203,33 +215,23 @@ def save_progress(path, progress):
     temporary.replace(path)
 
 
-def ensure_pet_records(path, progress, pets):
-    """Add newly observed base names with count zero; keep existing counts intact."""
-    created = []
-    for pet in pets:
-        name = normalize(pet.name)
-        if name and name not in progress:
-            progress[name] = 0
-            created.append(name)
-    if created:
-        save_progress(path, progress)
-        print('已登记新宠物（技能次数为 0）：' + '、'.join(created), flush=True)
-    return created
-
-
 class Game:
-    def __init__(self, hwnd, size, regions, ocr_engine, progress_path, progress, scroll_delay=0.2):
+    pet_scroll_down_delay = DEFAULT_CHALLENGE_DELAYS['pet_scroll_down_delay']
+    shift_tap_interval = DEFAULT_CHALLENGE_DELAYS['shift_tap_interval']
+    ocr_poll_interval = DEFAULT_CHALLENGE_DELAYS['ocr_poll_interval']
+    ocr_wait_timeout = DEFAULT_CHALLENGE_DELAYS['ocr_wait_timeout']
+
+    def __init__(self, hwnd, size, regions, ocr_engine, progress_path, progress):
         self.hwnd = hwnd
         self.size = size
         self.regions = regions
         self.ocr_engine = ocr_engine
         self.progress_path = progress_path
         self.progress = progress
-        self.scroll_delay = scroll_delay
         self.debug = False
 
     def ensure_ready(self):
-        pag.failSafeCheck()
+        pyinput._failSafeCheck()
         if calibration.foreground_window() != self.hwnd:
             raise RuntimeError('游戏已离开前台，停止操作。')
         if calibration.client_size(self.hwnd) != self.size:
@@ -246,19 +248,23 @@ class Game:
         left, top, right, bottom = self.regions[region]
         return (left + right) // 2, (top + bottom) // 2
 
+    def read_region_text(self, region):
+        self.ensure_ready()
+        image = calibration.capture_visible_client(self.hwnd)
+        label = image.crop(self.regions[region])
+        text = ocr_text(label, self.ocr_engine).get('text') or ''
+        if self.debug:
+            logging.getLogger('select_pets').info('OCR region=%s text=%r', region, text)
+        return ''.join(text.split())
+
     def wait_for_text(self, region, expected):
-        deadline = time.monotonic() + CHALLENGE_WAIT_TIMEOUT
+        deadline = time.monotonic() + self.ocr_wait_timeout
         last_text = ''
         while time.monotonic() < deadline:
-            self.ensure_ready()
-            image = calibration.capture_visible_client(self.hwnd)
-            label = image.crop(self.regions[region])
-            last_text = ocr_text(label, self.ocr_engine).get('text') or ''
-            if self.debug:
-                logging.getLogger('select_pets').info('OCR wait region=%s text=%r', region, last_text)
-            if expected in ''.join(last_text.split()):
+            last_text = self.read_region_text(region)
+            if expected in last_text:
                 return
-            time.sleep(0.2)
+            time.sleep(self.ocr_poll_interval)
         raise RuntimeError(f'等待「{expected}」超时（区域 {region}，最后识别为 {last_text!r}）。')
 
     def wait_for_selection_screen(self):
@@ -278,7 +284,7 @@ class Game:
                 time.sleep(entry_delay)
             self.ensure_ready()
             pyinput.press('shift', _pause=False)
-            time.sleep(SHIFT_SECOND_TAP_INTERVAL)
+            time.sleep(self.shift_tap_interval)
             self.ensure_ready()
             pyinput.press('shift', _pause=False)
             remaining = deadline - time.monotonic()
@@ -287,49 +293,62 @@ class Game:
         finally:
             release_forward_key()
 
-    def click(self, point, *, page_turn_interval=None):
+    def click(self, point, page_turn_interval=0.0):
         screen_point = self.position(point)
-        pause = page_turn_interval is None
-        pag.moveTo(*screen_point, _pause=pause)
-        actual = tuple(pag.position())
-        if max(abs(actual[i] - screen_point[i]) for i in range(2)) > 5:
-            raise RuntimeError(
-                f'鼠标未移动到点击目标：要求屏幕坐标 {screen_point}，实际光标位置 {actual}。'
-            )
-        if calibration.foreground_window() != self.hwnd:
-            raise RuntimeError('鼠标移动后游戏已离开前台，取消点击。')
-        pag.mouseDown(button='left', _pause=False)
-        try:
-            time.sleep(MOUSE_CLICK_HOLD)
-        finally:
-            pag.mouseUp(button='left', _pause=False)
+        pyinput.click(*screen_point, _pause=False)
         print(f'鼠标左键点击已发送：客户区={point}，屏幕={screen_point}', flush=True)
-        time.sleep(0.6 if pause else page_turn_interval)
+        if page_turn_interval:
+            time.sleep(page_turn_interval)
 
-    def scroll(self, direction):
+    def click_challenge_button(self, region, expected_text):
+        """Retry while the label is visible and confirm disappearance twice."""
+        self.wait_for_text(region, expected_text)
+        point = self.center(region)
+        self.click(point)
+        missing = False
+        while True:
+            time.sleep(self.ocr_poll_interval)
+            if expected_text in self.read_region_text(region):
+                missing = False
+                self.click(point)
+            elif missing:
+                print(f'已确认「{expected_text}」消失。', flush=True)
+                return
+            else:
+                missing = True
+
+    def scroll_down(self):
         # The game only routes wheel input to the pet list while the pointer is over it.
         pet_list_center = self.position(self.center('pet_list'))
-        pag.moveTo(*pet_list_center)
-        actual = tuple(pag.position())
+        pyinput.moveTo(*pet_list_center, _pause=False)
+        actual = tuple(pyinput.position())
         if max(abs(actual[i] - pet_list_center[i]) for i in range(2)) > 5:
             raise RuntimeError(
                 f'鼠标未移动到宠物列表中心：要求屏幕坐标 {pet_list_center}，'
                 f'实际光标位置 {actual}。'
             )
-        time.sleep(0.2)  # Let the game register hover before sending the wheel event.
-        if calibration.foreground_window() != self.hwnd:
-            raise RuntimeError('游戏已离开前台，取消宠物栏滚动。')
-        pag.scroll(800 if direction > 0 else -800)
-        time.sleep(0.5)
+        self.ensure_ready()
+        pyinput.scroll(-10)
+        time.sleep(self.pet_scroll_down_delay)
 
     def switch_to_page(self, target_page, delay):
         from pet_initializer import read_page_number
 
         for attempt in range(4):
+            if getattr(self, 'debug', False):
+                logging.getLogger('select_pets').info(
+                    'pet page capture starting target=%s attempt=%s', target_page, attempt + 1,
+                )
             image = calibration.capture_visible_client(self.hwnd)
             if image.size != self.size:
-                raise RuntimeError('游戏客户区分辨率改变，请停止任务并重新运行。')
+                raise RuntimeError('游戏客户区分辨率改变，请停止操作并重新运行。')
+            if getattr(self, 'debug', False):
+                logging.getLogger('select_pets').info('pet page capture complete size=%s', image.size)
             page = read_page_number(image, self.regions['pet_page_number'], self.ocr_engine)
+            if getattr(self, 'debug', False):
+                logging.getLogger('select_pets').info(
+                    'pet page check target=%s current=%s attempt=%s', target_page, page, attempt + 1,
+                )
             if page == target_page:
                 return
             if attempt == 3:
@@ -346,50 +365,29 @@ class Game:
                     break
         raise RuntimeError(f'无法切换到初始化记录中的 {target_page} 号栏。')
 
-    def scan(self, region):
-        self.position(self.center(region))
+    def slot_portrait(self, region):
+        self.ensure_ready()
+        left, top, right, bottom = self.regions[region]
+        inset_x, inset_y = (right - left) // 5, (bottom - top) // 5
         image = calibration.capture_visible_client(self.hwnd)
-        if image.size != self.size:
-            raise RuntimeError('截图尺寸与标定不一致。')
-        rows = 2 if region == 'pet_list_bottom_rows' else 4
-        pets, chinese_seen = read_pets(image, self.regions[region], self.ocr_engine, rows=rows)
-        ensure_pet_records(self.progress_path, self.progress, pets)
-        print(f'{region}：' + ('、'.join(f'{pet.name} ({pet.confidence:.0f})' for pet in pets) or '无可用名称'), flush=True)
-        return pets, chinese_seen
+        # Exclude the slot border, which can change when switching slots.
+        box = (left + inset_x, top + inset_y, right - inset_x, bottom - inset_y)
+        return np.asarray(image.crop(box).convert('RGB'), dtype=np.int16)
 
-
-def select_team(game, progress, targets, max_pages):
-    selected = set()
-
-    def match(pets):
-        return next((pet for pet in pets if pet.confidence >= 60 and pet.name not in selected
-                     and progress.get(pet.name, 0) < GOAL and (not targets or pet.name in targets)), None)
-
-    for slot in range(1, 4):
-        game.click(game.center(f'slot_{slot}'))
-        game.scroll(1)
-        for page in range(1, max_pages + 1):
-            pets, chinese_seen = game.scan('pet_list')
-            if not chinese_seen:
-                raise RuntimeError(f'{slot} 号槽位扫描第 {page} 栏顶部时未读到中文名称，停止。')
-            pet = match(pets)
-            if pet is None:
-                game.scroll(-1)
-                bottom_pets, chinese_seen = game.scan('pet_list_bottom_rows')
-                if not chinese_seen:
-                    raise RuntimeError(f'{slot} 号槽位扫描第 {page} 栏底部两行时未读到中文名称，停止。')
-                pet = match(bottom_pets)
-            if pet is not None:
-                game.click(pet.point)
-                selected.add(pet.name)
-                print(f'{slot} 号槽位已点击 {pet.name}（{progress.get(pet.name, 0)}/{GOAL}）', flush=True)
-                break
-            if page == max_pages:
-                raise RuntimeError(f'{slot} 号槽位已达到 {max_pages} 页扫描上限，停止。')
-            game.click(game.center('pet_page_arrow'))
-            game.scroll(1)
-    game.click(game.center('start_challenge'))
-    print('已点击开始挑战。', flush=True)
+    def wait_for_slot_change(self, region, previous):
+        deadline = time.monotonic() + self.ocr_wait_timeout
+        while True:
+            current = self.slot_portrait(region)
+            difference = np.mean(np.abs(current - previous))
+            if getattr(self, 'debug', False):
+                logging.getLogger('select_pets').info(
+                    'slot confirmation region=%s difference=%.2f threshold=12', region, difference,
+                )
+            if difference >= 12:
+                return
+            if time.monotonic() >= deadline:
+                raise RuntimeError('点击后未检测到槽位头像变化。')
+            time.sleep(self.ocr_poll_interval)
 
 
 def ordered_task_names(records, progress, targets):
@@ -423,60 +421,84 @@ def select_initialized_team(game, records, progress, chosen_names, delay, select
         # Enter slot replacement mode before changing pages. The slot may
         # already contain a pet (including one whose task has just completed);
         # selecting the new pet should replace it directly.
-        game.click(game.center(f'slot_{slot}'))
+        slot_region = f'slot_{slot}'
+        if getattr(game, 'debug', False):
+            logging.getLogger('select_pets').info(
+                'selection slot=%s name=%s target_page=%s viewport=%s recorded_point=(%s,%s)',
+                slot, name, record['page'], record.get('viewport', 'top'), record['x'], record['y'],
+            )
+        game.click(game.center(slot_region))
+        if getattr(game, 'debug', False):
+            logging.getLogger('select_pets').info('selection slot=%s slot click sent', slot)
+        if selection_delay:
+            if getattr(game, 'debug', False):
+                logging.getLogger('select_pets').info(
+                    'selection slot=%s waiting %.3fs for pet hut to open', slot, selection_delay,
+                )
+            time.sleep(selection_delay)
         game.switch_to_page(record['page'], delay)
+        if getattr(game, 'debug', False):
+            logging.getLogger('select_pets').info(
+                'selection slot=%s target page reached; waiting %.3fs before pet click',
+                slot, selection_delay,
+            )
         if selection_delay:
             time.sleep(selection_delay)
         if record.get('viewport') == 'bottom':
-            game.scroll(-1)
+            game.scroll_down()
         point = (record['x'], record['y'])
         if coordinate_size is not None:
             point = calibration.scale_point(point, coordinate_size, game.size)
-        game.click(point)
-        print(f'{slot} 号槽选择 {normalize(record["name"])}，任务进度 {progress.get(normalize(record["name"]), 0)}/{GOAL}', flush=True)
-    game.click(game.center('start_challenge'))
-    print('已点击开始挑战。', flush=True)
+        try:
+            previous = game.slot_portrait(slot_region)
+            if getattr(game, 'debug', False):
+                logging.getLogger('select_pets').info(
+                    'selection slot=%s clicking pet client=%s coordinate_size=%s game_size=%s',
+                    slot, point, coordinate_size, game.size,
+                )
+            game.click(point)
+            game.wait_for_slot_change(slot_region, previous)
+        except RuntimeError as error:
+            raise RuntimeError(f'{slot} 号槽选择「{name}」失败（{record["page"]} 号小屋）：{error}') from error
+        print(f'{slot} 号槽头像已变化，已点击「{name}」，任务进度 {progress.get(name, 0)}/{GOAL}', flush=True)
+    game.click_challenge_button('start_challenge', '开始挑战')
 
 
 def release_forward_key():
     pyinput.keyUp('w', _pause=False)
 
 
-def q_skill_loop(game, stop_event, press_duration):
-    """Repeatedly tap Q until stopped, always releasing it even on errors."""
+def q_skill_loop(game, stop_event, repeat_interval=DEFAULT_CHALLENGE_DELAYS['q_repeat_interval']):
     while not stop_event.is_set():
-        game.ensure_ready()
-        pyinput.keyDown('q', _pause=False)
-        try:
-            stop_event.wait(press_duration)
-        finally:
-            pyinput.keyUp('q', _pause=False)
-        if not stop_event.is_set():
-            stop_event.wait(0.01)
+        game.press('q')
+        stop_event.wait(repeat_interval)
 
 
 def run_challenges(game, records, chosen, targets, smart, page_turn_interval, coordinate_size,
                    *, entry_delay, forward_duration, selection_delay, slot_switch_delay,
-                   q_press_duration):
+                   interface_load_delay=DEFAULT_CHALLENGE_DELAYS['interface_load_delay'],
+                   q_repeat_interval=DEFAULT_CHALLENGE_DELAYS['q_repeat_interval']):
+    game.wait_for_selection_screen()
     while True:
         select_initialized_team(
             game, records, game.progress, chosen, page_turn_interval, selection_delay, coordinate_size,
         )
         while True:
             print('等待「点击任意处关闭」…', flush=True)
-            game.wait_for_text('challenge_dismiss', '点击任意处关闭')
-            game.click(game.center('challenge_dismiss'))
+            game.click_challenge_button('challenge_dismiss', '点击任意处关闭')
             game.walk_forward(entry_delay, forward_duration)
             stop_q = threading.Event()
             q_errors = []
 
             def run_q_loop():
                 try:
-                    q_skill_loop(game, stop_q, q_press_duration)
+                    if not stop_q.wait(q_repeat_interval):
+                        q_skill_loop(game, stop_q, q_repeat_interval)
                 except BaseException as error:
                     q_errors.append(error)
                     stop_q.set()
 
+            game.press('q')
             q_thread = threading.Thread(target=run_q_loop, name='q-skill-loop', daemon=True)
             q_thread.start()
             try:
@@ -490,25 +512,25 @@ def run_challenges(game, records, chosen, targets, smart, page_turn_interval, co
             if q_errors:
                 raise q_errors[0]
             game.press('esc')
-            time.sleep(CHALLENGE_RESULT_DELAY)
+            if interface_load_delay:
+                time.sleep(interface_load_delay)
 
             updated = game.progress.copy()
             for name in chosen:
                 updated[name] = min(GOAL, updated.get(name, 0) + 1)
             team_finished = all(updated[name] >= GOAL for name in chosen)
-            region = 'challenge_edit_team' if team_finished else 'challenge_retry'
             save_progress(game.progress_path, updated)
             game.progress.update(updated)
             counts = '、'.join(f'{name} {updated[name]}/{GOAL}' for name in chosen)
             print(f'本轮进度已保存：{counts}', flush=True)
             if team_finished:
                 break
-            time.sleep(CHALLENGE_BUTTON_DELAY)
-            game.click(game.center(region))
+            game.click_challenge_button('challenge_retry', '重新挑战本间')
 
-        game.click(game.center('challenge_edit_team'))
-        time.sleep(CHALLENGE_BUTTON_DELAY)
-        game.click(game.center('challenge_confirm_team'))
+        game.click_challenge_button('challenge_edit_team', '编队调整')
+        if interface_load_delay:
+            time.sleep(interface_load_delay)
+        game.click_challenge_button('challenge_confirm_team', '确认')
         game.wait_for_selection_screen()
         if not ordered_task_names(records, game.progress, targets):
             print('所有可匹配的宠物任务已完成。', flush=True)
@@ -546,10 +568,8 @@ def main():
         if not math.isfinite(args.page_turn_interval) or args.page_turn_interval <= 0:
             raise ValueError('翻页时间必须为大于 0 的有限秒数。')
         challenge_delays = {key: getattr(args, key) for key in DEFAULT_CHALLENGE_DELAYS}
-        if any(not math.isfinite(seconds) or not 0 <= seconds <= 10 for seconds in challenge_delays.values()):
-            raise ValueError('入场等待、前进时长、选择延迟、切换等待和 Q 短按时间必须为 0 到 10 秒。')
-        if challenge_delays['q_press_duration'] <= 0:
-            raise ValueError('Q 短按时间必须大于 0 秒。')
+        if any(not valid_delay(key, seconds) for key, seconds in challenge_delays.items()):
+            raise ValueError(DELAY_VALIDATION_MESSAGE)
         title, _calibration_size, calibrated_regions = load_config(args.regions)
         missing = [label for name, label in calibration.CHALLENGE_REGIONS if name not in calibrated_regions]
         if missing:
@@ -578,7 +598,7 @@ def main():
         if title != selected_title:
             raise RuntimeError(f'所选窗口「{selected_title}」与区域标定窗口「{title}」不一致。')
         print('正在将游戏窗口置于前台…', flush=True)
-        if not calibration.activate_window(hwnd):
+        if not calibration.activate_window(hwnd, delay=challenge_delays.pop('window_activation_delay')):
             raise RuntimeError('无法将游戏窗口置于前台；请检查窗口是否最小化、被覆盖或处于独占全屏。')
         try:
             size = calibration.validate_resolution(calibration.client_size(hwnd))
@@ -592,13 +612,17 @@ def main():
         ))
         game = Game(hwnd, size, regions, ocr_engine, args.progress, progress)
         game.debug = args.debug
+        game.pet_scroll_down_delay = challenge_delays.pop('pet_scroll_down_delay')
+        game.shift_tap_interval = challenge_delays.pop('shift_tap_interval')
+        game.ocr_poll_interval = challenge_delays.pop('ocr_poll_interval')
+        game.ocr_wait_timeout = challenge_delays.pop('ocr_wait_timeout')
         run_challenges(
             game, ordered_records, chosen, targets, args.smart_match, args.page_turn_interval,
             index_size, **challenge_delays,
         )
         return 0
     except (OSError, RuntimeError, ValueError, KeyError, TypeError, subprocess.SubprocessError,
-            pag.FailSafeException, KeyboardInterrupt) as error:
+            pyinput.FailSafeException, KeyboardInterrupt) as error:
         print(f'已停止：{error or "用户中断"}', file=sys.stderr)
         return 1
 

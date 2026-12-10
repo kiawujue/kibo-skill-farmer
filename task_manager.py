@@ -258,6 +258,10 @@ class TaskManager:
             'scroll_delay': pet_initializer.DEFAULT_SCROLL_DELAY,
             'initial_delay': pet_initializer.DEFAULT_INITIAL_DELAY,
             'page_turn_interval': select_pets.DEFAULT_PAGE_TURN_INTERVAL,
+            'init_page_turn_interval': select_pets.DEFAULT_PAGE_TURN_INTERVAL,
+            'activation_retry_interval': pet_initializer.DEFAULT_ACTIVATION_RETRY_INTERVAL,
+            'activation_timeout': pet_initializer.DEFAULT_ACTIVATION_TIMEOUT,
+            'capture_settle_delay': calibration.DEFAULT_CAPTURE_SETTLE_DELAY,
             **select_pets.DEFAULT_CHALLENGE_DELAYS,
             'debug': False,
             'stop_hotkey': DEFAULT_STOP_HOTKEY,
@@ -266,12 +270,13 @@ class TaskManager:
             return defaults
         try:
             data = json.loads(path.read_text(encoding='utf-8-sig'))
+            if isinstance(data, dict) and 'page_turn_interval' in data:
+                data.setdefault('init_page_turn_interval', data['page_turn_interval'])
             delays = {
                 key: float(data.get(key, defaults[key]))
                 for key in defaults if key not in ('stop_hotkey', 'debug')
             }
-            if (any(not 0 <= delay <= 10 for delay in delays.values())
-                    or delays['page_turn_interval'] == 0 or delays.get('q_press_duration', 0) == 0):
+            if any(not select_pets.valid_delay(key, delay) for key, delay in delays.items()):
                 raise ValueError
             stop_hotkey = data.get('stop_hotkey', defaults['stop_hotkey'])
             _parse_hotkey(stop_hotkey)
@@ -305,32 +310,49 @@ class TaskManager:
         frame.pack(fill='both', expand=True)
         frame.columnconfigure(3, weight=1)
         frame.rowconfigure(3, weight=1)
-        delay_frame = ttk.LabelFrame(frame, text='延迟（秒）', padding=8)
-        delay_frame.grid(row=0, column=0, rowspan=2, columnspan=2, sticky='nw', pady=(0, 10))
-        delay_fields = (
+        initialization_fields = (
+            ('window_activation_delay', '窗口激活等待', '请求置前后等待，初始化、挑战和截图共用'),
+            ('activation_retry_interval', '激活重试间隔', '初始化置前失败后再次尝试的间隔'),
+            ('activation_timeout', '激活超时', '初始化等待游戏置前的时限'),
+            ('capture_settle_delay', '截图前等待', '设置页截取区域时，游戏置前后额外等待'),
+            ('init_page_turn_interval', '翻页检查间隔', '点击翻页后检查新栏号的间隔'),
+            ('initial_delay', '首次扫描等待', '确认 1 号栏后，首次识别上半区前等待'),
+            ('page_switch_delay', '切页延迟', '确认后续栏号后，识别上半区前等待'),
             ('scroll_delay', '滚轮延迟', '滚动后，识别下半区前等待'),
-            ('page_switch_delay', '切页延迟', '确认新栏号后，识别上半区前等待'),
-            ('initial_delay', '初次延迟', '确认 1 号栏后，首次识别上半区前等待'),
-            ('page_turn_interval', '翻页时间', '连续点击翻页箭头的间隔'),
+        )
+        selection_fields = (
+            ('page_turn_interval', '翻页等待', '每次点击箭头后，合计等待此值的两倍'),
+            ('selection_delay', '到页刷新等待', '确认目标小屋栏后，滚动或点击奇波前等待'),
+            ('pet_scroll_down_delay', '下滚刷新等待', '滚到下半区后，点击奇波前等待'),
         )
         challenge_fields = (
-            ('entry_delay', '入场等待', '识别关闭提示并按下 W 后，首次按 Shift 前等待'),
-            ('forward_duration', '前进时长', '识别到入场提示后按住 W 的时长'),
-            ('selection_delay', '选择延迟', '切换到宠物所在小屋栏后，点击对应槽位前等待'),
-            ('slot_switch_delay', '切换等待', '按 2 或 3 后等待'),
-            ('q_press_duration', 'Q 短按时间', '循环按 Q 时每次按住的时间，建议 0.2 秒'),
+            ('entry_delay', '入场等待', '关闭提示消失并按下 W 后，首次按 Shift 前等待'),
+            ('forward_duration', '前进时长', '按住 W 的目标时长'),
+            ('shift_tap_interval', 'Shift 双按间隔', '两次按 Shift 之间的等待'),
+            ('slot_switch_delay', '切换等待', '开始连按 Q 后，以及按 2 和 3 后各等待一次'),
+            ('q_repeat_interval', 'Q 连按间隔', '每次点按 Q 后，到下一次点按的等待'),
+            ('interface_load_delay', '界面加载延迟', '按 Esc 或点击编队调整后，操作下一界面前等待'),
+            ('ocr_poll_interval', '画面检查间隔', '检查挑战按钮出现或消失，以及检查槽位头像的间隔'),
+            ('ocr_wait_timeout', '画面等待超时', '等待挑战按钮首次出现或槽位头像变化的时限'),
         )
-        challenge_frame = ttk.LabelFrame(frame, text='挑战时序（秒）', padding=8)
-        challenge_frame.grid(row=0, column=2, columnspan=2, sticky='nw')
+        timing_frame = ttk.Frame(frame)
+        timing_frame.grid(row=0, column=0, columnspan=4, sticky='ew')
         delay_vars = {}
-        for fields_frame, fields in ((delay_frame, delay_fields), (challenge_frame, challenge_fields)):
+        for column, (title, fields) in enumerate((
+            ('初始化相关延迟', initialization_fields),
+            ('选择奇波相关延迟', selection_fields),
+            ('游戏中延迟', challenge_fields),
+        )):
+            timing_frame.columnconfigure(column, weight=1, uniform='timing')
+            fields_frame = ttk.LabelFrame(timing_frame, text=f'{title}（秒）', padding=8)
+            fields_frame.grid(row=0, column=column, sticky='nsew', padx=4)
             for row, (key, label, hint) in enumerate(fields):
                 delay_vars[key] = tk.StringVar(value=str(self.settings[key]))
                 ttk.Label(fields_frame, text=label).grid(row=row, column=0, sticky='w', padx=(0, 10), pady=2)
                 ttk.Entry(fields_frame, textvariable=delay_vars[key], width=8).grid(row=row, column=1, sticky='w')
-                ttk.Label(fields_frame, text=hint).grid(row=row, column=2, sticky='w', padx=(10, 0))
+                ttk.Label(fields_frame, text=hint, wraplength=175).grid(row=row, column=2, sticky='w', padx=(8, 0))
         hotkey_frame = ttk.Frame(frame)
-        hotkey_frame.grid(row=1, column=2, columnspan=2, sticky='w', pady=(4, 10))
+        hotkey_frame.grid(row=1, column=0, columnspan=4, sticky='w', pady=(4, 10))
         ttk.Label(hotkey_frame, text='强制停止快捷键').pack(side='left', padx=(0, 8))
         hotkey_var = tk.StringVar(value=self.settings['stop_hotkey'])
         ttk.Entry(hotkey_frame, textvariable=hotkey_var, width=18).pack(side='left')
@@ -437,7 +459,10 @@ class TaskManager:
                 return
             hwnd, title = selected
             try:
-                image = calibration.capture_for_region_picker(hwnd, dialog)
+                image = calibration.capture_for_region_picker(
+                    hwnd, dialog, activation_delay=self.settings['window_activation_delay'],
+                    settle_delay=self.settings['capture_settle_delay'],
+                )
             except (OSError, RuntimeError, ValueError) as error:
                 messagebox.showerror('截图失败', str(error), parent=dialog)
                 return
@@ -632,12 +657,11 @@ class TaskManager:
         def save():
             try:
                 delays = {key: float(var.get()) for key, var in delay_vars.items()}
-                if (any(not 0 <= delay <= 10 for delay in delays.values())
-                        or delays['page_turn_interval'] == 0 or delays['q_press_duration'] == 0):
+                if any(not select_pets.valid_delay(key, delay) for key, delay in delays.items()):
                     raise ValueError
             except ValueError:
                 messagebox.showwarning(
-                    '设置无效', '延迟必须为 0 到 10 秒，翻页时间和 Q 短按时间需要大于 0。',
+                    '设置无效', select_pets.DELAY_VALIDATION_MESSAGE,
                     parent=dialog)
                 return
             try:
@@ -717,8 +741,11 @@ class TaskManager:
                     log.flush()
             command = [sys.executable, str(pet_initializer.__file__), '--regions', str(calibration.CONFIG_PATH),
                        '--page-switch-delay', str(self.settings['page_switch_delay']),
-                       '--page-turn-interval', str(self.settings['page_turn_interval']),
+                       '--page-turn-interval', str(self.settings['init_page_turn_interval']),
                        '--scroll-delay', str(self.settings['scroll_delay']),
+                       '--window-activation-delay', str(self.settings['window_activation_delay']),
+                       '--activation-retry-interval', str(self.settings['activation_retry_interval']),
+                       '--activation-timeout', str(self.settings['activation_timeout']),
                        '--initial-delay', str(self.settings['initial_delay']), '--window-title', selected[1]]
             if self.settings['debug']:
                 command.append('--debug')

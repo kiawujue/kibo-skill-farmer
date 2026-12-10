@@ -42,7 +42,7 @@ REGIONS = [
 BOTTOM_ROWS = [("pet_list_bottom_rows", "框选：滚动到底部后新露出的两行，包含名称标签")]
 CHALLENGE_REGIONS = [
     ('challenge_dismiss', '点击任意处关闭'),
-    ('challenge_retry', '重新调整本间'),
+    ('challenge_retry', '重新挑战本间'),
     ('challenge_edit_team', '编队调整'),
     ('challenge_confirm_team', '编队调整确认'),
 ]
@@ -223,7 +223,11 @@ def capture_visible_client(hwnd: int) -> Image.Image:
     return image
 
 
-def activate_window(hwnd: int) -> bool:
+DEFAULT_WINDOW_ACTIVATION_DELAY = 0.25
+DEFAULT_CAPTURE_SETTLE_DELAY = 0.35
+
+
+def activate_window(hwnd: int, *, delay=DEFAULT_WINDOW_ACTIVATION_DELAY) -> bool:
     """Restore and request foreground using the Alt-key workaround used by RF4."""
     if not window_visible(hwnd):
         return False
@@ -238,7 +242,7 @@ def activate_window(hwnd: int) -> bool:
         pass
     bring_window_to_top(hwnd)
     set_foreground_window(hwnd)
-    time.sleep(0.25)
+    time.sleep(delay)
     return foreground_window() == hwnd
 
 
@@ -294,7 +298,9 @@ def capture_window(hwnd: int) -> Image.Image:
         delete_dc(dc)
 
 
-def capture_for_region_picker(hwnd: int, dialog: tk.Toplevel) -> Image.Image:
+def capture_for_region_picker(hwnd: int, dialog: tk.Toplevel, *,
+                              activation_delay=DEFAULT_WINDOW_ACTIVATION_DELAY,
+                              settle_delay=DEFAULT_CAPTURE_SETTLE_DELAY) -> Image.Image:
     """Capture the visible game client, temporarily removing app windows from the screen."""
     owner = dialog.master
     owner_was_visible = bool(owner.winfo_viewable())
@@ -312,8 +318,8 @@ def capture_for_region_picker(hwnd: int, dialog: tk.Toplevel) -> Image.Image:
         # A real desktop grab is required for GPU-rendered games; PrintWindow may
         # report success while returning a stale/black frame for these windows.
         show_window(hwnd, 9)  # SW_RESTORE
-        activate_window(hwnd)
-        time.sleep(0.35)
+        activate_window(hwnd, delay=activation_delay)
+        time.sleep(settle_delay)
         if foreground_window() != hwnd:
             raise RuntimeError("无法将游戏窗口置于前台。请关闭覆盖层或手动切到游戏后重试。")
         # Win32 client coordinates and ImageGrab must use physical pixels alike.
