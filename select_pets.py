@@ -26,7 +26,6 @@ GOAL = 50
 DEFAULT_PAGE_TURN_INTERVAL = 0.1
 DEFAULT_CHALLENGE_DELAYS = {
     'entry_delay': 0.2,
-    'forward_duration': 1.0,
     'slot_switch_delay': 0.5,
     'q_press_duration': 0.2,
 }
@@ -34,8 +33,7 @@ CHALLENGE_WAIT_TIMEOUT = 60
 CHALLENGE_BUTTON_DELAY = 0.2
 CHALLENGE_RESULT_DELAY = 0.25
 MOUSE_CLICK_HOLD = 0.08
-SHIFT_FIRST_TAP_DELAY = 0.08
-SHIFT_SECOND_TAP_INTERVAL = 0.25
+SHIFT_SECOND_TAP_INTERVAL = 0.15
 COLUMNS = 5
 SCROLL_NOTCHES = 50
 SCROLL_EVENT_DELAY = 0.03
@@ -270,38 +268,19 @@ class Game:
         self.ensure_ready()
         pyinput.press(key, _pause=False)
 
-    def walk_forward(self, duration):
-        if duration == 0:
-            return
+    def walk_forward(self, entry_delay):
         self.ensure_ready()
         pyinput.keyDown('w', _pause=False)
-        deadline = time.monotonic() + duration
-        shift_errors = []
-
-        def tap_shift_twice():
-            try:
-                time.sleep(SHIFT_FIRST_TAP_DELAY)
-                self.ensure_ready()
-                pyinput.press('shift', _pause=False)
-                time.sleep(SHIFT_SECOND_TAP_INTERVAL)
-                self.ensure_ready()
-                pyinput.press('shift', _pause=False)
-            except BaseException as error:
-                shift_errors.append(error)
-
-        shift_thread = threading.Thread(target=tap_shift_twice, name='shift-taps', daemon=True)
-        shift_thread.start()
         try:
-            remaining = duration
-            while remaining > 0:
-                time.sleep(min(remaining, 0.1))
-                self.ensure_ready()
-                remaining = deadline - time.monotonic()
+            if entry_delay:
+                time.sleep(entry_delay)
+            self.ensure_ready()
+            pyinput.press('shift', _pause=False)
+            time.sleep(SHIFT_SECOND_TAP_INTERVAL)
+            self.ensure_ready()
+            pyinput.press('shift', _pause=False)
         finally:
             release_forward_key()
-        shift_thread.join()
-        if shift_errors:
-            raise shift_errors[0]
 
     def click(self, point, *, page_turn_interval=None):
         screen_point = self.position(point)
@@ -321,6 +300,15 @@ class Game:
             pag.mouseUp(button='left', _pause=False)
         print(f'鼠标左键点击已发送：客户区={point}，屏幕={screen_point}', flush=True)
         time.sleep(0.6 if pause else page_turn_interval)
+
+    def click_current_position(self):
+        """Click once at the current cursor position without moving it."""
+        self.ensure_ready()
+        pag.mouseDown(button='left', _pause=False)
+        try:
+            time.sleep(MOUSE_CLICK_HOLD)
+        finally:
+            pag.mouseUp(button='left', _pause=False)
 
     def scroll(self, direction):
         # The game only routes wheel input to the pet list while the pointer is over it.
@@ -473,15 +461,14 @@ def q_skill_loop(game, stop_event, press_duration):
 
 
 def run_challenges(game, records, chosen, targets, smart, page_turn_interval, coordinate_size,
-                   *, entry_delay, forward_duration, slot_switch_delay, q_press_duration):
+                   *, entry_delay, slot_switch_delay, q_press_duration):
     while True:
         select_initialized_team(game, records, game.progress, chosen, page_turn_interval, coordinate_size)
         while True:
             print('等待「点击任意处关闭」…', flush=True)
             game.wait_for_text('challenge_dismiss', '点击任意处关闭')
-            game.click(game.center('challenge_dismiss'))
-            time.sleep(entry_delay)
-            game.walk_forward(forward_duration)
+            game.click_current_position()
+            game.walk_forward(entry_delay)
             stop_q = threading.Event()
             q_errors = []
 
@@ -563,7 +550,7 @@ def main():
             raise ValueError('翻页时间必须为大于 0 的有限秒数。')
         challenge_delays = {key: getattr(args, key) for key in DEFAULT_CHALLENGE_DELAYS}
         if any(not math.isfinite(seconds) or not 0 <= seconds <= 10 for seconds in challenge_delays.values()):
-            raise ValueError('入场等待、前进时长、切换等待和 Q 短按时间必须为 0 到 10 秒。')
+            raise ValueError('入场等待、切换等待和 Q 短按时间必须为 0 到 10 秒。')
         if challenge_delays['q_press_duration'] <= 0:
             raise ValueError('Q 短按时间必须大于 0 秒。')
         title, _calibration_size, calibrated_regions = load_config(args.regions)

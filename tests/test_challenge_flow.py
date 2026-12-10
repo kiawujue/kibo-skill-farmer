@@ -16,23 +16,20 @@ class ChallengeFlowTests(unittest.TestCase):
         self.game.progress = {'甲甲甲': 49, '乙乙乙': 48}
 
     @patch('select_pets.time.sleep')
-    @patch('select_pets.time.monotonic', side_effect=[0, 1.75])
     @patch('select_pets.pyinput.keyDown')
     @patch('select_pets.pyinput.keyUp')
     @patch('select_pets.pyinput.press')
-    def test_forward_then_taps_shift_twice_without_extending_w_duration(
-            self, press, key_up, key_down, monotonic, sleep):
+    def test_w_then_taps_shift_twice_with_015_second_interval(self, press, key_up, key_down, sleep):
         game = object.__new__(Game)
         game.ensure_ready = Mock()
-        game.walk_forward(1.75)
+        game.walk_forward(0.31)
         key_down.assert_called_once_with('w', _pause=False)
         key_up.assert_called_once_with('w', _pause=False)
         self.assertEqual(press.call_args_list, [
             call('shift', _pause=False),
             call('shift', _pause=False),
         ])
-        self.assertIn(call(0.08), sleep.call_args_list)
-        self.assertIn(call(0.25), sleep.call_args_list)
+        self.assertEqual(sleep.call_args_list, [call(0.31), call(0.15)])
 
     @patch('select_pets.pyinput.press')
     def test_discrete_keys_use_directinput(self, press):
@@ -71,14 +68,15 @@ class ChallengeFlowTests(unittest.TestCase):
         self.records = self.records[:1]
         self.game.progress = {'甲甲甲': 49}
         self.game.wait_for_text.return_value = None
+        self.game.click_current_position = Mock()
         with patch('select_pets.print'):
             run_challenges(
                 self.game, self.records, ['甲甲甲'], {'甲甲甲'}, False, 0.1,
-                None, entry_delay=0.31, forward_duration=1.75, slot_switch_delay=0,
+                None, entry_delay=0.31, slot_switch_delay=0,
                 q_press_duration=0.2,
             )
-        self.assertIn(call(0.31), sleep.call_args_list)
-        self.game.walk_forward.assert_called_once_with(1.75)
+        self.game.walk_forward.assert_called_once_with(0.31)
+        self.game.click_current_position.assert_called_once_with()
         self.game.press.assert_has_calls([call('2'), call('3'), call('esc')])
         q_loop.assert_called_once()
 
@@ -107,12 +105,13 @@ class ChallengeFlowTests(unittest.TestCase):
     def test_progress_caps_at_50_and_keeps_team_until_everyone_finishes(self, select_team, q_loop, save, sleep):
         self.game.wait_for_text.return_value = None
         self.game.wait_for_selection_screen.return_value = None
+        self.game.click_current_position = Mock()
         self.game.click.side_effect = [None, None, None, None, None, None, None]
         self.game.center.side_effect = lambda region: (0, 0)
         with patch('select_pets.print'):
             run_challenges(
                 self.game, self.records, ['甲甲甲', '乙乙乙'], {'甲甲甲', '乙乙乙'}, False, 0.1,
-                None, entry_delay=0, forward_duration=0, slot_switch_delay=0, q_press_duration=0.2,
+                None, entry_delay=0, slot_switch_delay=0, q_press_duration=0.2,
             )
         self.assertEqual(save.call_args_list, [
             call('progress.json', {'甲甲甲': 50, '乙乙乙': 49}),
@@ -124,6 +123,7 @@ class ChallengeFlowTests(unittest.TestCase):
         self.assertEqual(self.game.press.call_args_list.count(call('3')), 2)
         self.assertEqual(self.game.wait_for_text.call_args_list,
                          [call('challenge_dismiss', '点击任意处关闭')] * 2)
+        self.assertEqual(self.game.click_current_position.call_count, 2)
         self.game.wait_for_selection_screen.assert_called_once_with()
         self.assertEqual(sleep.call_args_list.count(call(0.2)), 2)
         self.assertEqual(sleep.call_args_list.count(call(0.25)), 2)
@@ -137,10 +137,11 @@ class ChallengeFlowTests(unittest.TestCase):
         self.game.progress = {'甲甲甲': 49}
         self.game.wait_for_text.return_value = None
         self.game.wait_for_selection_screen.return_value = None
+        self.game.click_current_position = Mock()
         with patch('select_pets.print'):
             run_challenges(
                 self.game, self.records, ['甲甲甲'], {'甲甲甲'}, False, 0.1,
-                None, entry_delay=0, forward_duration=0, slot_switch_delay=0, q_press_duration=0.2,
+                None, entry_delay=0, slot_switch_delay=0, q_press_duration=0.2,
             )
         self.assertEqual(save.call_args, call('progress.json', {'甲甲甲': 50}))
         self.game.press.assert_has_calls([call('2'), call('3'), call('esc')])

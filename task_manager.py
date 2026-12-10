@@ -117,7 +117,7 @@ def _visible_similar_names(names, existing_names, hide_existing):
 class TaskManager:
     def __init__(self, root: tk.Tk):
         self.root = root
-        self.root.title('自动刷奇波特技')
+        self.root.title('自动刷图鉴奇波特技')
         height = min(860, self.root.winfo_screenheight() - 90)
         self.root.geometry(f'700x{max(520, height)}')
         self.root.minsize(600, 520)
@@ -314,8 +314,7 @@ class TaskManager:
             ('page_turn_interval', '翻页时间', '连续点击翻页箭头的间隔'),
         )
         challenge_fields = (
-            ('entry_delay', '入场等待', '点击关闭提示后，按下 W 前等待'),
-            ('forward_duration', '前进时长', '关闭提示后按住 W 的时长'),
+            ('entry_delay', '入场等待', '识别关闭提示并按下 W 后，首次按 Shift 前等待'),
             ('slot_switch_delay', '切换等待', '按 2 或 3 后等待'),
             ('q_press_duration', 'Q 短按时间', '循环按 Q 时每次按住的时间，建议 0.2 秒'),
         )
