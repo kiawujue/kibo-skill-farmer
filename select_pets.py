@@ -29,6 +29,7 @@ DEFAULT_CHALLENGE_DELAYS = {
     'selection_delay': 0.2,
     'slot_switch_delay': 0.5,
     'interface_load_delay': 0.35,
+    'esc_retry_interval': 0.2,
     'pet_scroll_down_delay': 0.5,
     'shift_tap_interval': 0.15,
     'q_repeat_interval': 0.01,
@@ -36,13 +37,14 @@ DEFAULT_CHALLENGE_DELAYS = {
     'ocr_wait_timeout': 60.0,
     'window_activation_delay': calibration.DEFAULT_WINDOW_ACTIVATION_DELAY,
 }
-DELAY_VALIDATION_MESSAGE = '延迟须为 0 到 10 秒，超时须大于 0 且不超过 600 秒。翻页间隔和画面检查间隔须大于 0。'
+DEFAULT_ESC_RETRY_COUNT = 5
+DELAY_VALIDATION_MESSAGE = '延迟须为 0 到 10 秒，超时须大于 0 且不超过 600 秒。翻页、画面检查和 Esc 重试间隔须大于 0。'
 
 
 def valid_delay(key, seconds):
     upper_limit = 600 if key.endswith('_timeout') else 10
     requires_positive = key.endswith('_timeout') or key in (
-        'page_turn_interval', 'init_page_turn_interval', 'ocr_poll_interval',
+        'page_turn_interval', 'init_page_turn_interval', 'ocr_poll_interval', 'esc_retry_interval',
     )
     return 0 <= seconds <= upper_limit and (not requires_positive or seconds > 0)
 
@@ -275,6 +277,30 @@ class Game:
         self.ensure_ready()
         pyinput.press(key, _pause=False)
 
+    def confirm_escape_menu(self, retry_count=DEFAULT_ESC_RETRY_COUNT,
+                            retry_interval=DEFAULT_CHALLENGE_DELAYS['esc_retry_interval']):
+        """Send Esc until OCR confirms the retry button is visible, or fail safely."""
+        if type(retry_count) is not int or retry_count < 1:
+            raise ValueError('Esc 重试次数必须是大于 0 的整数。')
+        if not math.isfinite(retry_interval) or retry_interval <= 0:
+            raise ValueError('Esc 重试间隔必须是大于 0 的有限秒数。')
+        for attempt in range(1, retry_count + 1):
+            self.press('esc')
+            time.sleep(retry_interval)
+            text = self.read_region_text('challenge_retry')
+            if getattr(self, 'debug', False):
+                logging.getLogger('select_pets').info(
+                    'escape menu check attempt=%s/%s text=%r', attempt, retry_count, text,
+                )
+            if '重新挑战本间' in text:
+                print(f'已确认 Esc 菜单（第 {attempt}/{retry_count} 次）。', flush=True)
+                return
+            if attempt < retry_count:
+                print(f'第 {attempt}/{retry_count} 次 Esc 后未识别到「重新挑战本间」，将重试。', flush=True)
+        raise RuntimeError(
+            f'连续发送 {retry_count} 次 Esc 后，仍未识别到「重新挑战本间」；已停止，未更新本轮进度。'
+        )
+
     def walk_forward(self, entry_delay, forward_duration):
         self.ensure_ready()
         pyinput.keyDown('w', _pause=False)
@@ -477,7 +503,9 @@ def q_skill_loop(game, stop_event, repeat_interval=DEFAULT_CHALLENGE_DELAYS['q_r
 def run_challenges(game, records, chosen, targets, smart, page_turn_interval, coordinate_size,
                    *, entry_delay, forward_duration, selection_delay, slot_switch_delay,
                    interface_load_delay=DEFAULT_CHALLENGE_DELAYS['interface_load_delay'],
-                   q_repeat_interval=DEFAULT_CHALLENGE_DELAYS['q_repeat_interval']):
+                   q_repeat_interval=DEFAULT_CHALLENGE_DELAYS['q_repeat_interval'],
+                   esc_retry_count=DEFAULT_ESC_RETRY_COUNT,
+                   esc_retry_interval=DEFAULT_CHALLENGE_DELAYS['esc_retry_interval']):
     game.wait_for_selection_screen()
     while True:
         select_initialized_team(
@@ -511,7 +539,7 @@ def run_challenges(game, records, chosen, targets, smart, page_turn_interval, co
                 q_thread.join()
             if q_errors:
                 raise q_errors[0]
-            game.press('esc')
+            game.confirm_escape_menu(esc_retry_count, esc_retry_interval)
             if interface_load_delay:
                 time.sleep(interface_load_delay)
 
@@ -554,6 +582,7 @@ def main():
                         default=DEFAULT_PAGE_TURN_INTERVAL)
     for key, default in DEFAULT_CHALLENGE_DELAYS.items():
         parser.add_argument('--' + key.replace('_', '-'), type=float, default=default)
+    parser.add_argument('--esc-retry-count', type=int, default=DEFAULT_ESC_RETRY_COUNT)
     args = parser.parse_args()
     try:
         if args.debug:
@@ -570,6 +599,8 @@ def main():
         challenge_delays = {key: getattr(args, key) for key in DEFAULT_CHALLENGE_DELAYS}
         if any(not valid_delay(key, seconds) for key, seconds in challenge_delays.items()):
             raise ValueError(DELAY_VALIDATION_MESSAGE)
+        if args.esc_retry_count < 1:
+            raise ValueError('--esc-retry-count 必须是大于 0 的整数。')
         title, _calibration_size, calibrated_regions = load_config(args.regions)
         missing = [label for name, label in calibration.CHALLENGE_REGIONS if name not in calibrated_regions]
         if missing:
@@ -618,7 +649,7 @@ def main():
         game.ocr_wait_timeout = challenge_delays.pop('ocr_wait_timeout')
         run_challenges(
             game, ordered_records, chosen, targets, args.smart_match, args.page_turn_interval,
-            index_size, **challenge_delays,
+            index_size, esc_retry_count=args.esc_retry_count, **challenge_delays,
         )
         return 0
     except (OSError, RuntimeError, ValueError, KeyError, TypeError, subprocess.SubprocessError,

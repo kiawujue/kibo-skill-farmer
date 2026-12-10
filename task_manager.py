@@ -263,6 +263,7 @@ class TaskManager:
             'activation_timeout': pet_initializer.DEFAULT_ACTIVATION_TIMEOUT,
             'capture_settle_delay': calibration.DEFAULT_CAPTURE_SETTLE_DELAY,
             **select_pets.DEFAULT_CHALLENGE_DELAYS,
+            'esc_retry_count': select_pets.DEFAULT_ESC_RETRY_COUNT,
             'debug': False,
             'stop_hotkey': DEFAULT_STOP_HOTKEY,
         }
@@ -274,16 +275,22 @@ class TaskManager:
                 data.setdefault('init_page_turn_interval', data['page_turn_interval'])
             delays = {
                 key: float(data.get(key, defaults[key]))
-                for key in defaults if key not in ('stop_hotkey', 'debug')
+                for key in defaults if key not in ('stop_hotkey', 'debug', 'esc_retry_count')
             }
             if any(not select_pets.valid_delay(key, delay) for key, delay in delays.items()):
+                raise ValueError
+            esc_retry_count = data.get('esc_retry_count', defaults['esc_retry_count'])
+            if type(esc_retry_count) is not int or esc_retry_count < 1:
                 raise ValueError
             stop_hotkey = data.get('stop_hotkey', defaults['stop_hotkey'])
             _parse_hotkey(stop_hotkey)
             debug = data.get('debug', defaults['debug'])
             if not isinstance(debug, bool):
                 raise ValueError
-            return {**delays, 'debug': debug, 'stop_hotkey': stop_hotkey}
+            return {
+                **delays, 'esc_retry_count': esc_retry_count,
+                'debug': debug, 'stop_hotkey': stop_hotkey,
+            }
         except (OSError, ValueError, TypeError, json.JSONDecodeError):
             return defaults
 
@@ -310,6 +317,12 @@ class TaskManager:
         frame.pack(fill='both', expand=True)
         frame.columnconfigure(3, weight=1)
         frame.rowconfigure(3, weight=1)
+        region_dialog = tk.Toplevel(self.root)
+        region_dialog.title('编辑识别区')
+        region_dialog.transient(self.root)
+        region_dialog.geometry('1080x720')
+        region_dialog.minsize(900, 600)
+        region_dialog.withdraw()
         initialization_fields = (
             ('window_activation_delay', '窗口激活等待', '请求置前后等待，初始化、挑战和截图共用'),
             ('activation_retry_interval', '激活重试间隔', '初始化置前失败后再次尝试的间隔'),
@@ -332,6 +345,8 @@ class TaskManager:
             ('slot_switch_delay', '切换等待', '开始连按 Q 后，以及按 2 和 3 后各等待一次'),
             ('q_repeat_interval', 'Q 连按间隔', '每次点按 Q 后，到下一次点按的等待'),
             ('interface_load_delay', '界面加载延迟', '按 Esc 或点击编队调整后，操作下一界面前等待'),
+            ('esc_retry_interval', 'Esc 重试间隔', '每次按 Esc 后，等待并识别“重新挑战本间”前的间隔'),
+            ('esc_retry_count', 'Esc 最大尝试次数', '确认识别到“重新挑战本间”前，最多发送 Esc 的次数'),
             ('ocr_poll_interval', '画面检查间隔', '检查挑战按钮出现或消失，以及检查槽位头像的间隔'),
             ('ocr_wait_timeout', '画面等待超时', '等待挑战按钮首次出现或槽位头像变化的时限'),
         )
@@ -362,8 +377,37 @@ class TaskManager:
 
         self._build_ocr_model_picker(frame, dialog)
 
-        region_frame = ttk.LabelFrame(frame, text='游戏截图区域', padding=8)
-        region_frame.grid(row=3, column=0, columnspan=4, sticky='nsew', pady=(0, 10))
+        ttk.Button(
+            frame, text='编辑识别区…', command=lambda: (region_dialog.deiconify(), region_dialog.lift()),
+        ).grid(row=3, column=0, columnspan=4, sticky='w', pady=(8, 10))
+
+        editor_shell = ttk.Frame(region_dialog)
+        editor_shell.pack(fill='both', expand=True)
+        editor_scroll = ttk.Scrollbar(editor_shell, orient='vertical')
+        editor_scroll.pack(side='right', fill='y')
+        editor_canvas = tk.Canvas(editor_shell, highlightthickness=0, yscrollcommand=editor_scroll.set)
+        editor_canvas.pack(side='left', fill='both', expand=True)
+        editor_scroll.configure(command=editor_canvas.yview)
+        editor_content = ttk.Frame(editor_canvas, padding=10)
+        editor_content_id = editor_canvas.create_window((0, 0), window=editor_content, anchor='nw')
+        editor_content.bind(
+            '<Configure>',
+            lambda _event: editor_canvas.configure(scrollregion=editor_canvas.bbox('all')),
+        )
+        editor_canvas.bind(
+            '<Configure>',
+            lambda event: editor_canvas.itemconfigure(
+                editor_content_id, width=event.width,
+                height=max(event.height, editor_content.winfo_reqheight()),
+            ),
+        )
+        region_frame = ttk.LabelFrame(editor_content, text='游戏截图区域', padding=8)
+        region_frame.grid(row=0, column=0, sticky='nsew')
+        editor_content.columnconfigure(0, weight=1)
+        editor_content.rowconfigure(0, weight=1)
+        region_frame.columnconfigure(0, weight=0)
+        region_frame.columnconfigure(1, weight=1)
+        region_frame.rowconfigure(0, weight=1)
         region_frame.columnconfigure(0, weight=0)
         region_frame.columnconfigure(1, weight=1)
         region_frame.rowconfigure(0, weight=1)
@@ -375,7 +419,7 @@ class TaskManager:
         screenshot_frame.columnconfigure(0, weight=1)
         screenshot_frame.rowconfigure(0, weight=1)
         screenshot = tk.Canvas(screenshot_frame, background='#55585e', highlightthickness=0,
-                               width=960, height=620)
+                               width=620, height=480)
         screenshot.grid(row=0, column=0, sticky='nsew')
         preview_prompt = ttk.Label(
             screenshot_frame,
@@ -403,11 +447,15 @@ class TaskManager:
             current_regions = {}
 
         def region_label(name, rect):
-            x, y, right, bottom = _preview_rect_edges(rect)
-            return f'{name}：客户区坐标 左{x} 上{y} 宽{right-x} 高{bottom-y}'
+            normalized = _rect_dict(rect)
+            x, y, width, height = (normalized[key] for key in ('left', 'top', 'width', 'height'))
+            return f'{name} [{x},{y},{width},{height}]'
 
         region_definitions = calibration.REGIONS + calibration.BOTTOM_ROWS + calibration.CHALLENGE_REGIONS
-        challenge_region_labels = dict(calibration.CHALLENGE_REGIONS)
+        region_display_names = {
+            name: label.removeprefix('框选：').strip()
+            for name, label in region_definitions
+        }
 
         def refresh_region_rows():
             for child in left_frame.winfo_children():
@@ -423,11 +471,11 @@ class TaskManager:
                 row=0, column=0, columnspan=2, sticky='ew', pady=6)
             for row, (name, label) in enumerate(region_definitions, start=1):
                 rect = latest.get(name)
-                display = challenge_region_labels.get(name, name)
-                text = region_label(display, rect) if rect else f'{display}：尚未截取'
+                display = region_display_names[name]
+                text = region_label(display, rect) if rect else f'{display}（未截取）'
                 ttk.Label(left_frame, text=text).grid(row=row, column=0, sticky='w', padx=(0, 12), pady=3)
                 button = ttk.Button(left_frame, text='截取', state='normal' if screenshot_image['image'] else 'disabled',
-                                    command=lambda key=name, display=label: recapture(key, display))
+                                    command=lambda key=name, display=region_display_names[name]: recapture(key, display))
                 button.grid(row=row, column=1, sticky='e', pady=3)
                 rows.append((name, rect))
 
@@ -436,7 +484,7 @@ class TaskManager:
                 capture_game()
                 return
             if active_edit['key'] is not None:
-                messagebox.showinfo('编辑中', '请先保存或取消当前区域编辑。', parent=dialog)
+                messagebox.showinfo('编辑中', '请先保存或取消当前区域编辑。', parent=region_dialog)
                 return
             original = _rect_dict(current_regions[key]) if key in current_regions else None
             initial_rect = None
@@ -460,11 +508,11 @@ class TaskManager:
             hwnd, title = selected
             try:
                 image = calibration.capture_for_region_picker(
-                    hwnd, dialog, activation_delay=self.settings['window_activation_delay'],
+                    hwnd, region_dialog, activation_delay=self.settings['window_activation_delay'],
                     settle_delay=self.settings['capture_settle_delay'],
                 )
             except (OSError, RuntimeError, ValueError) as error:
-                messagebox.showerror('截图失败', str(error), parent=dialog)
+                messagebox.showerror('截图失败', str(error), parent=region_dialog)
                 return
             calibration.OUT_DIR.mkdir(parents=True, exist_ok=True)
             image.save(calibration.OUT_DIR / 'region_capture_latest.png')
@@ -477,7 +525,30 @@ class TaskManager:
             if image is None: return
             preview = image.copy()
             from PIL import ImageDraw
+            from PIL import ImageFont
             painter = ImageDraw.Draw(preview)
+
+            try:
+                font = ImageFont.truetype('C:/Windows/Fonts/msyh.ttc', 42)
+            except OSError:
+                font = ImageFont.load_default(size=42)
+
+            def draw_region_label(rect, name, color):
+                left, top, right, bottom = rect
+                label = region_display_names.get(name, name)
+                text_box = painter.textbbox((0, 0), label, font=font, stroke_width=2)
+                text_width = text_box[2] - text_box[0]
+                text_height = text_box[3] - text_box[1]
+                label_x = max(0, min(left, image.width - text_width - 12))
+                label_y = max(0, top - text_height - 12)
+                painter.rectangle(
+                    (label_x, label_y, label_x + text_width + 12, label_y + text_height + 10),
+                    fill='#101820', outline=color, width=2,
+                )
+                painter.text(
+                    (label_x + 6, label_y + 3), label, font=font, fill='#ffff00',
+                    stroke_width=2, stroke_fill='#000000',
+                )
             for name, rect in current_regions.items():
                 try:
                     left, top, right, bottom = _scale_rect(
@@ -489,8 +560,8 @@ class TaskManager:
                 top = max(0, min(image.height - 1, top))
                 right = max(left + 1, min(image.width - 1, right))
                 bottom = max(top + 1, min(image.height - 1, bottom))
-                painter.rectangle((left, top, right, bottom), outline='#36d477', width=3)
-                painter.text((left+3, top+3), name, fill='#fff35c')
+                painter.rectangle((left, top, right, bottom), outline='#00e676', width=5)
+                draw_region_label((left, top, right, bottom), name, '#00e676')
             key, rect = active_edit['key'], active_edit['rect']
             if key and rect:
                 try:
@@ -499,12 +570,11 @@ class TaskManager:
                     y = max(0, min(image.height - 1, y))
                     right = max(x + 1, min(image.width - 1, right))
                     bottom = max(y + 1, min(image.height - 1, bottom))
-                    painter.rectangle((x, y, right, bottom), outline='#ff4040', width=4)
+                    painter.rectangle((x, y, right, bottom), outline='#ff3030', width=7)
+                    draw_region_label((x, y, right, bottom), key, '#ff3030')
                 except (KeyError, TypeError, ValueError, OverflowError):
                     pass
-            # Fit the complete capture inside the actual canvas viewport. The old
-            # 760px width target could exceed the canvas (which is narrower because
-            # the edit buttons/scrollbar share this row), hiding the right edge.
+            # Fit the complete capture inside the editor preview viewport.
             screenshot.update_idletasks()
             viewport_width = max(1, screenshot.winfo_width() - 4)
             viewport_height = max(1, screenshot.winfo_height() - 4)
@@ -539,6 +609,11 @@ class TaskManager:
         screenshot.bind('<ButtonPress-1>', preview_down)
         screenshot.bind('<B1-Motion>', preview_drag)
         screenshot.bind('<ButtonRelease-1>', lambda _event: screenshot_image.update(start=None))
+        screenshot.bind(
+            '<Configure>',
+            lambda _event: screenshot.after_idle(draw_preview)
+            if screenshot_image['image'] is not None else None,
+        )
 
         def finish_region_edit():
             key = active_edit['key']
@@ -551,12 +626,13 @@ class TaskManager:
             active_edit.update(key=None, original=None, rect=None)
             for button in operation_buttons.values(): button.configure(state='disabled')
             refresh_region_rows()
+            draw_preview()
 
         def save_edit():
             key = active_edit['key']
             rect = active_edit['rect']
             if key is None or rect is None:
-                messagebox.showwarning('没有选区', '请先在截图上拖动框选区域。', parent=dialog)
+                messagebox.showwarning('没有选区', '请先在截图上拖动框选区域。', parent=region_dialog)
                 return
             try:
                 saved_rect = save_region_config(
@@ -565,9 +641,9 @@ class TaskManager:
                 current_regions[key] = saved_rect
                 pet_initializer.INDEX_PATH.unlink(missing_ok=True)
                 self.check_initialized()
-                self.status_var.set(f'已更新截图区域：{key}；请重新初始化宠物位置。')
+                self.status_var.set(f'已更新截图区域：{region_display_names[key]}；请重新初始化宠物位置。')
             except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as error:
-                messagebox.showerror('保存区域失败', str(error), parent=dialog)
+                messagebox.showerror('保存区域失败', str(error), parent=region_dialog)
                 return
             active_edit['original'] = dict(saved_rect)
             finish_region_edit()
@@ -656,8 +732,15 @@ class TaskManager:
 
         def save():
             try:
-                delays = {key: float(var.get()) for key, var in delay_vars.items()}
-                if any(not select_pets.valid_delay(key, delay) for key, delay in delays.items()):
+                delays = {
+                    key: int(var.get()) if key == 'esc_retry_count' else float(var.get())
+                    for key, var in delay_vars.items()
+                }
+                if any(
+                    (not select_pets.valid_delay(key, delay) if key != 'esc_retry_count'
+                     else delay < 1)
+                    for key, delay in delays.items()
+                ):
                     raise ValueError
             except ValueError:
                 messagebox.showwarning(
@@ -1204,6 +1287,7 @@ class TaskManager:
                    '--page-turn-interval', str(self.settings['page_turn_interval'])]
         for key in select_pets.DEFAULT_CHALLENGE_DELAYS:
             command.extend(('--' + key.replace('_', '-'), str(self.settings[key])))
+        command.extend(('--esc-retry-count', str(self.settings['esc_retry_count'])))
         if self.smart_match_var.get():
             command.append('--smart-match')
         for name in targets:

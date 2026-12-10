@@ -107,6 +107,53 @@ class ChallengeFlowTests(unittest.TestCase):
         game.press('q')
         press.assert_called_once_with('q', _pause=False)
 
+    @patch('select_pets.time.sleep')
+    def test_escape_retries_until_retry_button_is_recognized(self, sleep):
+        game = object.__new__(Game)
+        game.press = Mock()
+        game.read_region_text = Mock(side_effect=['', '重新挑战本间'])
+
+        game.confirm_escape_menu(retry_count=5, retry_interval=0.15)
+
+        self.assertEqual(game.press.call_args_list, [call('esc'), call('esc')])
+        self.assertEqual(game.read_region_text.call_args_list, [
+            call('challenge_retry'), call('challenge_retry'),
+        ])
+        self.assertEqual(sleep.call_args_list, [call(0.15), call(0.15)])
+
+    @patch('select_pets.time.sleep')
+    def test_escape_stops_without_progress_after_retries_are_exhausted(self, sleep):
+        game = object.__new__(Game)
+        game.press = Mock()
+        game.read_region_text = Mock(return_value='')
+        game.debug = False
+
+        with patch('builtins.print'), self.assertRaisesRegex(RuntimeError, '未更新本轮进度'):
+            game.confirm_escape_menu(retry_count=3, retry_interval=0.1)
+
+        self.assertEqual(game.press.call_args_list, [call('esc')] * 3)
+        self.assertEqual(game.read_region_text.call_count, 3)
+        self.assertEqual(sleep.call_args_list, [call(0.1)] * 3)
+
+    @patch('select_pets.time.sleep')
+    @patch('select_pets.save_progress')
+    @patch('select_pets.q_skill_loop', side_effect=lambda _game, stop, _interval: stop.wait())
+    @patch('select_pets.select_initialized_team')
+    def test_failed_escape_confirmation_does_not_save_challenge_progress(
+            self, _select_team, _q_loop, save, _sleep):
+        self.records = self.records[:1]
+        self.game.progress = {'甲甲甲': 12}
+        self.game.confirm_escape_menu.side_effect = RuntimeError('Esc 确认失败')
+
+        with patch('select_pets.print'), self.assertRaisesRegex(RuntimeError, 'Esc 确认失败'):
+            run_challenges(
+                self.game, self.records, ['甲甲甲'], {'甲甲甲'}, False, 0.1,
+                None, entry_delay=0, forward_duration=0.8, selection_delay=0.2,
+                slot_switch_delay=0,
+            )
+
+        save.assert_not_called()
+
     def test_selection_screen_waits_for_start_challenge_button_text(self):
         game = object.__new__(Game)
         game.wait_for_text = Mock()
@@ -201,7 +248,8 @@ class ChallengeFlowTests(unittest.TestCase):
             call.game.press('q'),
             call.sleep(0.4), call.game.press('2'),
             call.sleep(0.4), call.game.press('3'),
-            call.sleep(0.4), call.game.press('esc'),
+            call.sleep(0.4),
+            call.game.confirm_escape_menu(5, 0.2),
         ])
 
     @patch('select_pets.time.sleep')
@@ -250,6 +298,7 @@ class ChallengeFlowTests(unittest.TestCase):
         trace = Mock()
         trace.attach_mock(self.game.press, 'press')
         trace.attach_mock(self.game.click_challenge_button, 'challenge_button')
+        trace.attach_mock(self.game.confirm_escape_menu, 'confirm_escape_menu')
         trace.attach_mock(sleep, 'sleep')
         trace.attach_mock(self.game.wait_for_selection_screen, 'wait_for_selection_screen')
         with patch('select_pets.print'):
@@ -272,9 +321,11 @@ class ChallengeFlowTests(unittest.TestCase):
         )], [
             call.wait_for_selection_screen(),
             call.challenge_button('challenge_dismiss', '点击任意处关闭'),
-            call.press('esc'), call.sleep(0.6), call.challenge_button('challenge_retry', '重新挑战本间'),
+            call.confirm_escape_menu(5, 0.2), call.sleep(0.6),
+            call.challenge_button('challenge_retry', '重新挑战本间'),
             call.challenge_button('challenge_dismiss', '点击任意处关闭'),
-            call.press('esc'), call.sleep(0.6), call.challenge_button('challenge_edit_team', '编队调整'),
+            call.confirm_escape_menu(5, 0.2), call.sleep(0.6),
+            call.challenge_button('challenge_edit_team', '编队调整'),
             call.sleep(0.6), call.challenge_button('challenge_confirm_team', '确认'),
             call.wait_for_selection_screen(),
         ])
@@ -294,7 +345,8 @@ class ChallengeFlowTests(unittest.TestCase):
                 slot_switch_delay=0,
             )
         self.assertEqual(save.call_args, call('progress.json', {'甲甲甲': 50}))
-        self.game.press.assert_has_calls([call('2'), call('3'), call('esc')])
+        self.game.press.assert_has_calls([call('2'), call('3')])
+        self.game.confirm_escape_menu.assert_called_once_with(5, 0.2)
         self.assertEqual(select_team.call_count, 1)
         self.assertEqual(self.game.wait_for_selection_screen.call_count, 2)
 
