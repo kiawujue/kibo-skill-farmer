@@ -1,0 +1,12 @@
+{
+  "page_switch_delay": 0.25,
+  "scroll_delay": 0.25,
+  "initial_delay": 0.5,
+  "page_turn_interval": 0.2,
+  "entry_delay": 0.3,
+  "forward_duration": 0.8,
+  "slot_switch_delay": 0.25,
+  "q_press_duration": 0.1,
+  "debug": false,
+  "stop_hotkey": "Ctrl+B"
+}

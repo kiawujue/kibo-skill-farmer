@@ -1,0 +1,13 @@
+cnocr:
+  rec_model_name: multi_PP-OCRv6_small
+  det_model_name: naive_det
+  rec_model_backend: onnx
+  context: gpu
+  det_model_backend: onnx
+  cand_alphabet: null
+  rec_model_fp: null
+  rec_vocab_fp: null
+  rec_lang_type: null
+  rec_more_configs: {}
+  det_model_fp: null
+  det_more_configs: {}

@@ -1,0 +1,93 @@
+{
+  "window": {
+    "title": "AzurPromilia",
+    "client_width": 1920,
+    "client_height": 1080
+  },
+  "coordinate_space": "window_client_pixels",
+  "regions": {
+    "pet_page_left_arrow": {
+      "left": 315,
+      "top": 199,
+      "width": 36,
+      "height": 38
+    },
+    "pet_page_arrow": {
+      "left": 534,
+      "top": 195,
+      "width": 42,
+      "height": 44
+    },
+    "pet_page_number": {
+      "left": 378,
+      "top": 193,
+      "width": 128,
+      "height": 44
+    },
+    "pet_list": {
+      "left": 76,
+      "top": 247,
+      "width": 721,
+      "height": 580
+    },
+    "pet_list_bottom_rows": {
+      "left": 68,
+      "top": 594,
+      "width": 727,
+      "height": 292
+    },
+    "slot_1": {
+      "left": 1247,
+      "top": 520,
+      "width": 64,
+      "height": 64
+    },
+    "slot_2": {
+      "left": 1428,
+      "top": 520,
+      "width": 64,
+      "height": 66
+    },
+    "slot_3": {
+      "left": 1613,
+      "top": 518,
+      "width": 62,
+      "height": 64
+    },
+    "start_challenge": {
+      "left": 1289,
+      "top": 864,
+      "width": 468,
+      "height": 74
+    },
+    "challenge_dismiss": {
+      "left": 881,
+      "top": 1007,
+      "width": 159,
+      "height": 54
+    },
+    "challenge_retry": {
+      "left": 886,
+      "top": 697,
+      "width": 247,
+      "height": 71
+    },
+    "challenge_edit_team": {
+      "left": 584,
+      "top": 697,
+      "width": 264,
+      "height": 71
+    },
+    "challenge_confirm_team": {
+      "left": 1097,
+      "top": 628,
+      "width": 302,
+      "height": 69
+    }
+  },
+  "ocr": {},
+  "reference_size": {
+    "width": 1920,
+    "height": 1080
+  }
+}
