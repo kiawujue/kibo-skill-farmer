@@ -3,11 +3,11 @@
   "scroll_delay": 0.25,
   "initial_delay": 0.5,
   "page_turn_interval": 0.2,
-  "entry_delay": 0.2,
-  "forward_duration": 0.8,
+  "entry_delay": 0.3,
+  "forward_duration": 0.9,
   "selection_delay": 0.3,
   "slot_switch_delay": 0.3,
   "q_press_duration": 0.1,
-  "debug": false,
+  "debug": true,
   "stop_hotkey": "Ctrl+B"
 }

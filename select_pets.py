@@ -255,7 +255,6 @@ class Game:
             label = image.crop(self.regions[region])
             last_text = ocr_text(label, self.ocr_engine).get('text') or ''
             if self.debug:
-                save_debug_crop(label, f'challenge_{region}')
                 logging.getLogger('select_pets').info('OCR wait region=%s text=%r', region, last_text)
             if expected in ''.join(last_text.split()):
                 return
@@ -393,13 +392,6 @@ def select_team(game, progress, targets, max_pages):
     print('已点击开始挑战。', flush=True)
 
 
-def save_debug_crop(image, prefix):
-    """Save a timestamped OCR crop when runtime debug mode is enabled."""
-    DEBUG_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
-    filename = f'{prefix}_{time.strftime("%Y%m%d_%H%M%S")}_{time.time_ns() % 1_000_000_000:09d}.png'
-    image.save(DEBUG_LOG_PATH.parent / filename)
-
-
 def ordered_task_names(records, progress, targets):
     result = []
     seen = set()
@@ -515,7 +507,6 @@ def run_challenges(game, records, chosen, targets, smart, page_turn_interval, co
         time.sleep(CHALLENGE_BUTTON_DELAY)
         game.click(game.center('challenge_confirm_team'))
         game.wait_for_selection_screen()
-        game.click(game.center('slot_1'))
         if not ordered_task_names(records, game.progress, targets):
             print('所有可匹配的宠物任务已完成。', flush=True)
             return

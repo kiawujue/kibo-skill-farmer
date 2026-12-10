@@ -78,6 +78,24 @@ class ChallengeFlowTests(unittest.TestCase):
         game.wait_for_selection_screen()
         game.wait_for_text.assert_called_once_with('start_challenge', '开始挑战')
 
+    @patch('select_pets.time.sleep')
+    @patch('select_pets.ocr_text', return_value={'text': '点击任意处关闭'})
+    @patch('select_pets.calibration.capture_visible_client')
+    def test_debug_wait_does_not_write_challenge_crop_images(self, capture, _ocr, sleep):
+        game = object.__new__(Game)
+        game.hwnd = 123
+        game.regions = {'challenge_dismiss': (0, 0, 20, 10)}
+        game.ocr_engine = object()
+        game.debug = True
+        game.ensure_ready = Mock()
+        capture.return_value = __import__('PIL.Image', fromlist=['Image']).new('RGB', (20, 10))
+
+        with patch('select_pets.save_debug_crop', create=True) as save_crop:
+            game.wait_for_text('challenge_dismiss', '点击任意处关闭')
+
+        save_crop.assert_not_called()
+        sleep.assert_not_called()
+
     @patch('select_pets.pyinput.keyUp')
     @patch('select_pets.pyinput.keyDown')
     def test_q_loop_taps_repeatedly_and_releases_q_when_stopped(self, key_down, key_up):
@@ -165,6 +183,7 @@ class ChallengeFlowTests(unittest.TestCase):
         self.assertEqual(self.game.click.call_args_list.count(
             call(self.game.center('challenge_dismiss'))), 2)
         self.game.wait_for_selection_screen.assert_called_once_with()
+        self.assertNotIn(call(self.game.center('slot_1')), self.game.click.call_args_list)
         self.assertEqual(sleep.call_args_list.count(call(0.2)), 2)
         self.assertEqual(sleep.call_args_list.count(call(0.25)), 2)
 
