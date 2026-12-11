@@ -183,10 +183,10 @@ class TaskManager:
         self.root.protocol('WM_DELETE_WINDOW', self.close)
         self.progress: dict[str, int] = {}
         self.editing_name: str | None = None
+        self.editing_names: list[str] = []
         self.editing_location = None
         self.editing_slot = False
         self._suspend_editor_events = False
-        self._editor_save_after = None
         self.loaded_ok = False
         self.processes: list[tuple[int, str]] = []
         self.process: subprocess.Popen | None = None
@@ -232,11 +232,16 @@ class TaskManager:
         create_frame.grid(row=1, column=0, sticky='ew', pady=(0, 10))
         ttk.Label(create_frame, text='宠物名称').grid(row=0, column=0, sticky='w', padx=(0, 8), pady=4)
         name_entry = ttk.Entry(create_frame, textvariable=self.name_var)
+        self.name_entry = name_entry
         name_entry.grid(row=0, column=1, sticky='ew', pady=4)
         ttk.Label(create_frame, text='任务进度').grid(row=1, column=0, sticky='w', padx=(0, 8), pady=4)
         count_entry = ttk.Entry(create_frame, textvariable=self.count_var, width=8)
+        self.count_entry = count_entry
         count_entry.grid(row=1, column=1, sticky='w', pady=4)
-        ttk.Label(create_frame, text='次').grid(row=1, column=1, sticky='w', padx=(76, 0), pady=4)
+        self.count_suffix_label = ttk.Label(create_frame, text='次')
+        self.count_suffix_label.grid(row=1, column=1, sticky='w', padx=(76, 0), pady=4)
+        self.multi_edit_hint = ttk.Label(create_frame, text='')
+        self.multi_edit_hint.grid(row=1, column=1, sticky='w', padx=(104, 0), pady=4)
         ttk.Label(create_frame, text='位置').grid(row=2, column=0, sticky='w', padx=(0, 8), pady=4)
         self.position_controls = ttk.Frame(create_frame)
         self.position_controls.grid(row=2, column=1, sticky='w', pady=4)
@@ -255,9 +260,6 @@ class TaskManager:
         self.new_task_button = ttk.Button(
             create_frame, text='新建', command=self.create_task, state='disabled', width=9)
         self.new_task_button.grid(row=0, column=2, rowspan=3, padx=(12, 0), sticky='ns')
-        self.apply_edit_button = ttk.Button(
-            create_frame, text='保存', command=self.apply_task_edit, state='disabled', width=9)
-        self.apply_edit_button.grid(row=0, column=3, rowspan=3, padx=(6, 0), sticky='ns')
         name_entry.bind('<Return>', lambda _event: self.create_task())
         count_entry.bind('<Return>', lambda _event: self.create_task())
         self.name_var.trace_add('write', self.on_editor_changed)
@@ -289,7 +291,9 @@ class TaskManager:
         list_frame.grid(row=3, column=0, sticky='nsew', pady=(0, 10))
         list_frame.columnconfigure(0, weight=1)
         list_frame.rowconfigure(2, weight=1)
-        ttk.Label(list_frame, text='按照列表执行任务').grid(row=0, column=0, sticky='w', pady=(0, 6))
+        self.count_suffix_label = ttk.Label(create_frame, text='次')
+        self.count_suffix_label.grid(row=1, column=1, sticky='w', padx=(76, 0), pady=4)
+        self.multi_edit_hint = ttk.Label(create_frame, text='')
         list_toolbar = ttk.Frame(list_frame)
         list_toolbar.grid(row=1, column=0, columnspan=2, sticky='ew', pady=(0, 6))
         self.delete_tasks_button = ttk.Button(
@@ -438,6 +442,7 @@ class TaskManager:
         )
         selection_fields = (
             ('page_turn_interval', '翻页等待', '任务选宠切换栏位时每次点击箭头后的等待'),
+            ('pet_scroll_duration', '滚轮时间', '将 -10 的滚动量分散到此时长内完成，初始化和选宠共用'),
             ('selection_delay', '到页刷新等待', '确认目标小屋栏后，滚动或点击奇波前等待'),
             ('pet_scroll_down_delay', '下滚刷新等待', '滚到下半区后，点击奇波前等待'),
         )
@@ -1006,6 +1011,7 @@ class TaskManager:
                     log.flush()
             command = [sys.executable, str(pet_initializer.__file__), '--regions', str(calibration.CONFIG_PATH),
                        '--page-turn-interval', str(self.settings['init_page_turn_interval']),
+                       '--pet-scroll-duration', str(self.settings['pet_scroll_duration']),
                        '--recognition-delay', str(self.settings['recognition_delay']),
                        '--window-activation-delay', str(self.settings['window_activation_delay']),
                        '--window-title', selected[1]]
@@ -1109,11 +1115,7 @@ class TaskManager:
             self.refresh_tasks()
             messagebox.showerror('删除失败', str(error), parent=parent or self.root)
             return False
-
         if self.editing_name in names:
-            if self._editor_save_after is not None:
-                self.root.after_cancel(self._editor_save_after)
-                self._editor_save_after = None
             self.editing_name = None
             self._set_editor_values('', '0')
             self._clear_position_vars()
@@ -1374,14 +1376,17 @@ class TaskManager:
         return self.processes[index] if 0 <= index < len(self.processes) else None
 
     def create_task(self):
-        name = select_pets.normalize(self.name_var.get().strip())
-        try:
-            count = int(self.count_var.get().strip())
-        except ValueError:
-            messagebox.showwarning('任务进度无效', f'请输入 0 到 {select_pets.GOAL} 之间的整数。', parent=self.root)
+        if len(getattr(self, 'editing_names', [])) > 1:
+            self._save_bulk_progress()
             return
-        if not 0 <= count <= select_pets.GOAL:
-            messagebox.showwarning('任务进度无效', f'请输入 0 到 {select_pets.GOAL} 之间的整数。', parent=self.root)
+        if self.editing_slot:
+            count = self._read_editor_count()
+            if count is not None:
+                self._save_slot_edit(select_pets.normalize(self.name_var.get().strip()), count)
+            return
+        name = select_pets.normalize(self.name_var.get().strip())
+        count = self._read_editor_count()
+        if count is None:
             return
         if not self.loaded_ok or self.process is not None:
             return
@@ -1389,6 +1394,36 @@ class TaskManager:
             messagebox.showwarning('宠物名称无效', '新建任务时名称不能为空。', parent=self.root)
             return
         self._save_slot_edit(name, count)
+
+    def _read_editor_count(self):
+        try:
+            count = int(self.count_var.get().strip())
+        except ValueError:
+            messagebox.showwarning('任务进度无效', f'请输入 0 到 {select_pets.GOAL} 之间的整数。', parent=self.root)
+            return None
+        if not 0 <= count <= select_pets.GOAL:
+            messagebox.showwarning('任务进度无效', f'请输入 0 到 {select_pets.GOAL} 之间的整数。', parent=self.root)
+            return None
+        return count
+
+    def _save_bulk_progress(self):
+        names = list(self.editing_names)
+        count = self._read_editor_count()
+        if count is None:
+            return
+        old_progress = self.progress.copy()
+        for name in names:
+            self.progress[name] = count
+        if not self.save_tasks():
+            self.progress = old_progress
+            return
+        self.editing_names = list(names)
+        self.refresh_tasks()
+        selected = [iid for iid, name in self._slot_names.items() if name in names]
+        self.tree.selection_set(selected)
+        self.status_var.set(f'已保存 {len(names)} 个任务的进度：{count}/{select_pets.GOAL}。')
+        if len(selected) > 1:
+            self.on_task_selected()
 
     def _read_editor_location(self):
         values = tuple(var.get().strip() for var in (self.house_var, self.row_var, self.column_var))
@@ -1417,9 +1452,6 @@ class TaskManager:
         path = pet_initializer.INDEX_PATH
         temporary = None
         old_progress = self.progress.copy()
-        if self._editor_save_after is not None:
-            self.root.after_cancel(self._editor_save_after)
-            self._editor_save_after = None
         try:
             data = None
             if location is not None or old_location is not None or (name != old_name and path.exists()):
@@ -1482,12 +1514,12 @@ class TaskManager:
         self.status_var.set(f'已保存任务，位置为{_location_text(location)}。')
 
     def apply_task_edit(self):
-        if self.editing_slot:
-            self.create_task()
+        self.create_task()
 
     def clear_task_editor(self):
         self.editing_slot = False
         self.editing_name = None
+        self.editing_names = []
         self.editing_location = None
         self._set_editor_values('', '0')
         self._clear_position_vars()
@@ -1514,48 +1546,33 @@ class TaskManager:
     def on_editor_changed(self, *_args):
         if self._suspend_editor_events:
             return
-        entered_name = select_pets.normalize(self.name_var.get().strip())
         self._update_new_task_button()
-
-        if self._editor_save_after is not None:
-            self.root.after_cancel(self._editor_save_after)
-            self._editor_save_after = None
-        if self.editing_name is not None and entered_name == self.editing_name:
-            self._editor_save_after = self.root.after(350, self._autosave_selected_task)
 
     def _update_new_task_button(self):
         name = select_pets.normalize(self.name_var.get().strip())
-        can_create = self.loaded_ok and (self.editing_slot or bool(name))
-        self.new_task_button.configure(text='保存' if self.editing_slot else '新建')
+        bulk_edit = len(getattr(self, 'editing_names', [])) > 1
+        can_create = self.loaded_ok and (bulk_edit or self.editing_slot or bool(name))
+        editing = self.editing_slot or bulk_edit
+        self.new_task_button.configure(text='保存' if editing else '新建')
         self.new_task_button.configure(state='normal' if can_create else 'disabled')
-        can_apply = self.loaded_ok and self.editing_slot
-        self.apply_edit_button.configure(state='normal' if can_apply else 'disabled')
-
-    def _autosave_selected_task(self):
-        self._editor_save_after = None
-        name = self.editing_name
-        if name is None or select_pets.normalize(self.name_var.get().strip()) != name:
-            return
-        raw_count = self.count_var.get().strip()
-        try:
-            count = int(raw_count)
-        except ValueError:
-            return
-        if not 0 <= count <= select_pets.GOAL or self.progress.get(name) == count:
-            return
-        old_count = self.progress[name]
-        self.progress[name] = count
-        if not self.save_tasks():
-            self.progress[name] = old_count
-            self._set_editor_values(name, str(old_count))
-            return
-        self.refresh_tasks()
-        self.status_var.set(f'已自动保存：{name}，{count}/{select_pets.GOAL}')
+        self.name_entry.configure(state='disabled' if bulk_edit else 'normal')
+        if bulk_edit:
+            self._set_position_state('disabled')
+            self.count_entry.configure(state='normal')
+            self.multi_edit_hint.configure(text='正在编辑多个任务进度')
+        else:
+            self.count_suffix_label.configure(state='normal')
+            self.multi_edit_hint.configure(text='')
 
     def refresh_tasks(self):
+        selected_names = set(getattr(self, 'editing_names', []))
         indexed = {}
+        indexed_by_name = {}
         try:
             for record in pet_initializer.load_index()['records']:
+                record_name = select_pets.normalize(record.get('name', ''))
+                if record_name:
+                    indexed_by_name[record_name] = record
                 location = _record_location(record)
                 if location:
                     indexed[location] = record
@@ -1578,6 +1595,8 @@ class TaskManager:
                                        if select_pets.normalize(record.get('name', '')) == name), None))
                 or (MAX_HOUSE + 1, GRID_ROWS + 1, GRID_COLUMNS + 1), name,
             ), reverse=self.descending_var.get())
+        elif self.sort_var.get() == '初始化顺序':
+            names.sort(key=lambda name: indexed_by_name.get(name, {}).get('scan_order', 10**9))
         self.tree.delete(*self.tree.get_children())
         self._slot_names = {}
         self._slot_records = {}
@@ -1592,15 +1611,10 @@ class TaskManager:
                                  _location_text(_record_location(self._slot_records[iid])),
                                  f'{self.progress.get(name, 0)}/{select_pets.GOAL}',
                              ))
-        if self.sort_var.get() == '初始化顺序':
-            by_name = {select_pets.normalize(record.get('name', '')): record
-                       for record in indexed.values() if select_pets.normalize(record.get('name', ''))}
-            ordered = sorted(names, key=lambda name: by_name.get(name, {}).get('scan_order', 10**9))
-            if self.descending_var.get():
-                ordered.reverse()
-            for name in ordered:
-                item = next(iid for iid, item_name in self._slot_names.items() if item_name == name)
-                self.tree.move(item, '', 'end')
+        selected = [iid for iid, name in self._slot_names.items() if name in selected_names]
+        if selected:
+            self.tree.selection_set(selected)
+            self.root.after_idle(self.on_task_selected)
 
     def set_sort(self, field):
         self.sort_var.set(field)
@@ -1628,6 +1642,21 @@ class TaskManager:
 
     def on_task_selected(self, _event=None):
         selection = self.tree.selection()
+        self.editing_names = [self._slot_names.get(iid, '') for iid in selection
+                              if self._slot_names.get(iid)]
+        if len(selection) > 1:
+            self.editing_name = None
+            self.editing_location = None
+            self.editing_slot = False
+            self.create_frame.configure(text='编辑任务')
+            self._set_editor_values('*', '*')
+            self.name_entry.configure(state='disabled')
+            self._set_position_state('disabled')
+            self.count_entry.configure(state='normal')
+            self.multi_edit_hint.configure(text='正在编辑多个任务进度')
+            self.new_task_button.configure(text='保存')
+            self._update_new_task_button()
+            return
         if len(selection) == 1:
             iid = selection[0]
             name = getattr(self, '_slot_names', {}).get(iid, '')
@@ -1637,10 +1666,11 @@ class TaskManager:
             self.editing_location = location
             self.editing_slot = True
             self.create_frame.configure(text='编辑任务')
-            if self._editor_save_after is not None:
-                self.root.after_cancel(self._editor_save_after)
-                self._editor_save_after = None
             self._set_editor_values(name, str(self.progress.get(name, 0)))
+            self.name_entry.configure(state='normal')
+            self.count_entry.configure(state='normal')
+            self.count_suffix_label.configure(state='normal')
+            self.multi_edit_hint.configure(text='')
             if location is None:
                 self._clear_position_vars()
             else:
@@ -1650,9 +1680,15 @@ class TaskManager:
             self._update_new_task_button()
         else:
             self.editing_name = None
+            self.editing_names = []
             self.editing_slot = False
             self.create_frame.configure(text='创建任务')
+            self._set_position_state('normal')
             self._set_editor_values('', '0')
+            self.name_entry.configure(state='normal')
+            self.count_entry.configure(state='normal')
+            self.count_suffix_label.configure(state='normal')
+            self.multi_edit_hint.configure(text='')
             self._clear_position_vars()
             self._set_position_state('normal')
             self.new_task_button.configure(text='新建')

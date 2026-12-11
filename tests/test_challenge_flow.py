@@ -3,7 +3,7 @@ from unittest.mock import Mock, call, patch
 
 from PIL import Image
 
-from select_pets import q_skill_loop, run_challenges, select_initialized_team
+from select_pets import q_skill_loop, run_challenges, scroll_pet_list, select_initialized_team
 from select_pets import Game
 
 
@@ -16,6 +16,29 @@ class ChallengeFlowTests(unittest.TestCase):
         self.game = Mock()
         self.game.progress_path = 'progress.json'
         self.game.progress = {'甲甲甲': 49, '乙乙乙': 48}
+
+    def test_scroll_pet_list_spreads_total_minus_ten_over_duration(self):
+        scroll = Mock()
+        sleep = Mock()
+
+        scroll_pet_list(scroll, 0.5, sleep=sleep)
+
+        self.assertEqual(scroll.call_args_list, [call(-1)] * 10)
+        self.assertEqual(sleep.call_args_list, [call(0.05)] * 9)
+
+    def test_scroll_pet_list_zero_duration_sends_one_event(self):
+        scroll = Mock()
+        sleep = Mock()
+
+        scroll_pet_list(scroll, 0, sleep=sleep)
+
+        scroll.assert_called_once_with(-10)
+        sleep.assert_not_called()
+
+    def test_scroll_pet_list_rejects_invalid_duration(self):
+        for duration in (-0.1, 10.1, float('nan')):
+            with self.subTest(duration=duration), self.assertRaises(ValueError):
+                scroll_pet_list(Mock(), duration)
 
     @patch('select_pets.time.sleep')
     def test_selects_slot_before_page_switch_then_clicks_pet(self, sleep):

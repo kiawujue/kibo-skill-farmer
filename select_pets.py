@@ -23,6 +23,7 @@ from ocr_config import DEFAULT_PET_NAME_CONFIDENCE, create_cnocr_engine
 
 GOAL = 50
 DEFAULT_PAGE_TURN_INTERVAL = 0.1
+DEFAULT_PET_SCROLL_DURATION = 0.5
 DEFAULT_CHALLENGE_DELAYS = {
     'entry_delay': 0.2,
     'forward_duration': 1.0,
@@ -31,6 +32,7 @@ DEFAULT_CHALLENGE_DELAYS = {
     'interface_load_delay': 0.35,
     'esc_retry_interval': 0.2,
     'pet_scroll_down_delay': 0.5,
+    'pet_scroll_duration': DEFAULT_PET_SCROLL_DURATION,
     'shift_tap_interval': 0.15,
     'q_repeat_interval': 0.01,
     'ocr_poll_interval': 0.2,
@@ -47,6 +49,21 @@ def valid_delay(key, seconds):
         'page_turn_interval', 'init_page_turn_interval', 'ocr_poll_interval', 'esc_retry_interval',
     )
     return 0 <= seconds <= upper_limit and (not requires_positive or seconds > 0)
+
+
+def scroll_pet_list(scroll_function, duration=DEFAULT_PET_SCROLL_DURATION, *, sleep=time.sleep):
+    """Send a total -10 wheel movement spread over the requested duration."""
+    if not math.isfinite(duration) or duration < 0 or duration > 10:
+        raise ValueError('滚轮时间必须在 0 到 10 秒之间。')
+    if duration == 0:
+        scroll_function(-10)
+        return
+    steps = 10
+    interval = duration / (steps - 1)
+    for step in range(steps):
+        scroll_function(-1)
+        if step + 1 < steps:
+            sleep(interval)
 
 
 COLUMNS = 5
@@ -353,6 +370,31 @@ class Game:
             time.sleep(self.ocr_poll_interval)
         raise RuntimeError(f'等待「{expected}」超时（区域 {region}，最后识别为 {last_text!r}）。')
 
+    def wait_for_page(self, target_page):
+        """Wait until the pet-hut page indicator shows the requested page."""
+        from pet_initializer import read_page_number
+
+        deadline = time.monotonic() + self.ocr_wait_timeout
+        displayed_page = None
+        while time.monotonic() < deadline:
+            self.ensure_ready()
+            image = calibration.capture_visible_client(self.hwnd)
+            if image.size != self.size:
+                raise RuntimeError('游戏客户区分辨率改变，请停止操作并重新运行。')
+            try:
+                displayed_page = read_page_number(
+                    image, self.regions['pet_page_number'], self.ocr_engine,
+                )
+            except (RuntimeError, ValueError, TypeError):
+                displayed_page = None
+            if displayed_page == target_page:
+                return
+            time.sleep(self.ocr_poll_interval)
+        raise RuntimeError(
+            f'切换到 {target_page} 号小屋后，等待页面刷新超时'
+            f'（最后识别为 {displayed_page!r}）。'
+        )
+
     def wait_for_selection_screen(self):
         """Wait until CnOCR recognizes the start-challenge label in its button region."""
         self.wait_for_text('start_challenge', '开始挑战')
@@ -438,7 +480,7 @@ class Game:
                 f'实际光标位置 {actual}。'
             )
         self.ensure_ready()
-        pyinput.scroll(-10)
+        scroll_pet_list(pyinput.scroll, self.pet_scroll_duration)
         time.sleep(self.pet_scroll_down_delay)
 
     def switch_to_page(self, target_page, delay, current_page=None):
@@ -518,13 +560,31 @@ def select_initialized_team(game, records, progress, chosen_names, delay, select
                 slot, name, record['page'], record['row'], record['column'],
             )
         game.click(game.center(slot_region))
-        # The page number is only needed to navigate after entering slot
-        # replacement mode; do not OCR it during the initialization scan.
+        if selection_delay:
+            time.sleep(selection_delay)
+        # The hut animation can lag behind the slot click, especially after
+        # confirming a team change. Retry OCR instead of proceeding with an
+        # empty/invalid page number and leaving the mouse idle.
         from pet_initializer import read_page_number
-        image = calibration.capture_visible_client(game.hwnd)
-        if image.size != game.size:
-            raise RuntimeError('游戏客户区分辨率改变，请停止操作并重新运行。')
-        current_page = read_page_number(image, game.regions['pet_page_number'], game.ocr_engine)
+        deadline = time.monotonic() + game.ocr_wait_timeout
+        current_page = None
+        last_error = None
+        while time.monotonic() < deadline:
+            game.ensure_ready()
+            image = calibration.capture_visible_client(game.hwnd)
+            if image.size != game.size:
+                raise RuntimeError('游戏客户区分辨率改变，请停止操作并重新运行。')
+            try:
+                current_page = read_page_number(image, game.regions['pet_page_number'], game.ocr_engine)
+                if isinstance(current_page, int) and current_page >= 1:
+                    break
+            except (RuntimeError, ValueError, TypeError) as error:
+                last_error = error
+            current_page = None
+            time.sleep(game.ocr_poll_interval)
+        if current_page is None:
+            detail = f'：{last_error}' if last_error else ''
+            raise RuntimeError(f'点击 {slot} 号槽后，等待宠物小屋栏号识别超时{detail}。')
         if getattr(game, 'debug', False):
             logging.getLogger('select_pets').info('slot selection current page=%s', current_page)
         if getattr(game, 'debug', False):
@@ -536,6 +596,10 @@ def select_initialized_team(game, records, progress, chosen_names, delay, select
                 )
             time.sleep(selection_delay)
         game.switch_to_page(record['page'], delay, current_page=current_page)
+        # Do not assume that the page-turn interval means the new page has
+        # finished rendering. Confirm the target page before starting the
+        # configured post-page refresh delay (especially before bottom scroll).
+        game.wait_for_page(record['page'])
         if getattr(game, 'debug', False):
             logging.getLogger('select_pets').info(
                 'selection slot=%s target page reached; waiting %.3fs before pet click',
@@ -728,6 +792,7 @@ def main():
         game = Game(hwnd, size, regions, ocr_engine, args.progress, progress)
         game.debug = args.debug
         game.pet_scroll_down_delay = challenge_delays.pop('pet_scroll_down_delay')
+        game.pet_scroll_duration = challenge_delays.pop('pet_scroll_duration')
         game.shift_tap_interval = challenge_delays.pop('shift_tap_interval')
         game.ocr_poll_interval = challenge_delays.pop('ocr_poll_interval')
         game.ocr_wait_timeout = challenge_delays.pop('ocr_wait_timeout')

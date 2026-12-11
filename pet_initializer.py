@@ -84,6 +84,7 @@ def initialize(hwnd, title, size, regions, ocr_engine, recognition_delay=DEFAULT
                index_path=INDEX_PATH, emit=print, sleep=time.sleep,
                region_size=calibration.REFERENCE_SIZE, *,
                page_turn_interval=select_pets.DEFAULT_PAGE_TURN_INTERVAL, debug=False,
+               pet_scroll_duration=select_pets.DEFAULT_PET_SCROLL_DURATION,
                min_confidence=DEFAULT_PET_NAME_CONFIDENCE):
     """Scan pages in UI order; stop when either visible upper/list or bottom is empty."""
     slice_dirs = ({'top': LOG_PATH.parent / 'top', 'bottom': LOG_PATH.parent / 'bottom'}
@@ -103,6 +104,8 @@ def initialize(hwnd, title, size, regions, ocr_engine, recognition_delay=DEFAULT
         raise ValueError('识别延迟必须为非负的有限秒数。')
     if not math.isfinite(page_turn_interval) or page_turn_interval < 0:
         raise ValueError('翻页间隔必须为非负的有限秒数。')
+    if not math.isfinite(pet_scroll_duration) or not 0 <= pet_scroll_duration <= 10:
+        raise ValueError('滚轮时间必须在 0 到 10 秒之间。')
     LOGGER.info('初始化翻页间隔（秒）=%s；统一识别延迟（秒）=%s',
                 page_turn_interval, recognition_delay)
     LOGGER.info('宠物名称最低置信度=%s', min_confidence)
@@ -179,7 +182,7 @@ def initialize(hwnd, title, size, regions, ocr_engine, recognition_delay=DEFAULT
                 f'鼠标未移动到宠物列表中心：要求屏幕坐标 {point}，实际光标位置 {actual}。'
             )
         ensure_game()
-        pyinput.scroll(-10)
+        select_pets.scroll_pet_list(pyinput.scroll, pet_scroll_duration, sleep=sleep)
 
     def wait_for_page_change(page, arrow_region='pet_page_arrow'):
         """Allow the game animation to finish before retrying an unconfirmed click."""
@@ -383,6 +386,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--regions', type=Path, default=calibration.CONFIG_PATH)
     parser.add_argument('--page-turn-interval', type=float, default=select_pets.DEFAULT_PAGE_TURN_INTERVAL)
+    parser.add_argument('--pet-scroll-duration', type=float,
+                        default=select_pets.DEFAULT_PET_SCROLL_DURATION)
     parser.add_argument('--recognition-delay', type=float, default=DEFAULT_RECOGNITION_DELAY)
     parser.add_argument('--window-activation-delay', type=float, default=DEFAULT_WINDOW_ACTIVATION_DELAY)
     parser.add_argument('--window-title')
@@ -444,6 +449,7 @@ def main():
             recognition_delay=args.recognition_delay,
             min_confidence=min_confidence,
             page_turn_interval=args.page_turn_interval,
+            pet_scroll_duration=args.pet_scroll_duration,
             debug=args.debug,
         )
         emit(f'已识别 {sum(bool(record["name"]) for record in index)} 个宠物，共扫描 {len(index)} 格。')
