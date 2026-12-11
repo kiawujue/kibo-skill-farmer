@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import json
 import logging
 import math
 import re
@@ -22,7 +21,7 @@ from ocr_config import DEFAULT_PET_NAME_CONFIDENCE, load_pet_name_confidence
 import select_pets
 
 
-INDEX_PATH = calibration.OUT_DIR / 'pet_index.json'
+INDEX_PATH = select_pets.PROGRESS_PATH
 LOG_PATH = calibration.ROOT / 'ocr_debug' / 'initialization.log'
 LOGGER = logging.getLogger('pet_initializer')
 PAGE_LIMIT = 200
@@ -66,18 +65,16 @@ def detect_empty(image: Image.Image, box, ocr_engine, rows=4) -> bool:
 
 
 def save_index(path: Path, title: str, size, records):
-    payload = {
+    payload = select_pets.load_pet_data(path)
+    payload.update({
         'schema_version': 1,
         'initialized': True,
         'window': {'title': title, 'client_width': size[0], 'client_height': size[1]},
         'scan_order': True,
         'scan_includes_empty_slots': True,
         'records': records,
-    }
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temp = path.with_name(path.name + '.tmp')
-    temp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    temp.replace(path)
+    })
+    select_pets.save_pet_data(path, payload)
 
 
 def initialize(hwnd, title, size, regions, ocr_engine, recognition_delay=DEFAULT_RECOGNITION_DELAY,
@@ -280,7 +277,7 @@ def initialize(hwnd, title, size, regions, ocr_engine, recognition_delay=DEFAULT
 
 
 def load_index(path=INDEX_PATH):
-    data = json.loads(path.read_text(encoding='utf-8-sig'))
+    data = select_pets.load_pet_data(path)
     if data.get('schema_version') != 1 or data.get('initialized') is not True:
         raise ValueError('宠物索引格式无效或尚未初始化。')
     records = data.get('records')
@@ -353,31 +350,27 @@ def rename_index_task(old_name: str, new_name: str, path=INDEX_PATH):
     for record in data['records']:
         if select_pets.normalize(record['name']) == old_key:
             record['name'] = new_key
-    temp = path.with_name(path.name + '.tmp')
-    temp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    temp.replace(path)
+    select_pets.save_pet_data(path, data)
 
 
-def delete_index_tasks(names, path=INDEX_PATH):
-    """Remove selected pet names from the scan index and renumber its records."""
-    if not path.exists():
-        return 0
+def delete_index_tasks(names, path=INDEX_PATH, *, progress=None):
+    """Remove selected scan records and optionally commit the updated task progress."""
     deleted_names = {select_pets.normalize(name) for name in names}
-    data = load_index(path)
-    records = [record for record in data['records']
+    data = select_pets.load_pet_data(path)
+    old_records = data['records']
+    records = [record for record in old_records
                if select_pets.normalize(record['name']) not in deleted_names]
-    removed = len(data['records']) - len(records)
-    if not removed:
+    removed = len(old_records) - len(records)
+    if not removed and progress is None:
         return 0
-    if not records:
-        path.unlink()
-        return removed
     for order, record in enumerate(records):
         record['scan_order'] = order
     data['records'] = records
-    temp = path.with_name(path.name + '.tmp')
-    temp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    temp.replace(path)
+    if not records:
+        data['initialized'] = False
+    if progress is not None:
+        data['progress'] = progress
+    select_pets.save_pet_data(path, data)
     return removed
 
 

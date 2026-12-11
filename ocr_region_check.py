@@ -236,6 +236,8 @@ def activate_window(hwnd: int, *, delay=DEFAULT_WINDOW_ACTIVATION_DELAY) -> bool
     """Restore and request foreground using the Alt-key workaround used by RF4."""
     if not window_visible(hwnd):
         return False
+    if foreground_window() == hwnd and not window_minimized(hwnd):
+        return True
     if window_minimized(hwnd):
         show_window(hwnd, 9)  # SW_RESTORE
     # Windows restricts SetForegroundWindow; an Alt key event often grants the

@@ -1,570 +1,558 @@
-2026-12-11 17:37:32,961 INFO ========== 初始化开始 =========
-2026-12-11 17:37:32,961 INFO python=C:\Users\Rin\AppData\Local\Programs\Python\Python311\python.exe args={'regions': WindowsPath('D:/ai项目/自动刷奇波特技/ocr_debug/regions.json'), 'page_turn_interval': 0.4, 'recognition_delay': 0.75, 'window_activation_delay': 0.25, 'window_title': 'AzurPromilia', 'debug': True}
-2026-12-11 17:37:32,962 INFO regions=D:\ai项目\自动刷奇波特技\ocr_debug\regions.json calibration_size=(1920, 1080)
-2026-12-11 17:37:32,963 INFO selected hwnd=69682 title=AzurPromilia
-2026-12-11 17:37:32,963 INFO 正在激活游戏窗口…
-2026-12-11 17:37:33,664 INFO 游戏窗口已激活，正在检查分辨率与 OCR 环境…
-2026-12-11 17:37:37,689 INFO use model: C:\Users\Rin\AppData\Roaming\cnocr\2.3\ppocr\ch_PP-OCRv5\ch_PP-OCRv5_rec_infer.onnx
-2026-12-11 17:37:37,972 INFO use rec model: name=ch_PP-OCRv5, backend=onnx, lang_type=ch, fp=C:\Users\Rin\AppData\Roaming\cnocr\2.3\ppocr\ch_PP-OCRv5\ch_PP-OCRv5_rec_infer.onnx
-2026-12-11 17:37:37,972 INFO ocr_engine=CnOCR
-2026-12-11 17:37:37,972 INFO initialized index currently exists=True
-2026-12-11 17:37:37,972 INFO game client resolution=(2560, 1440); scaling calibration regions from (1920, 1080)
-2026-12-11 17:37:37,972 INFO 检测到游戏客户区分辨率 2560×1440，正在按 1920×1080 标定尺寸比例调整扫描区域…
-2026-12-11 17:37:38,025 INFO 初始化翻页间隔（秒）=0.4；统一识别延迟（秒）=0.75
-2026-12-11 17:37:38,025 INFO 宠物名称最低置信度=0.35
-2026-12-11 17:37:38,025 INFO 等待识别延迟后读取当前宠物栏编号…
-2026-12-11 17:37:38,843 INFO 宠物栏编号截图已保存：D:\ai项目\自动刷奇波特技\ocr_debug
-2026-12-11 17:37:38,969 INFO 当前宠物栏：12号；准备回到 1 号栏。
-2026-12-11 17:37:39,040 INFO left click sent region=pet_page_left_arrow client=(444, 290) screen=(446, 387)
-2026-12-11 17:37:39,498 INFO 已确认切换离开 12 号宠物栏，继续扫描。
-2026-12-11 17:37:39,552 INFO left click sent region=pet_page_left_arrow client=(444, 290) screen=(446, 387)
-2026-12-11 17:37:40,009 INFO 已确认切换离开 11 号宠物栏，继续扫描。
-2026-12-11 17:37:40,065 INFO left click sent region=pet_page_left_arrow client=(444, 290) screen=(446, 387)
-2026-12-11 17:37:40,523 INFO 已确认切换离开 10 号宠物栏，继续扫描。
-2026-12-11 17:37:40,580 INFO left click sent region=pet_page_left_arrow client=(444, 290) screen=(446, 387)
-2026-12-11 17:37:41,035 INFO 已确认切换离开 9 号宠物栏，继续扫描。
-2026-12-11 17:37:41,096 INFO left click sent region=pet_page_left_arrow client=(444, 290) screen=(446, 387)
-2026-12-11 17:37:41,551 INFO 已确认切换离开 8 号宠物栏，继续扫描。
-2026-12-11 17:37:41,607 INFO left click sent region=pet_page_left_arrow client=(444, 290) screen=(446, 387)
-2026-12-11 17:37:42,064 INFO 已确认切换离开 7 号宠物栏，继续扫描。
-2026-12-11 17:37:42,121 INFO left click sent region=pet_page_left_arrow client=(444, 290) screen=(446, 387)
-2026-12-11 17:37:42,576 INFO 已确认切换离开 6 号宠物栏，继续扫描。
-2026-12-11 17:37:42,636 INFO left click sent region=pet_page_left_arrow client=(444, 290) screen=(446, 387)
-2026-12-11 17:37:43,092 INFO 已确认切换离开 5 号宠物栏，继续扫描。
-2026-12-11 17:37:43,148 INFO left click sent region=pet_page_left_arrow client=(444, 290) screen=(446, 387)
-2026-12-11 17:37:43,607 INFO 已确认切换离开 4 号宠物栏，继续扫描。
-2026-12-11 17:37:43,670 INFO left click sent region=pet_page_left_arrow client=(444, 290) screen=(446, 387)
-2026-12-11 17:37:44,126 INFO 已确认切换离开 3 号宠物栏，继续扫描。
-2026-12-11 17:37:44,179 INFO left click sent region=pet_page_left_arrow client=(444, 290) screen=(446, 387)
-2026-12-11 17:37:44,634 INFO 已确认切换离开 2 号宠物栏，继续扫描。
-2026-12-11 17:37:44,635 INFO 1号栏编号已确认，等待列表刷新后识别 1 至 4 行…
-2026-12-11 17:37:45,442 INFO page 1 region=pet_row_1 OCR start box=(116, 459, 1049, 484) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:37:45,459 INFO page 1 region=pet_row_1 row=1 column=1 raw_text='乌尔·狼神降临' score=0.9698 accepted_name='乌尔·狼神降临' rejection_reason= slice=page_001_attempt_01_r01_c01.png
-2026-12-11 17:37:45,475 INFO page 1 region=pet_row_1 row=1 column=2 raw_text='蓝羽西格尼' score=0.9931 accepted_name='蓝羽西格尼' rejection_reason= slice=page_001_attempt_01_r01_c02.png
-2026-12-11 17:37:45,487 INFO page 1 region=pet_row_1 row=1 column=3 raw_text='异色森彩灵蝶' score=0.9804 accepted_name='森彩灵蝶' rejection_reason= slice=page_001_attempt_01_r01_c03.png
-2026-12-11 17:37:45,502 INFO page 1 region=pet_row_1 row=1 column=4 raw_text='竖耳蝠' score=0.9879 accepted_name='竖耳蝠' rejection_reason= slice=page_001_attempt_01_r01_c04.png
-2026-12-11 17:37:45,515 INFO page 1 region=pet_row_1 row=1 column=5 raw_text='粒粒大王' score=0.9736 accepted_name='粒粒大王' rejection_reason= slice=page_001_attempt_01_r01_c05.png
-2026-12-11 17:37:45,515 INFO page 1 region=pet_row_2 OCR start box=(121, 655, 1061, 679) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:37:45,536 INFO page 1 region=pet_row_2 row=2 column=1 raw_text='星彩燎焰炽龙' score=0.8900 accepted_name='燎焰炽龙' rejection_reason= slice=page_001_attempt_01_r02_c01.png
-2026-12-11 17:37:45,551 INFO page 1 region=pet_row_2 row=2 column=2 raw_text='（星彩角斗蜥”' score=0.8952 accepted_name=None rejection_reason=invalid_or_short_name slice=page_001_attempt_01_r02_c02.png
-2026-12-11 17:37:45,566 INFO page 1 region=pet_row_2 row=2 column=3 raw_text='丝绒' score=0.9742 accepted_name='丝绒' rejection_reason= slice=page_001_attempt_01_r02_c03.png
-2026-12-11 17:37:45,582 INFO page 1 region=pet_row_2 row=2 column=4 raw_text='烈焰角牛' score=0.9742 accepted_name='烈焰角牛' rejection_reason= slice=page_001_attempt_01_r02_c04.png
-2026-12-11 17:37:45,597 INFO page 1 region=pet_row_2 row=2 column=5 raw_text='森境鹿' score=0.9905 accepted_name='森境鹿' rejection_reason= slice=page_001_attempt_01_r02_c05.png
-2026-12-11 17:37:45,597 INFO page 1 region=pet_row_3 OCR start box=(113, 847, 1061, 871) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:37:45,620 INFO page 1 region=pet_row_3 row=3 column=1 raw_text='尾火羊' score=0.9744 accepted_name='尾火羊' rejection_reason= slice=page_001_attempt_01_r03_c01.png
-2026-12-11 17:37:45,642 INFO page 1 region=pet_row_3 row=3 column=2 raw_text='黑白无安' score=0.9486 accepted_name='黑白无安' rejection_reason= slice=page_001_attempt_01_r03_c02.png
-2026-12-11 17:37:45,658 INFO page 1 region=pet_row_3 row=3 column=3 raw_text='森境鹿' score=0.9955 accepted_name='森境鹿' rejection_reason= slice=page_001_attempt_01_r03_c03.png
-2026-12-11 17:37:45,674 INFO page 1 region=pet_row_3 row=3 column=4 raw_text='（暗夜守望者' score=0.9193 accepted_name=None rejection_reason=invalid_or_short_name slice=page_001_attempt_01_r03_c04.png
-2026-12-11 17:37:45,689 INFO page 1 region=pet_row_3 row=3 column=5 raw_text='蓝羽西格尼' score=0.9949 accepted_name='蓝羽西格尼' rejection_reason= slice=page_001_attempt_01_r03_c05.png
-2026-12-11 17:37:45,690 INFO page 1 region=pet_row_4 OCR start box=(111, 1043, 1059, 1067) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:37:45,713 INFO page 1 region=pet_row_4 row=4 column=1 raw_text='星彩电锯螳' score=0.9918 accepted_name='电锯螳' rejection_reason= slice=page_001_attempt_01_r04_c01.png
-2026-12-11 17:37:45,735 INFO page 1 region=pet_row_4 row=4 column=2 raw_text='（星彩绒绒云' score=0.9366 accepted_name=None rejection_reason=invalid_or_short_name slice=page_001_attempt_01_r04_c02.png
-2026-12-11 17:37:45,749 INFO page 1 region=pet_row_4 row=4 column=3 raw_text='炎鬃霸主' score=0.8698 accepted_name='炎鬃霸主' rejection_reason= slice=page_001_attempt_01_r04_c03.png
-2026-12-11 17:37:45,763 INFO page 1 region=pet_row_4 row=4 column=4 raw_text='蓝宝刺' score=0.9893 accepted_name='蓝宝刺' rejection_reason= slice=page_001_attempt_01_r04_c04.png
-2026-12-11 17:37:45,778 INFO page 1 region=pet_row_4 row=4 column=5 raw_text='碎冰兔' score=0.9320 accepted_name='碎冰兔' rejection_reason= slice=page_001_attempt_01_r04_c05.png
-2026-12-11 17:37:45,779 INFO 1号栏上半区：识别 17 个宠物：乌尔·狼神降临、蓝羽西格尼、森彩灵蝶、竖耳蝠、粒粒大王、燎焰炽龙、丝绒、烈焰角牛、森境鹿、尾火羊、黑白无安、森境鹿、蓝羽西格尼、电锯螳、炎鬃霸主、蓝宝刺、碎冰兔
-2026-12-11 17:37:45,779 INFO page 1 rows 1-4 OCR complete chinese=True pets=17; scrolling down next
-2026-12-11 17:37:45,779 INFO mouse move for scroll requested=(584, 568) actual=(584, 568)
-2026-12-11 17:37:45,781 INFO 1号栏已发出向下滚动，等待列表稳定后识别第 5 至 6 行…
-2026-12-11 17:37:46,587 INFO page 1 region=pet_row_5 OCR start box=(111, 919, 1063, 940) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
-2026-12-11 17:37:46,612 INFO page 1 region=pet_row_5 row=5 column=1 raw_text='玉鳞玄龙' score=0.9958 accepted_name='玉鳞玄龙' rejection_reason= slice=page_001_attempt_01_r05_c01.png
-2026-12-11 17:37:46,626 INFO page 1 region=pet_row_5 row=5 column=2 raw_text='导电螳' score=0.8529 accepted_name='导电螳' rejection_reason= slice=page_001_attempt_01_r05_c02.png
-2026-12-11 17:37:46,649 INFO page 1 region=pet_row_5 row=5 column=3 raw_text='宝箱怪' score=0.9887 accepted_name='宝箱怪' rejection_reason= slice=page_001_attempt_01_r05_c03.png
-2026-12-11 17:37:46,663 INFO page 1 region=pet_row_5 row=5 column=4 raw_text='乌尔' score=0.8228 accepted_name='乌尔' rejection_reason= slice=page_001_attempt_01_r05_c04.png
-2026-12-11 17:37:46,677 INFO page 1 region=pet_row_5 row=5 column=5 raw_text='加杜' score=0.7448 accepted_name='加杜' rejection_reason= slice=page_001_attempt_01_r05_c05.png
-2026-12-11 17:37:46,677 INFO page 1 region=pet_row_6 OCR start box=(109, 1111, 1059, 1136) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
-2026-12-11 17:37:46,694 INFO page 1 region=pet_row_6 row=6 column=1 raw_text='加杜' score=0.6767 accepted_name='加杜' rejection_reason= slice=page_001_attempt_01_r06_c01.png
-2026-12-11 17:37:46,708 INFO page 1 region=pet_row_6 row=6 column=2 raw_text='雷雷云' score=0.9378 accepted_name='雷雷云' rejection_reason= slice=page_001_attempt_01_r06_c02.png
-2026-12-11 17:37:46,722 INFO page 1 region=pet_row_6 row=6 column=3 raw_text='柔风鹰' score=0.8700 accepted_name='柔风鹰' rejection_reason= slice=page_001_attempt_01_r06_c03.png
-2026-12-11 17:37:46,736 INFO page 1 region=pet_row_6 row=6 column=4 raw_text='木灵朵' score=0.9881 accepted_name='木灵朵' rejection_reason= slice=page_001_attempt_01_r06_c04.png
-2026-12-11 17:37:46,749 INFO page 1 region=pet_row_6 row=6 column=5 raw_text='兔耳' score=0.8063 accepted_name='兔耳' rejection_reason= slice=page_001_attempt_01_r06_c05.png
-2026-12-11 17:37:46,750 INFO 1号栏下方两行：识别 10 个宠物：玉鳞玄龙、导电螳、宝箱怪、乌尔、加杜、加杜、雷雷云、柔风鹰、木灵朵、兔耳
-2026-12-11 17:37:46,815 INFO left click sent region=pet_page_arrow client=(740, 289) screen=(742, 386)
-2026-12-11 17:37:47,274 INFO 已确认切换离开 1 号宠物栏，继续扫描。
-2026-12-11 17:37:47,274 INFO 2号栏编号已确认，等待列表刷新后识别 1 至 4 行…
-2026-12-11 17:37:48,079 INFO page 2 region=pet_row_1 OCR start box=(116, 459, 1049, 484) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:37:48,092 INFO page 2 region=pet_row_1 row=1 column=1 raw_text='水灵偶' score=0.9892 accepted_name='水灵偶' rejection_reason= slice=page_002_attempt_01_r01_c01.png
-2026-12-11 17:37:48,105 INFO page 2 region=pet_row_1 row=1 column=2 raw_text='叶冠驼' score=0.9981 accepted_name='叶冠驼' rejection_reason= slice=page_002_attempt_01_r01_c02.png
-2026-12-11 17:37:48,120 INFO page 2 region=pet_row_1 row=1 column=3 raw_text='冰灵仔' score=0.9919 accepted_name='冰灵仔' rejection_reason= slice=page_002_attempt_01_r01_c03.png
-2026-12-11 17:37:48,134 INFO page 2 region=pet_row_1 row=1 column=4 raw_text='火烈鹰' score=0.9675 accepted_name='火烈鹰' rejection_reason= slice=page_002_attempt_01_r01_c04.png
-2026-12-11 17:37:48,147 INFO page 2 region=pet_row_1 row=1 column=5 raw_text='碧羽灵龙' score=0.9910 accepted_name='碧羽灵龙' rejection_reason= slice=page_002_attempt_01_r01_c05.png
-2026-12-11 17:37:48,147 INFO page 2 region=pet_row_2 OCR start box=(121, 655, 1061, 679) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:37:48,162 INFO page 2 region=pet_row_2 row=2 column=1 raw_text='木兜兜' score=0.9895 accepted_name='木兜兜' rejection_reason= slice=page_002_attempt_01_r02_c01.png
-2026-12-11 17:37:48,175 INFO page 2 region=pet_row_2 row=2 column=2 raw_text='球飞鼠' score=0.9996 accepted_name='球飞鼠' rejection_reason= slice=page_002_attempt_01_r02_c02.png
-2026-12-11 17:37:48,189 INFO page 2 region=pet_row_2 row=2 column=3 raw_text='小岩蹄' score=0.9980 accepted_name='小岩蹄' rejection_reason= slice=page_002_attempt_01_r02_c03.png
-2026-12-11 17:37:48,203 INFO page 2 region=pet_row_2 row=2 column=4 raw_text='重岩蹄' score=0.9973 accepted_name='重岩蹄' rejection_reason= slice=page_002_attempt_01_r02_c04.png
-2026-12-11 17:37:48,217 INFO page 2 region=pet_row_2 row=2 column=5 raw_text='猪勇力' score=0.9744 accepted_name='猪勇力' rejection_reason= slice=page_002_attempt_01_r02_c05.png
-2026-12-11 17:37:48,217 INFO page 2 region=pet_row_3 OCR start box=(113, 847, 1061, 871) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:37:48,231 INFO page 2 region=pet_row_3 row=3 column=1 raw_text='小星喵' score=0.9790 accepted_name='小星喵' rejection_reason= slice=page_002_attempt_01_r03_c01.png
-2026-12-11 17:37:48,246 INFO page 2 region=pet_row_3 row=3 column=2 raw_text='水岩灵' score=0.9956 accepted_name='水岩灵' rejection_reason= slice=page_002_attempt_01_r03_c02.png
-2026-12-11 17:37:48,260 INFO page 2 region=pet_row_3 row=3 column=3 raw_text='旋风鹰' score=0.9415 accepted_name='旋风鹰' rejection_reason= slice=page_002_attempt_01_r03_c03.png
-2026-12-11 17:37:48,275 INFO page 2 region=pet_row_3 row=3 column=4 raw_text='森浮浮' score=0.9883 accepted_name='森浮浮' rejection_reason= slice=page_002_attempt_01_r03_c04.png
-2026-12-11 17:37:48,288 INFO page 2 region=pet_row_3 row=3 column=5 raw_text='宝箱怪' score=0.9994 accepted_name='宝箱怪' rejection_reason= slice=page_002_attempt_01_r03_c05.png
-2026-12-11 17:37:48,288 INFO page 2 region=pet_row_4 OCR start box=(111, 1043, 1059, 1067) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:37:48,303 INFO page 2 region=pet_row_4 row=4 column=1 raw_text='布鲁达' score=0.9931 accepted_name='布鲁达' rejection_reason= slice=page_002_attempt_01_r04_c01.png
-2026-12-11 17:37:48,317 INFO page 2 region=pet_row_4 row=4 column=2 raw_text='梦华九尾' score=0.9985 accepted_name='梦华九尾' rejection_reason= slice=page_002_attempt_01_r04_c02.png
-2026-12-11 17:37:48,330 INFO page 2 region=pet_row_4 row=4 column=3 raw_text='萝冠灵狐' score=0.9896 accepted_name='萝冠灵狐' rejection_reason= slice=page_002_attempt_01_r04_c03.png
-2026-12-11 17:37:48,345 INFO page 2 region=pet_row_4 row=4 column=4 raw_text='柯瑞夏' score=0.9833 accepted_name='柯瑞夏' rejection_reason= slice=page_002_attempt_01_r04_c04.png
-2026-12-11 17:37:48,359 INFO page 2 region=pet_row_4 row=4 column=5 raw_text='森彩灵蝶' score=0.9968 accepted_name='森彩灵蝶' rejection_reason= slice=page_002_attempt_01_r04_c05.png
-2026-12-11 17:37:48,360 INFO 2号栏上半区：识别 20 个宠物：水灵偶、叶冠驼、冰灵仔、火烈鹰、碧羽灵龙、木兜兜、球飞鼠、小岩蹄、重岩蹄、猪勇力、小星喵、水岩灵、旋风鹰、森浮浮、宝箱怪、布鲁达、梦华九尾、萝冠灵狐、柯瑞夏、森彩灵蝶
-2026-12-11 17:37:48,360 INFO page 2 rows 1-4 OCR complete chinese=True pets=20; scrolling down next
-2026-12-11 17:37:48,360 INFO mouse move for scroll requested=(584, 568) actual=(584, 568)
-2026-12-11 17:37:48,361 INFO 2号栏已发出向下滚动，等待列表稳定后识别第 5 至 6 行…
-2026-12-11 17:37:49,170 INFO page 2 region=pet_row_5 OCR start box=(111, 919, 1063, 940) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
-2026-12-11 17:37:49,186 INFO page 2 region=pet_row_5 row=5 column=1 raw_text='摩空球' score=0.9985 accepted_name='摩空球' rejection_reason= slice=page_002_attempt_01_r05_c01.png
-2026-12-11 17:37:49,202 INFO page 2 region=pet_row_5 row=5 column=2 raw_text='风灵苞' score=0.9820 accepted_name='风灵苞' rejection_reason= slice=page_002_attempt_01_r05_c02.png
-2026-12-11 17:37:49,215 INFO page 2 region=pet_row_5 row=5 column=3 raw_text='岚音花' score=0.9905 accepted_name='岚音花' rejection_reason= slice=page_002_attempt_01_r05_c03.png
-2026-12-11 17:37:49,231 INFO page 2 region=pet_row_5 row=5 column=4 raw_text='汐灵偶' score=0.9855 accepted_name='汐灵偶' rejection_reason= slice=page_002_attempt_01_r05_c04.png
-2026-12-11 17:37:49,245 INFO page 2 region=pet_row_5 row=5 column=5 raw_text='水灵偶' score=0.9940 accepted_name='水灵偶' rejection_reason= slice=page_002_attempt_01_r05_c05.png
-2026-12-11 17:37:49,245 INFO page 2 region=pet_row_6 OCR start box=(109, 1111, 1059, 1136) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
-2026-12-11 17:37:49,259 INFO page 2 region=pet_row_6 row=6 column=1 raw_text='驮驮龙' score=0.6528 accepted_name='驮驮龙' rejection_reason= slice=page_002_attempt_01_r06_c01.png
-2026-12-11 17:37:49,273 INFO page 2 region=pet_row_6 row=6 column=2 raw_text='烈豹' score=0.9971 accepted_name='烈豹' rejection_reason= slice=page_002_attempt_01_r06_c02.png
-2026-12-11 17:37:49,289 INFO page 2 region=pet_row_6 row=6 column=3 raw_text='宝箱怪' score=0.9985 accepted_name='宝箱怪' rejection_reason= slice=page_002_attempt_01_r06_c03.png
-2026-12-11 17:37:49,302 INFO page 2 region=pet_row_6 row=6 column=4 raw_text='呼姆猴' score=0.9784 accepted_name='呼姆猴' rejection_reason= slice=page_002_attempt_01_r06_c04.png
-2026-12-11 17:37:49,315 INFO page 2 region=pet_row_6 row=6 column=5 raw_text='蔓音花' score=0.9947 accepted_name='蔓音花' rejection_reason= slice=page_002_attempt_01_r06_c05.png
-2026-12-11 17:37:49,317 INFO 2号栏下方两行：识别 10 个宠物：摩空球、风灵苞、岚音花、汐灵偶、水灵偶、驮驮龙、烈豹、宝箱怪、呼姆猴、蔓音花
-2026-12-11 17:37:49,381 INFO left click sent region=pet_page_arrow client=(740, 289) screen=(742, 386)
-2026-12-11 17:37:49,839 INFO 已确认切换离开 2 号宠物栏，继续扫描。
-2026-12-11 17:37:49,840 INFO 3号栏编号已确认，等待列表刷新后识别 1 至 4 行…
-2026-12-11 17:37:50,646 INFO page 3 region=pet_row_1 OCR start box=(116, 459, 1049, 484) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:37:50,659 INFO page 3 region=pet_row_1 row=1 column=1 raw_text='粒粒大王' score=0.9905 accepted_name='粒粒大王' rejection_reason= slice=page_003_attempt_01_r01_c01.png
-2026-12-11 17:37:50,672 INFO page 3 region=pet_row_1 row=1 column=2 raw_text='豬勇力' score=0.8321 accepted_name='豬勇力' rejection_reason= slice=page_003_attempt_01_r01_c02.png
-2026-12-11 17:37:50,685 INFO page 3 region=pet_row_1 row=1 column=3 raw_text='水岩灵' score=0.9948 accepted_name='水岩灵' rejection_reason= slice=page_003_attempt_01_r01_c03.png
-2026-12-11 17:37:50,699 INFO page 3 region=pet_row_1 row=1 column=4 raw_text='木兜兜' score=0.9935 accepted_name='木兜兜' rejection_reason= slice=page_003_attempt_01_r01_c04.png
-2026-12-11 17:37:50,712 INFO page 3 region=pet_row_1 row=1 column=5 raw_text='嘻哈蝠' score=0.9796 accepted_name='嘻哈蝠' rejection_reason= slice=page_003_attempt_01_r01_c05.png
-2026-12-11 17:37:50,713 INFO page 3 region=pet_row_2 OCR start box=(121, 655, 1061, 679) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:37:50,726 INFO page 3 region=pet_row_2 row=2 column=1 raw_text='蓝角刺' score=0.9785 accepted_name='蓝角刺' rejection_reason= slice=page_003_attempt_01_r02_c01.png
-2026-12-11 17:37:50,740 INFO page 3 region=pet_row_2 row=2 column=2 raw_text='蓝宝刺' score=0.9837 accepted_name='蓝宝刺' rejection_reason= slice=page_003_attempt_01_r02_c02.png
-2026-12-11 17:37:50,753 INFO page 3 region=pet_row_2 row=2 column=3 raw_text='雷冠牦' score=0.7763 accepted_name='雷冠牦' rejection_reason= slice=page_003_attempt_01_r02_c03.png
-2026-12-11 17:37:50,768 INFO page 3 region=pet_row_2 row=2 column=4 raw_text='蓝宝刺' score=0.9943 accepted_name='蓝宝刺' rejection_reason= slice=page_003_attempt_01_r02_c04.png
-2026-12-11 17:37:50,781 INFO page 3 region=pet_row_2 row=2 column=5 raw_text='蓝宝刺' score=0.9808 accepted_name='蓝宝刺' rejection_reason= slice=page_003_attempt_01_r02_c05.png
-2026-12-11 17:37:50,781 INFO page 3 region=pet_row_3 OCR start box=(113, 847, 1061, 871) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:37:50,795 INFO page 3 region=pet_row_3 row=3 column=1 raw_text='嘻哈蝠' score=0.9833 accepted_name='嘻哈蝠' rejection_reason= slice=page_003_attempt_01_r03_c01.png
-2026-12-11 17:37:50,809 INFO page 3 region=pet_row_3 row=3 column=2 raw_text='嘻哈蝠' score=0.9840 accepted_name='嘻哈蝠' rejection_reason= slice=page_003_attempt_01_r03_c02.png
-2026-12-11 17:37:50,824 INFO page 3 region=pet_row_3 row=3 column=3 raw_text='炎豹' score=0.9928 accepted_name='炎豹' rejection_reason= slice=page_003_attempt_01_r03_c03.png
-2026-12-11 17:37:50,840 INFO page 3 region=pet_row_3 row=3 column=4 raw_text='绮华灵狐' score=0.9819 accepted_name='绮华灵狐' rejection_reason= slice=page_003_attempt_01_r03_c04.png
-2026-12-11 17:37:50,854 INFO page 3 region=pet_row_3 row=3 column=5 raw_text='嘻哈蝠' score=0.9851 accepted_name='嘻哈蝠' rejection_reason= slice=page_003_attempt_01_r03_c05.png
-2026-12-11 17:37:50,854 INFO page 3 region=pet_row_4 OCR start box=(111, 1043, 1059, 1067) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:37:50,868 INFO page 3 region=pet_row_4 row=4 column=1 raw_text='蓝宝刺' score=0.9743 accepted_name='蓝宝刺' rejection_reason= slice=page_003_attempt_01_r04_c01.png
-2026-12-11 17:37:50,882 INFO page 3 region=pet_row_4 row=4 column=2 raw_text='炎鬃霸主' score=0.9204 accepted_name='炎鬃霸主' rejection_reason= slice=page_003_attempt_01_r04_c02.png
-2026-12-11 17:37:50,896 INFO page 3 region=pet_row_4 row=4 column=3 raw_text='烈豹' score=0.9910 accepted_name='烈豹' rejection_reason= slice=page_003_attempt_01_r04_c03.png
-2026-12-11 17:37:50,912 INFO page 3 region=pet_row_4 row=4 column=4 raw_text='嘻哈蝠' score=0.9739 accepted_name='嘻哈蝠' rejection_reason= slice=page_003_attempt_01_r04_c04.png
-2026-12-11 17:37:50,927 INFO page 3 region=pet_row_4 row=4 column=5 raw_text='蓝角刺' score=0.9660 accepted_name='蓝角刺' rejection_reason= slice=page_003_attempt_01_r04_c05.png
-2026-12-11 17:37:50,928 INFO 3号栏上半区：识别 20 个宠物：粒粒大王、豬勇力、水岩灵、木兜兜、嘻哈蝠、蓝角刺、蓝宝刺、雷冠牦、蓝宝刺、蓝宝刺、嘻哈蝠、嘻哈蝠、炎豹、绮华灵狐、嘻哈蝠、蓝宝刺、炎鬃霸主、烈豹、嘻哈蝠、蓝角刺
-2026-12-11 17:37:50,928 INFO page 3 rows 1-4 OCR complete chinese=True pets=20; scrolling down next
-2026-12-11 17:37:50,928 INFO mouse move for scroll requested=(584, 568) actual=(584, 568)
-2026-12-11 17:37:50,929 INFO 3号栏已发出向下滚动，等待列表稳定后识别第 5 至 6 行…
-2026-12-11 17:37:51,732 INFO page 3 region=pet_row_5 OCR start box=(111, 919, 1063, 940) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
-2026-12-11 17:37:51,746 INFO page 3 region=pet_row_5 row=5 column=1 raw_text='导电螳' score=0.9153 accepted_name='导电螳' rejection_reason= slice=page_003_attempt_01_r05_c01.png
-2026-12-11 17:37:51,762 INFO page 3 region=pet_row_5 row=5 column=2 raw_text='竖耳蝠' score=0.9830 accepted_name='竖耳蝠' rejection_reason= slice=page_003_attempt_01_r05_c02.png
-2026-12-11 17:37:51,776 INFO page 3 region=pet_row_5 row=5 column=3 raw_text='竖耳蝠' score=0.9588 accepted_name='竖耳蝠' rejection_reason= slice=page_003_attempt_01_r05_c03.png
-2026-12-11 17:37:51,790 INFO page 3 region=pet_row_5 row=5 column=4 raw_text='萤萤' score=0.6754 accepted_name='萤萤' rejection_reason= slice=page_003_attempt_01_r05_c04.png
-2026-12-11 17:37:51,803 INFO page 3 region=pet_row_5 row=5 column=5 raw_text='滚地' score=0.9778 accepted_name='滚地' rejection_reason= slice=page_003_attempt_01_r05_c05.png
-2026-12-11 17:37:51,804 INFO page 3 region=pet_row_6 OCR start box=(109, 1111, 1059, 1136) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
-2026-12-11 17:37:51,818 INFO page 3 region=pet_row_6 row=6 column=1 raw_text='洛伊莱' score=0.8730 accepted_name='洛伊莱' rejection_reason= slice=page_003_attempt_01_r06_c01.png
-2026-12-11 17:37:51,830 INFO page 3 region=pet_row_6 row=6 column=2 raw_text='莱朵斯' score=0.9665 accepted_name='莱朵斯' rejection_reason= slice=page_003_attempt_01_r06_c02.png
-2026-12-11 17:37:51,843 INFO page 3 region=pet_row_6 row=6 column=3 raw_text='霆羽兽' score=0.9238 accepted_name='霆羽兽' rejection_reason= slice=page_003_attempt_01_r06_c03.png
-2026-12-11 17:37:51,856 INFO page 3 region=pet_row_6 row=6 column=4 raw_text='焰翎龙' score=0.9163 accepted_name='焰翎龙' rejection_reason= slice=page_003_attempt_01_r06_c04.png
-2026-12-11 17:37:51,870 INFO page 3 region=pet_row_6 row=6 column=5 raw_text='萤萤' score=0.7177 accepted_name='萤萤' rejection_reason= slice=page_003_attempt_01_r06_c05.png
-2026-12-11 17:37:51,871 INFO 3号栏下方两行：识别 10 个宠物：导电螳、竖耳蝠、竖耳蝠、萤萤、滚地、洛伊莱、莱朵斯、霆羽兽、焰翎龙、萤萤
-2026-12-11 17:37:51,939 INFO left click sent region=pet_page_arrow client=(740, 289) screen=(742, 386)
-2026-12-11 17:37:52,398 INFO 已确认切换离开 3 号宠物栏，继续扫描。
-2026-12-11 17:37:52,399 INFO 4号栏编号已确认，等待列表刷新后识别 1 至 4 行…
-2026-12-11 17:37:53,204 INFO page 4 region=pet_row_1 OCR start box=(116, 459, 1049, 484) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:37:53,217 INFO page 4 region=pet_row_1 row=1 column=1 raw_text='菜鸡' score=0.9855 accepted_name='菜鸡' rejection_reason= slice=page_004_attempt_01_r01_c01.png
-2026-12-11 17:37:53,230 INFO page 4 region=pet_row_1 row=1 column=2 raw_text='尾火羊' score=0.9959 accepted_name='尾火羊' rejection_reason= slice=page_004_attempt_01_r01_c02.png
-2026-12-11 17:37:53,242 INFO page 4 region=pet_row_1 row=1 column=3 raw_text='音霸蛙' score=0.9939 accepted_name='音霸蛙' rejection_reason= slice=page_004_attempt_01_r01_c03.png
-2026-12-11 17:37:53,254 INFO page 4 region=pet_row_1 row=1 column=4 raw_text='星云伊欧' score=0.9990 accepted_name='星云伊欧' rejection_reason= slice=page_004_attempt_01_r01_c04.png
-2026-12-11 17:37:53,268 INFO page 4 region=pet_row_1 row=1 column=5 raw_text='星彩碧羽灵龙' score=0.9942 accepted_name='碧羽灵龙' rejection_reason= slice=page_004_attempt_01_r01_c05.png
-2026-12-11 17:37:53,268 INFO page 4 region=pet_row_2 OCR start box=(121, 655, 1061, 679) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:37:53,283 INFO page 4 region=pet_row_2 row=2 column=1 raw_text='加杜' score=0.7949 accepted_name='加杜' rejection_reason= slice=page_004_attempt_01_r02_c01.png
-2026-12-11 17:37:53,298 INFO page 4 region=pet_row_2 row=2 column=2 raw_text='加杜' score=0.8438 accepted_name='加杜' rejection_reason= slice=page_004_attempt_01_r02_c02.png
-2026-12-11 17:37:53,312 INFO page 4 region=pet_row_2 row=2 column=3 raw_text='加杜' score=0.8583 accepted_name='加杜' rejection_reason= slice=page_004_attempt_01_r02_c03.png
-2026-12-11 17:37:53,327 INFO page 4 region=pet_row_2 row=2 column=4 raw_text='加杜' score=0.8458 accepted_name='加杜' rejection_reason= slice=page_004_attempt_01_r02_c04.png
-2026-12-11 17:37:53,342 INFO page 4 region=pet_row_2 row=2 column=5 raw_text='水岩卫' score=0.9971 accepted_name='水岩卫' rejection_reason= slice=page_004_attempt_01_r02_c05.png
-2026-12-11 17:37:53,342 INFO page 4 region=pet_row_3 OCR start box=(113, 847, 1061, 871) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:37:53,356 INFO page 4 region=pet_row_3 row=3 column=1 raw_text='嘻哈蝠' score=0.9907 accepted_name='嘻哈蝠' rejection_reason= slice=page_004_attempt_01_r03_c01.png
-2026-12-11 17:37:53,371 INFO page 4 region=pet_row_3 row=3 column=2 raw_text='狱鬼面' score=0.9662 accepted_name='狱鬼面' rejection_reason= slice=page_004_attempt_01_r03_c02.png
-2026-12-11 17:37:53,387 INFO page 4 region=pet_row_3 row=3 column=3 raw_text='雷冠' score=0.9906 accepted_name='雷冠' rejection_reason= slice=page_004_attempt_01_r03_c03.png
-2026-12-11 17:37:53,403 INFO page 4 region=pet_row_3 row=3 column=4 raw_text='蓬尾狐' score=0.9882 accepted_name='蓬尾狐' rejection_reason= slice=page_004_attempt_01_r03_c04.png
-2026-12-11 17:37:53,418 INFO page 4 region=pet_row_3 row=3 column=5 raw_text='嗔怨坊' score=0.9311 accepted_name='嗔怨坊' rejection_reason= slice=page_004_attempt_01_r03_c05.png
-2026-12-11 17:37:53,418 INFO page 4 region=pet_row_4 OCR start box=(111, 1043, 1059, 1067) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:37:53,433 INFO page 4 region=pet_row_4 row=4 column=1 raw_text='星彩阿玛尔蒂亚' score=0.9970 accepted_name='阿玛尔蒂亚' rejection_reason= slice=page_004_attempt_01_r04_c01.png
-2026-12-11 17:37:53,448 INFO page 4 region=pet_row_4 row=4 column=2 raw_text='风翼狮鹫' score=0.9083 accepted_name='风翼狮鹫' rejection_reason= slice=page_004_attempt_01_r04_c02.png
-2026-12-11 17:37:53,462 INFO page 4 region=pet_row_4 row=4 column=3 raw_text='绒耳' score=0.9875 accepted_name='绒耳' rejection_reason= slice=page_004_attempt_01_r04_c03.png
-2026-12-11 17:37:53,476 INFO page 4 region=pet_row_4 row=4 column=4 raw_text='松野鹿' score=0.9940 accepted_name='松野鹿' rejection_reason= slice=page_004_attempt_01_r04_c04.png
-2026-12-11 17:37:53,490 INFO page 4 region=pet_row_4 row=4 column=5 raw_text='幽幽稻草人' score=0.9840 accepted_name='幽幽稻草人' rejection_reason= slice=page_004_attempt_01_r04_c05.png
-2026-12-11 17:37:53,491 INFO 4号栏上半区：识别 20 个宠物：菜鸡、尾火羊、音霸蛙、星云伊欧、碧羽灵龙、加杜、加杜、加杜、加杜、水岩卫、嘻哈蝠、狱鬼面、雷冠、蓬尾狐、嗔怨坊、阿玛尔蒂亚、风翼狮鹫、绒耳、松野鹿、幽幽稻草人
-2026-12-11 17:37:53,491 INFO page 4 rows 1-4 OCR complete chinese=True pets=20; scrolling down next
-2026-12-11 17:37:53,493 INFO mouse move for scroll requested=(584, 568) actual=(584, 568)
-2026-12-11 17:37:53,494 INFO 4号栏已发出向下滚动，等待列表稳定后识别第 5 至 6 行…
-2026-12-11 17:37:54,300 INFO page 4 region=pet_row_5 OCR start box=(111, 919, 1063, 940) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
-2026-12-11 17:37:54,315 INFO page 4 region=pet_row_5 row=5 column=1 raw_text='加杜' score=0.7704 accepted_name='加杜' rejection_reason= slice=page_004_attempt_01_r05_c01.png
-2026-12-11 17:37:54,329 INFO page 4 region=pet_row_5 row=5 column=2 raw_text='蓬尾狐' score=0.9953 accepted_name='蓬尾狐' rejection_reason= slice=page_004_attempt_01_r05_c02.png
-2026-12-11 17:37:54,344 INFO page 4 region=pet_row_5 row=5 column=3 raw_text='（绒心布里尼' score=0.9382 accepted_name=None rejection_reason=invalid_or_short_name slice=page_004_attempt_01_r05_c03.png
-2026-12-11 17:37:54,358 INFO page 4 region=pet_row_5 row=5 column=4 raw_text='阿玛尔蒂亚' score=0.9932 accepted_name='阿玛尔蒂亚' rejection_reason= slice=page_004_attempt_01_r05_c04.png
-2026-12-11 17:37:54,373 INFO page 4 region=pet_row_5 row=5 column=5 raw_text='绒心布里尼' score=0.9972 accepted_name='绒心布里尼' rejection_reason= slice=page_004_attempt_01_r05_c05.png
-2026-12-11 17:37:54,374 INFO page 4 region=pet_row_6 OCR start box=(109, 1111, 1059, 1136) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
-2026-12-11 17:37:54,387 INFO page 4 region=pet_row_6 row=6 column=1 raw_text='炽煌龙' score=0.9497 accepted_name='炽煌龙' rejection_reason= slice=page_004_attempt_01_r06_c01.png
-2026-12-11 17:37:54,400 INFO page 4 region=pet_row_6 row=6 column=2 raw_text='焰牛牛' score=0.9635 accepted_name='焰牛牛' rejection_reason= slice=page_004_attempt_01_r06_c02.png
-2026-12-11 17:37:54,413 INFO page 4 region=pet_row_6 row=6 column=3 raw_text='炽煌龙' score=0.9590 accepted_name='炽煌龙' rejection_reason= slice=page_004_attempt_01_r06_c03.png
-2026-12-11 17:37:54,427 INFO page 4 region=pet_row_6 row=6 column=4 raw_text='焰牛牛' score=0.9032 accepted_name='焰牛牛' rejection_reason= slice=page_004_attempt_01_r06_c04.png
-2026-12-11 17:37:54,440 INFO page 4 region=pet_row_6 row=6 column=5 raw_text='音霸蛙' score=0.9864 accepted_name='音霸蛙' rejection_reason= slice=page_004_attempt_01_r06_c05.png
-2026-12-11 17:37:54,441 INFO 4号栏下方两行：识别 9 个宠物：加杜、蓬尾狐、阿玛尔蒂亚、绒心布里尼、炽煌龙、焰牛牛、炽煌龙、焰牛牛、音霸蛙
-2026-12-11 17:37:54,505 INFO left click sent region=pet_page_arrow client=(740, 289) screen=(742, 386)
-2026-12-11 17:37:54,962 INFO 已确认切换离开 4 号宠物栏，继续扫描。
-2026-12-11 17:37:54,962 INFO 5号栏编号已确认，等待列表刷新后识别 1 至 4 行…
-2026-12-11 17:37:55,772 INFO page 5 region=pet_row_1 OCR start box=(116, 459, 1049, 484) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:37:55,785 INFO page 5 region=pet_row_1 row=1 column=1 raw_text='加杜' score=0.7139 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r01_c01.png
-2026-12-11 17:37:55,798 INFO page 5 region=pet_row_1 row=1 column=2 raw_text='加杜' score=0.7746 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r01_c02.png
-2026-12-11 17:37:55,810 INFO page 5 region=pet_row_1 row=1 column=3 raw_text='加杜' score=0.7117 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r01_c03.png
-2026-12-11 17:37:55,824 INFO page 5 region=pet_row_1 row=1 column=4 raw_text='加杜' score=0.8081 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r01_c04.png
-2026-12-11 17:37:55,837 INFO page 5 region=pet_row_1 row=1 column=5 raw_text='加' score=0.9991 accepted_name=None rejection_reason=invalid_or_short_name slice=page_005_attempt_01_r01_c05.png
-2026-12-11 17:37:55,837 INFO page 5 region=pet_row_2 OCR start box=(121, 655, 1061, 679) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:37:55,852 INFO page 5 region=pet_row_2 row=2 column=1 raw_text='加杜' score=0.7596 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r02_c01.png
-2026-12-11 17:37:55,867 INFO page 5 region=pet_row_2 row=2 column=2 raw_text='加杜' score=0.8135 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r02_c02.png
-2026-12-11 17:37:55,881 INFO page 5 region=pet_row_2 row=2 column=3 raw_text='加杜' score=0.8371 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r02_c03.png
-2026-12-11 17:37:55,896 INFO page 5 region=pet_row_2 row=2 column=4 raw_text='加杜' score=0.8239 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r02_c04.png
-2026-12-11 17:37:55,911 INFO page 5 region=pet_row_2 row=2 column=5 raw_text='加杜' score=0.7458 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r02_c05.png
-2026-12-11 17:37:55,911 INFO page 5 region=pet_row_3 OCR start box=(113, 847, 1061, 871) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:37:55,927 INFO page 5 region=pet_row_3 row=3 column=1 raw_text='加杜' score=0.7241 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r03_c01.png
-2026-12-11 17:37:55,942 INFO page 5 region=pet_row_3 row=3 column=2 raw_text='加杜' score=0.7461 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r03_c02.png
-2026-12-11 17:37:55,956 INFO page 5 region=pet_row_3 row=3 column=3 raw_text='加杜' score=0.7591 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r03_c03.png
-2026-12-11 17:37:55,971 INFO page 5 region=pet_row_3 row=3 column=4 raw_text='加' score=0.9994 accepted_name=None rejection_reason=invalid_or_short_name slice=page_005_attempt_01_r03_c04.png
-2026-12-11 17:37:55,985 INFO page 5 region=pet_row_3 row=3 column=5 raw_text='加杜' score=0.7478 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r03_c05.png
-2026-12-11 17:37:55,985 INFO page 5 region=pet_row_4 OCR start box=(111, 1043, 1059, 1067) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:37:55,999 INFO page 5 region=pet_row_4 row=4 column=1 raw_text='加杜' score=0.7573 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r04_c01.png
-2026-12-11 17:37:56,014 INFO page 5 region=pet_row_4 row=4 column=2 raw_text='加杜' score=0.7698 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r04_c02.png
-2026-12-11 17:37:56,028 INFO page 5 region=pet_row_4 row=4 column=3 raw_text='加杜' score=0.6940 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r04_c03.png
-2026-12-11 17:37:56,043 INFO page 5 region=pet_row_4 row=4 column=4 raw_text='加杜' score=0.7454 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r04_c04.png
-2026-12-11 17:37:56,058 INFO page 5 region=pet_row_4 row=4 column=5 raw_text='加杜' score=0.6787 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r04_c05.png
-2026-12-11 17:37:56,059 INFO 5号栏上半区：识别 18 个宠物：加杜、加杜、加杜、加杜、加杜、加杜、加杜、加杜、加杜、加杜、加杜、加杜、加杜、加杜、加杜、加杜、加杜、加杜
-2026-12-11 17:37:56,059 INFO page 5 rows 1-4 OCR complete chinese=True pets=18; scrolling down next
-2026-12-11 17:37:56,059 INFO mouse move for scroll requested=(584, 568) actual=(584, 568)
-2026-12-11 17:37:56,060 INFO 5号栏已发出向下滚动，等待列表稳定后识别第 5 至 6 行…
-2026-12-11 17:37:56,865 INFO page 5 region=pet_row_5 OCR start box=(111, 919, 1063, 940) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
-2026-12-11 17:37:56,879 INFO page 5 region=pet_row_5 row=5 column=1 raw_text='加杜' score=0.7705 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r05_c01.png
-2026-12-11 17:37:56,895 INFO page 5 region=pet_row_5 row=5 column=2 raw_text='加杜' score=0.7855 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r05_c02.png
-2026-12-11 17:37:56,908 INFO page 5 region=pet_row_5 row=5 column=3 raw_text='水岩灵' score=0.9898 accepted_name='水岩灵' rejection_reason= slice=page_005_attempt_01_r05_c03.png
-2026-12-11 17:37:56,922 INFO page 5 region=pet_row_5 row=5 column=4 raw_text='木兜兜' score=0.9929 accepted_name='木兜兜' rejection_reason= slice=page_005_attempt_01_r05_c04.png
-2026-12-11 17:37:56,937 INFO page 5 region=pet_row_5 row=5 column=5 raw_text='小星喵' score=0.9919 accepted_name='小星喵' rejection_reason= slice=page_005_attempt_01_r05_c05.png
-2026-12-11 17:37:56,937 INFO page 5 region=pet_row_6 OCR start box=(109, 1111, 1059, 1136) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
-2026-12-11 17:37:56,950 INFO page 5 region=pet_row_6 row=6 column=1 raw_text='嘻哈蝠' score=0.9893 accepted_name='嘻哈蝠' rejection_reason= slice=page_005_attempt_01_r06_c01.png
-2026-12-11 17:37:56,967 INFO page 5 region=pet_row_6 row=6 column=2 raw_text='水岩灵' score=0.9955 accepted_name='水岩灵' rejection_reason= slice=page_005_attempt_01_r06_c02.png
-2026-12-11 17:37:56,984 INFO page 5 region=pet_row_6 row=6 column=3 raw_text='烈豹' score=0.9908 accepted_name='烈豹' rejection_reason= slice=page_005_attempt_01_r06_c03.png
-2026-12-11 17:37:56,999 INFO page 5 region=pet_row_6 row=6 column=4 raw_text='烈豹' score=0.9512 accepted_name='烈豹' rejection_reason= slice=page_005_attempt_01_r06_c04.png
-2026-12-11 17:37:57,015 INFO page 5 region=pet_row_6 row=6 column=5 raw_text='蓝宝刺' score=0.9884 accepted_name='蓝宝刺' rejection_reason= slice=page_005_attempt_01_r06_c05.png
-2026-12-11 17:37:57,016 INFO 5号栏下方两行：识别 10 个宠物：加杜、加杜、水岩灵、木兜兜、小星喵、嘻哈蝠、水岩灵、烈豹、烈豹、蓝宝刺
-2026-12-11 17:37:57,085 INFO left click sent region=pet_page_arrow client=(740, 289) screen=(742, 386)
-2026-12-11 17:37:57,544 INFO 已确认切换离开 5 号宠物栏，继续扫描。
-2026-12-11 17:37:57,545 INFO 6号栏编号已确认，等待列表刷新后识别 1 至 4 行…
-2026-12-11 17:37:58,350 INFO page 6 region=pet_row_1 OCR start box=(116, 459, 1049, 484) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:37:58,362 INFO page 6 region=pet_row_1 row=1 column=1 raw_text='雷冠' score=0.9893 accepted_name='雷冠' rejection_reason= slice=page_006_attempt_01_r01_c01.png
-2026-12-11 17:37:58,376 INFO page 6 region=pet_row_1 row=1 column=2 raw_text='霜灵偶' score=0.9973 accepted_name='霜灵偶' rejection_reason= slice=page_006_attempt_01_r01_c02.png
-2026-12-11 17:37:58,391 INFO page 6 region=pet_row_1 row=1 column=3 raw_text='幽幽稻草人' score=0.9923 accepted_name='幽幽稻草人' rejection_reason= slice=page_006_attempt_01_r01_c03.png
-2026-12-11 17:37:58,403 INFO page 6 region=pet_row_1 row=1 column=4 raw_text='蓝宝刺' score=0.9871 accepted_name='蓝宝刺' rejection_reason= slice=page_006_attempt_01_r01_c04.png
-2026-12-11 17:37:58,416 INFO page 6 region=pet_row_1 row=1 column=5 raw_text='河狸仔' score=0.9789 accepted_name='河狸仔' rejection_reason= slice=page_006_attempt_01_r01_c05.png
-2026-12-11 17:37:58,416 INFO page 6 region=pet_row_2 OCR start box=(121, 655, 1061, 679) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:37:58,429 INFO page 6 region=pet_row_2 row=2 column=1 raw_text='嗔怨坊' score=0.9764 accepted_name='嗔怨坊' rejection_reason= slice=page_006_attempt_01_r02_c01.png
-2026-12-11 17:37:58,444 INFO page 6 region=pet_row_2 row=2 column=2 raw_text='炽煌龙' score=0.9883 accepted_name='炽煌龙' rejection_reason= slice=page_006_attempt_01_r02_c02.png
-2026-12-11 17:37:58,459 INFO page 6 region=pet_row_2 row=2 column=3 raw_text='嘻哈蝠' score=0.9945 accepted_name='嘻哈蝠' rejection_reason= slice=page_006_attempt_01_r02_c03.png
-2026-12-11 17:37:58,474 INFO page 6 region=pet_row_2 row=2 column=4 raw_text='小星喵' score=0.9932 accepted_name='小星喵' rejection_reason= slice=page_006_attempt_01_r02_c04.png
-2026-12-11 17:37:58,488 INFO page 6 region=pet_row_2 row=2 column=5 raw_text='小星喵' score=0.9886 accepted_name='小星喵' rejection_reason= slice=page_006_attempt_01_r02_c05.png
-2026-12-11 17:37:58,489 INFO page 6 region=pet_row_3 OCR start box=(113, 847, 1061, 871) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:37:58,504 INFO page 6 region=pet_row_3 row=3 column=1 raw_text='小星喵' score=0.9963 accepted_name='小星喵' rejection_reason= slice=page_006_attempt_01_r03_c01.png
-2026-12-11 17:37:58,520 INFO page 6 region=pet_row_3 row=3 column=2 raw_text='小星喵' score=0.9941 accepted_name='小星喵' rejection_reason= slice=page_006_attempt_01_r03_c02.png
-2026-12-11 17:37:58,536 INFO page 6 region=pet_row_3 row=3 column=3 raw_text='霆羽兽' score=0.9672 accepted_name='霆羽兽' rejection_reason= slice=page_006_attempt_01_r03_c03.png
-2026-12-11 17:37:58,551 INFO page 6 region=pet_row_3 row=3 column=4 raw_text='（星彩蓝羽西格尼' score=0.9432 accepted_name=None rejection_reason=invalid_or_short_name slice=page_006_attempt_01_r03_c04.png
-2026-12-11 17:37:58,565 INFO page 6 region=pet_row_3 row=3 column=5 raw_text='焰牛牛' score=0.9325 accepted_name='焰牛牛' rejection_reason= slice=page_006_attempt_01_r03_c05.png
-2026-12-11 17:37:58,565 INFO page 6 region=pet_row_4 OCR start box=(111, 1043, 1059, 1067) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:37:58,582 INFO page 6 region=pet_row_4 row=4 column=1 raw_text='星云伊欧' score=0.9989 accepted_name='星云伊欧' rejection_reason= slice=page_006_attempt_01_r04_c01.png
-2026-12-11 17:37:58,598 INFO page 6 region=pet_row_4 row=4 column=2 raw_text='（绒心布里尼' score=0.9375 accepted_name=None rejection_reason=invalid_or_short_name slice=page_006_attempt_01_r04_c02.png
-2026-12-11 17:37:58,614 INFO page 6 region=pet_row_4 row=4 column=3 raw_text='焰牛牛' score=0.9657 accepted_name='焰牛牛' rejection_reason= slice=page_006_attempt_01_r04_c03.png
-2026-12-11 17:37:58,629 INFO page 6 region=pet_row_4 row=4 column=4 raw_text='霆羽兽' score=0.9544 accepted_name='霆羽兽' rejection_reason= slice=page_006_attempt_01_r04_c04.png
-2026-12-11 17:37:58,643 INFO page 6 region=pet_row_4 row=4 column=5 raw_text='霆羽兽' score=0.9334 accepted_name='霆羽兽' rejection_reason= slice=page_006_attempt_01_r04_c05.png
-2026-12-11 17:37:58,644 INFO 6号栏上半区：识别 18 个宠物：雷冠、霜灵偶、幽幽稻草人、蓝宝刺、河狸仔、嗔怨坊、炽煌龙、嘻哈蝠、小星喵、小星喵、小星喵、小星喵、霆羽兽、焰牛牛、星云伊欧、焰牛牛、霆羽兽、霆羽兽
-2026-12-11 17:37:58,644 INFO page 6 rows 1-4 OCR complete chinese=True pets=18; scrolling down next
-2026-12-11 17:37:58,644 INFO mouse move for scroll requested=(584, 568) actual=(584, 568)
-2026-12-11 17:37:58,645 INFO 6号栏已发出向下滚动，等待列表稳定后识别第 5 至 6 行…
-2026-12-11 17:37:59,448 INFO page 6 region=pet_row_5 OCR start box=(111, 919, 1063, 940) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
-2026-12-11 17:37:59,462 INFO page 6 region=pet_row_5 row=5 column=1 raw_text='蓬尾狐' score=0.9961 accepted_name='蓬尾狐' rejection_reason= slice=page_006_attempt_01_r05_c01.png
-2026-12-11 17:37:59,477 INFO page 6 region=pet_row_5 row=5 column=2 raw_text='波河狸' score=0.9929 accepted_name='波河狸' rejection_reason= slice=page_006_attempt_01_r05_c02.png
-2026-12-11 17:37:59,492 INFO page 6 region=pet_row_5 row=5 column=3 raw_text='蓬尾狐' score=0.9958 accepted_name='蓬尾狐' rejection_reason= slice=page_006_attempt_01_r05_c03.png
-2026-12-11 17:37:59,506 INFO page 6 region=pet_row_5 row=5 column=4 raw_text='嗔怨坊' score=0.9658 accepted_name='嗔怨坊' rejection_reason= slice=page_006_attempt_01_r05_c04.png
-2026-12-11 17:37:59,520 INFO page 6 region=pet_row_5 row=5 column=5 raw_text='小芽狐' score=0.9942 accepted_name='小芽狐' rejection_reason= slice=page_006_attempt_01_r05_c05.png
-2026-12-11 17:37:59,521 INFO page 6 region=pet_row_6 OCR start box=(109, 1111, 1059, 1136) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
-2026-12-11 17:37:59,534 INFO page 6 region=pet_row_6 row=6 column=1 raw_text='焰' score=0.9507 accepted_name=None rejection_reason=invalid_or_short_name slice=page_006_attempt_01_r06_c01.png
-2026-12-11 17:37:59,547 INFO page 6 region=pet_row_6 row=6 column=2 raw_text='幼雷爪翼' score=0.9753 accepted_name='幼雷爪翼' rejection_reason= slice=page_006_attempt_01_r06_c02.png
-2026-12-11 17:37:59,559 INFO page 6 region=pet_row_6 row=6 column=3 raw_text='小芽狐' score=0.9901 accepted_name='小芽狐' rejection_reason= slice=page_006_attempt_01_r06_c03.png
-2026-12-11 17:37:59,574 INFO page 6 region=pet_row_6 row=6 column=4 raw_text='星彩乐乐蛙' score=0.9967 accepted_name='乐乐蛙' rejection_reason= slice=page_006_attempt_01_r06_c04.png
-2026-12-11 17:37:59,588 INFO page 6 region=pet_row_6 row=6 column=5 raw_text='摩空球' score=0.9988 accepted_name='摩空球' rejection_reason= slice=page_006_attempt_01_r06_c05.png
-2026-12-11 17:37:59,589 INFO 6号栏下方两行：识别 9 个宠物：蓬尾狐、波河狸、蓬尾狐、嗔怨坊、小芽狐、幼雷爪翼、小芽狐、乐乐蛙、摩空球
-2026-12-11 17:37:59,655 INFO left click sent region=pet_page_arrow client=(740, 289) screen=(742, 386)
-2026-12-11 17:38:00,111 INFO 已确认切换离开 6 号宠物栏，继续扫描。
-2026-12-11 17:38:00,113 INFO 7号栏编号已确认，等待列表刷新后识别 1 至 4 行…
-2026-12-11 17:38:00,920 INFO page 7 region=pet_row_1 OCR start box=(116, 459, 1049, 484) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:38:00,932 INFO page 7 region=pet_row_1 row=1 column=1 raw_text='星云伊欧' score=0.9990 accepted_name='星云伊欧' rejection_reason= slice=page_007_attempt_01_r01_c01.png
-2026-12-11 17:38:00,946 INFO page 7 region=pet_row_1 row=1 column=2 raw_text='绒心布里尼' score=0.9962 accepted_name='绒心布里尼' rejection_reason= slice=page_007_attempt_01_r01_c02.png
-2026-12-11 17:38:00,959 INFO page 7 region=pet_row_1 row=1 column=3 raw_text='呼姆猴' score=0.9948 accepted_name='呼姆猴' rejection_reason= slice=page_007_attempt_01_r01_c03.png
-2026-12-11 17:38:00,972 INFO page 7 region=pet_row_1 row=1 column=4 raw_text='星彩长尾啾' score=0.9995 accepted_name='长尾啾' rejection_reason= slice=page_007_attempt_01_r01_c04.png
-2026-12-11 17:38:00,986 INFO page 7 region=pet_row_1 row=1 column=5 raw_text='火岩灵' score=0.9986 accepted_name='火岩灵' rejection_reason= slice=page_007_attempt_01_r01_c05.png
-2026-12-11 17:38:00,986 INFO page 7 region=pet_row_2 OCR start box=(121, 655, 1061, 679) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:38:01,000 INFO page 7 region=pet_row_2 row=2 column=1 raw_text='嗔怨坊' score=0.9764 accepted_name='嗔怨坊' rejection_reason= slice=page_007_attempt_01_r02_c01.png
-2026-12-11 17:38:01,014 INFO page 7 region=pet_row_2 row=2 column=2 raw_text='冰速狼' score=0.9954 accepted_name='冰速狼' rejection_reason= slice=page_007_attempt_01_r02_c02.png
-2026-12-11 17:38:01,028 INFO page 7 region=pet_row_2 row=2 column=3 raw_text='星云伊欧「' score=0.8964 accepted_name=None rejection_reason=invalid_or_short_name slice=page_007_attempt_01_r02_c03.png
-2026-12-11 17:38:01,043 INFO page 7 region=pet_row_2 row=2 column=4 raw_text='加杜' score=0.8361 accepted_name='加杜' rejection_reason= slice=page_007_attempt_01_r02_c04.png
-2026-12-11 17:38:01,057 INFO page 7 region=pet_row_2 row=2 column=5 raw_text='星云伊欧「' score=0.9054 accepted_name=None rejection_reason=invalid_or_short_name slice=page_007_attempt_01_r02_c05.png
-2026-12-11 17:38:01,057 INFO page 7 region=pet_row_3 OCR start box=(113, 847, 1061, 871) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:38:01,073 INFO page 7 region=pet_row_3 row=3 column=1 raw_text='绒心布里尼' score=0.9945 accepted_name='绒心布里尼' rejection_reason= slice=page_007_attempt_01_r03_c01.png
-2026-12-11 17:38:01,086 INFO page 7 region=pet_row_3 row=3 column=2 raw_text='加杜' score=0.7211 accepted_name='加杜' rejection_reason= slice=page_007_attempt_01_r03_c02.png
-2026-12-11 17:38:01,101 INFO page 7 region=pet_row_3 row=3 column=3 raw_text='霜刀狼' score=0.8299 accepted_name='霜刀狼' rejection_reason= slice=page_007_attempt_01_r03_c03.png
-2026-12-11 17:38:01,116 INFO page 7 region=pet_row_3 row=3 column=4 raw_text='冰速狼' score=0.9919 accepted_name='冰速狼' rejection_reason= slice=page_007_attempt_01_r03_c04.png
-2026-12-11 17:38:01,130 INFO page 7 region=pet_row_3 row=3 column=5 raw_text='笑般若' score=0.9865 accepted_name='笑般若' rejection_reason= slice=page_007_attempt_01_r03_c05.png
-2026-12-11 17:38:01,130 INFO page 7 region=pet_row_4 OCR start box=(111, 1043, 1059, 1067) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:38:01,145 INFO page 7 region=pet_row_4 row=4 column=1 raw_text='冰速狼' score=0.9677 accepted_name='冰速狼' rejection_reason= slice=page_007_attempt_01_r04_c01.png
-2026-12-11 17:38:01,159 INFO page 7 region=pet_row_4 row=4 column=2 raw_text='库库' score=0.9995 accepted_name='库库' rejection_reason= slice=page_007_attempt_01_r04_c02.png
-2026-12-11 17:38:01,173 INFO page 7 region=pet_row_4 row=4 column=3 raw_text='茸茸鼠' score=0.9936 accepted_name='茸茸鼠' rejection_reason= slice=page_007_attempt_01_r04_c03.png
-2026-12-11 17:38:01,189 INFO page 7 region=pet_row_4 row=4 column=4 raw_text='导电螳' score=0.9394 accepted_name='导电螳' rejection_reason= slice=page_007_attempt_01_r04_c04.png
-2026-12-11 17:38:01,203 INFO page 7 region=pet_row_4 row=4 column=5 raw_text='辣鸡' score=0.9949 accepted_name='辣鸡' rejection_reason= slice=page_007_attempt_01_r04_c05.png
-2026-12-11 17:38:01,205 INFO 7号栏上半区：识别 18 个宠物：星云伊欧、绒心布里尼、呼姆猴、长尾啾、火岩灵、嗔怨坊、冰速狼、加杜、绒心布里尼、加杜、霜刀狼、冰速狼、笑般若、冰速狼、库库、茸茸鼠、导电螳、辣鸡
-2026-12-11 17:38:01,205 INFO page 7 rows 1-4 OCR complete chinese=True pets=18; scrolling down next
-2026-12-11 17:38:01,205 INFO mouse move for scroll requested=(584, 568) actual=(584, 568)
-2026-12-11 17:38:01,206 INFO 7号栏已发出向下滚动，等待列表稳定后识别第 5 至 6 行…
-2026-12-11 17:38:02,009 INFO page 7 region=pet_row_5 OCR start box=(111, 919, 1063, 940) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
-2026-12-11 17:38:02,024 INFO page 7 region=pet_row_5 row=5 column=1 raw_text='椒鸡' score=0.9722 accepted_name='椒鸡' rejection_reason= slice=page_007_attempt_01_r05_c01.png
-2026-12-11 17:38:02,039 INFO page 7 region=pet_row_5 row=5 column=2 raw_text='蒜绒' score=0.9803 accepted_name='蒜绒' rejection_reason= slice=page_007_attempt_01_r05_c02.png
-2026-12-11 17:38:02,053 INFO page 7 region=pet_row_5 row=5 column=3 raw_text='蒜鸟' score=0.9022 accepted_name='蒜鸟' rejection_reason= slice=page_007_attempt_01_r05_c03.png
-2026-12-11 17:38:02,068 INFO page 7 region=pet_row_5 row=5 column=4 raw_text='目绒兔' score=0.8803 accepted_name='目绒兔' rejection_reason= slice=page_007_attempt_01_r05_c04.png
-2026-12-11 17:38:02,081 INFO page 7 region=pet_row_5 row=5 column=5 raw_text='火灵仔' score=0.9978 accepted_name='火灵仔' rejection_reason= slice=page_007_attempt_01_r05_c05.png
-2026-12-11 17:38:02,081 INFO page 7 region=pet_row_6 OCR start box=(109, 1111, 1059, 1136) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
-2026-12-11 17:38:02,094 INFO page 7 region=pet_row_6 row=6 column=1 raw_text='火灵偶' score=0.9926 accepted_name='火灵偶' rejection_reason= slice=page_007_attempt_01_r06_c01.png
-2026-12-11 17:38:02,108 INFO page 7 region=pet_row_6 row=6 column=2 raw_text='焰灵偶' score=0.9922 accepted_name='焰灵偶' rejection_reason= slice=page_007_attempt_01_r06_c02.png
-2026-12-11 17:38:02,122 INFO page 7 region=pet_row_6 row=6 column=3 raw_text='风灵仔' score=0.9813 accepted_name='风灵仔' rejection_reason= slice=page_007_attempt_01_r06_c03.png
-2026-12-11 17:38:02,136 INFO page 7 region=pet_row_6 row=6 column=4 raw_text='木灵偶' score=0.9908 accepted_name='木灵偶' rejection_reason= slice=page_007_attempt_01_r06_c04.png
-2026-12-11 17:38:02,150 INFO page 7 region=pet_row_6 row=6 column=5 raw_text='木灵偶' score=0.9923 accepted_name='木灵偶' rejection_reason= slice=page_007_attempt_01_r06_c05.png
-2026-12-11 17:38:02,150 INFO 7号栏下方两行：识别 10 个宠物：椒鸡、蒜绒、蒜鸟、目绒兔、火灵仔、火灵偶、焰灵偶、风灵仔、木灵偶、木灵偶
-2026-12-11 17:38:02,217 INFO left click sent region=pet_page_arrow client=(740, 289) screen=(742, 386)
-2026-12-11 17:38:02,681 INFO 已确认切换离开 7 号宠物栏，继续扫描。
-2026-12-11 17:38:02,681 INFO 8号栏编号已确认，等待列表刷新后识别 1 至 4 行…
-2026-12-11 17:38:03,487 INFO page 8 region=pet_row_1 OCR start box=(116, 459, 1049, 484) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:38:03,499 INFO page 8 region=pet_row_1 row=1 column=1 raw_text='木灵仔' score=0.9952 accepted_name='木灵仔' rejection_reason= slice=page_008_attempt_01_r01_c01.png
-2026-12-11 17:38:03,512 INFO page 8 region=pet_row_1 row=1 column=2 raw_text='冰灵偶' score=0.9971 accepted_name='冰灵偶' rejection_reason= slice=page_008_attempt_01_r01_c02.png
-2026-12-11 17:38:03,526 INFO page 8 region=pet_row_1 row=1 column=3 raw_text='水灵仔' score=0.9958 accepted_name='水灵仔' rejection_reason= slice=page_008_attempt_01_r01_c03.png
-2026-12-11 17:38:03,538 INFO page 8 region=pet_row_1 row=1 column=4 raw_text='电灵偶' score=0.9951 accepted_name='电灵偶' rejection_reason= slice=page_008_attempt_01_r01_c04.png
-2026-12-11 17:38:03,549 INFO page 8 region=pet_row_1 row=1 column=5 raw_text='雷灵偶' score=0.9934 accepted_name='雷灵偶' rejection_reason= slice=page_008_attempt_01_r01_c05.png
-2026-12-11 17:38:03,549 INFO page 8 region=pet_row_2 OCR start box=(121, 655, 1061, 679) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:38:03,564 INFO page 8 region=pet_row_2 row=2 column=1 raw_text='雷灵仔' score=0.9935 accepted_name='雷灵仔' rejection_reason= slice=page_008_attempt_01_r02_c01.png
-2026-12-11 17:38:03,577 INFO page 8 region=pet_row_2 row=2 column=2 raw_text='哈加' score=0.9968 accepted_name='哈加' rejection_reason= slice=page_008_attempt_01_r02_c02.png
-2026-12-11 17:38:03,591 INFO page 8 region=pet_row_2 row=2 column=3 raw_text='木灵苞' score=0.9958 accepted_name='木灵苞' rejection_reason= slice=page_008_attempt_01_r02_c03.png
-2026-12-11 17:38:03,606 INFO page 8 region=pet_row_2 row=2 column=4 raw_text='木灵朵' score=0.9972 accepted_name='木灵朵' rejection_reason= slice=page_008_attempt_01_r02_c04.png
-2026-12-11 17:38:03,621 INFO page 8 region=pet_row_2 row=2 column=5 raw_text='电音花' score=0.9922 accepted_name='电音花' rejection_reason= slice=page_008_attempt_01_r02_c05.png
-2026-12-11 17:38:03,621 INFO page 8 region=pet_row_3 OCR start box=(113, 847, 1061, 871) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:38:03,635 INFO page 8 region=pet_row_3 row=3 column=1 raw_text='雷灵朵' score=0.9943 accepted_name='雷灵朵' rejection_reason= slice=page_008_attempt_01_r03_c01.png
-2026-12-11 17:38:03,649 INFO page 8 region=pet_row_3 row=3 column=2 raw_text='雷灵朵' score=0.9939 accepted_name='雷灵朵' rejection_reason= slice=page_008_attempt_01_r03_c02.png
-2026-12-11 17:38:03,663 INFO page 8 region=pet_row_3 row=3 column=3 raw_text='星彩蒜鸟' score=0.9950 accepted_name='蒜鸟' rejection_reason= slice=page_008_attempt_01_r03_c03.png
-2026-12-11 17:38:03,677 INFO page 8 region=pet_row_3 row=3 column=4 raw_text='焰火雀' score=0.9739 accepted_name='焰火雀' rejection_reason= slice=page_008_attempt_01_r03_c04.png
-2026-12-11 17:38:03,692 INFO page 8 region=pet_row_3 row=3 column=5 raw_text='伶牙狼' score=0.9898 accepted_name='伶牙狼' rejection_reason= slice=page_008_attempt_01_r03_c05.png
-2026-12-11 17:38:03,692 INFO page 8 region=pet_row_4 OCR start box=(111, 1043, 1059, 1067) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:38:03,705 INFO page 8 region=pet_row_4 row=4 column=1 raw_text='迅狼' score=0.9786 accepted_name='迅狼' rejection_reason= slice=page_008_attempt_01_r04_c01.png
-2026-12-11 17:38:03,720 INFO page 8 region=pet_row_4 row=4 column=2 raw_text='加多利' score=0.9954 accepted_name='加多利' rejection_reason= slice=page_008_attempt_01_r04_c02.png
-2026-12-11 17:38:03,733 INFO page 8 region=pet_row_4 row=4 column=3 raw_text='加多利' score=0.9903 accepted_name='加多利' rejection_reason= slice=page_008_attempt_01_r04_c03.png
-2026-12-11 17:38:03,748 INFO page 8 region=pet_row_4 row=4 column=4 raw_text='松野鹿' score=0.9940 accepted_name='松野鹿' rejection_reason= slice=page_008_attempt_01_r04_c04.png
-2026-12-11 17:38:03,763 INFO page 8 region=pet_row_4 row=4 column=5 raw_text='环尾猴' score=0.9829 accepted_name='环尾猴' rejection_reason= slice=page_008_attempt_01_r04_c05.png
-2026-12-11 17:38:03,763 INFO 8号栏上半区：识别 20 个宠物：木灵仔、冰灵偶、水灵仔、电灵偶、雷灵偶、雷灵仔、哈加、木灵苞、木灵朵、电音花、雷灵朵、雷灵朵、蒜鸟、焰火雀、伶牙狼、迅狼、加多利、加多利、松野鹿、环尾猴
-2026-12-11 17:38:03,764 INFO page 8 rows 1-4 OCR complete chinese=True pets=20; scrolling down next
-2026-12-11 17:38:03,764 INFO mouse move for scroll requested=(584, 568) actual=(584, 568)
-2026-12-11 17:38:03,765 INFO 8号栏已发出向下滚动，等待列表稳定后识别第 5 至 6 行…
-2026-12-11 17:38:04,571 INFO page 8 region=pet_row_5 OCR start box=(111, 919, 1063, 940) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
-2026-12-11 17:38:04,585 INFO page 8 region=pet_row_5 row=5 column=1 raw_text='雾粘蛙' score=0.9907 accepted_name='雾粘蛙' rejection_reason= slice=page_008_attempt_01_r05_c01.png
-2026-12-11 17:38:04,600 INFO page 8 region=pet_row_5 row=5 column=2 raw_text='雾球蛙' score=0.9978 accepted_name='雾球蛙' rejection_reason= slice=page_008_attempt_01_r05_c02.png
-2026-12-11 17:38:04,615 INFO page 8 region=pet_row_5 row=5 column=3 raw_text='乐乐蛙' score=0.9849 accepted_name='乐乐蛙' rejection_reason= slice=page_008_attempt_01_r05_c03.png
-2026-12-11 17:38:04,629 INFO page 8 region=pet_row_5 row=5 column=4 raw_text='瞬啪丁' score=0.6007 accepted_name='瞬啪丁' rejection_reason= slice=page_008_attempt_01_r05_c04.png
-2026-12-11 17:38:04,644 INFO page 8 region=pet_row_5 row=5 column=5 raw_text='焰翎龙' score=0.9490 accepted_name='焰翎龙' rejection_reason= slice=page_008_attempt_01_r05_c05.png
-2026-12-11 17:38:04,644 INFO page 8 region=pet_row_6 OCR start box=(109, 1111, 1059, 1136) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
-2026-12-11 17:38:04,657 INFO page 8 region=pet_row_6 row=6 column=1 raw_text='炎灼角羊' score=0.9466 accepted_name='炎灼角羊' rejection_reason= slice=page_008_attempt_01_r06_c01.png
-2026-12-11 17:38:04,670 INFO page 8 region=pet_row_6 row=6 column=2 raw_text='秋日守望者' score=0.9901 accepted_name='秋日守望者' rejection_reason= slice=page_008_attempt_01_r06_c02.png
-2026-12-11 17:38:04,684 INFO page 8 region=pet_row_6 row=6 column=3 raw_text='绒翼鼠' score=0.9707 accepted_name='绒翼鼠' rejection_reason= slice=page_008_attempt_01_r06_c03.png
-2026-12-11 17:38:04,697 INFO page 8 region=pet_row_6 row=6 column=4 raw_text='覆甲犰' score=0.9034 accepted_name='覆甲犰' rejection_reason= slice=page_008_attempt_01_r06_c04.png
-2026-12-11 17:38:04,711 INFO page 8 region=pet_row_6 row=6 column=5 raw_text='钻山蜥' score=0.9805 accepted_name='钻山蜥' rejection_reason= slice=page_008_attempt_01_r06_c05.png
-2026-12-11 17:38:04,711 INFO 8号栏下方两行：识别 10 个宠物：雾粘蛙、雾球蛙、乐乐蛙、瞬啪丁、焰翎龙、炎灼角羊、秋日守望者、绒翼鼠、覆甲犰、钻山蜥
-2026-12-11 17:38:04,775 INFO left click sent region=pet_page_arrow client=(740, 289) screen=(742, 386)
-2026-12-11 17:38:05,233 INFO 已确认切换离开 8 号宠物栏，继续扫描。
-2026-12-11 17:38:05,233 INFO 9号栏编号已确认，等待列表刷新后识别 1 至 4 行…
-2026-12-11 17:38:06,039 INFO page 9 region=pet_row_1 OCR start box=(116, 459, 1049, 484) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:38:06,054 INFO page 9 region=pet_row_1 row=1 column=1 raw_text='炎晶甲' score=0.9929 accepted_name='炎晶甲' rejection_reason= slice=page_009_attempt_01_r01_c01.png
-2026-12-11 17:38:06,066 INFO page 9 region=pet_row_1 row=1 column=2 raw_text='赤晶甲' score=0.9953 accepted_name='赤晶甲' rejection_reason= slice=page_009_attempt_01_r01_c02.png
-2026-12-11 17:38:06,081 INFO page 9 region=pet_row_1 row=1 column=3 raw_text='飞' score=0.9994 accepted_name=None rejection_reason=invalid_or_short_name slice=page_009_attempt_01_r01_c03.png
-2026-12-11 17:38:06,095 INFO page 9 region=pet_row_1 row=1 column=4 raw_text='咩嗷仔' score=0.9576 accepted_name='咩嗷仔' rejection_reason= slice=page_009_attempt_01_r01_c04.png
-2026-12-11 17:38:06,108 INFO page 9 region=pet_row_1 row=1 column=5 raw_text='咩仔' score=0.9333 accepted_name='咩仔' rejection_reason= slice=page_009_attempt_01_r01_c05.png
-2026-12-11 17:38:06,108 INFO page 9 region=pet_row_2 OCR start box=(121, 655, 1061, 679) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:38:06,122 INFO page 9 region=pet_row_2 row=2 column=1 raw_text='落星猫' score=0.9076 accepted_name='落星猫' rejection_reason= slice=page_009_attempt_01_r02_c01.png
-2026-12-11 17:38:06,135 INFO page 9 region=pet_row_2 row=2 column=2 raw_text='燃喵' score=0.9970 accepted_name='燃喵' rejection_reason= slice=page_009_attempt_01_r02_c02.png
-2026-12-11 17:38:06,151 INFO page 9 region=pet_row_2 row=2 column=3 raw_text='一咩呜狼' score=0.6592 accepted_name='一咩呜狼' rejection_reason= slice=page_009_attempt_01_r02_c03.png
-2026-12-11 17:38:06,165 INFO page 9 region=pet_row_2 row=2 column=4 raw_text='火岩灵' score=0.9951 accepted_name='火岩灵' rejection_reason= slice=page_009_attempt_01_r02_c04.png
-2026-12-11 17:38:06,179 INFO page 9 region=pet_row_2 row=2 column=5 raw_text='耶罗达' score=0.9756 accepted_name='耶罗达' rejection_reason= slice=page_009_attempt_01_r02_c05.png
-2026-12-11 17:38:06,179 INFO page 9 region=pet_row_3 OCR start box=(113, 847, 1061, 871) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:38:06,193 INFO page 9 region=pet_row_3 row=3 column=1 raw_text='耶罗达' score=0.9936 accepted_name='耶罗达' rejection_reason= slice=page_009_attempt_01_r03_c01.png
-2026-12-11 17:38:06,207 INFO page 9 region=pet_row_3 row=3 column=2 raw_text='利牙虎' score=0.9939 accepted_name='利牙虎' rejection_reason= slice=page_009_attempt_01_r03_c02.png
-2026-12-11 17:38:06,222 INFO page 9 region=pet_row_3 row=3 column=3 raw_text='尖牙虎' score=0.9947 accepted_name='尖牙虎' rejection_reason= slice=page_009_attempt_01_r03_c03.png
-2026-12-11 17:38:06,236 INFO page 9 region=pet_row_3 row=3 column=4 raw_text='猪古力' score=0.8611 accepted_name='猪古力' rejection_reason= slice=page_009_attempt_01_r03_c04.png
-2026-12-11 17:38:06,252 INFO page 9 region=pet_row_3 row=3 column=5 raw_text='拉加野猪' score=0.9401 accepted_name='拉加野猪' rejection_reason= slice=page_009_attempt_01_r03_c05.png
-2026-12-11 17:38:06,252 INFO page 9 region=pet_row_4 OCR start box=(111, 1043, 1059, 1067) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:38:06,267 INFO page 9 region=pet_row_4 row=4 column=1 raw_text='灼加野猪' score=0.9259 accepted_name='灼加野猪' rejection_reason= slice=page_009_attempt_01_r04_c01.png
-2026-12-11 17:38:06,281 INFO page 9 region=pet_row_4 row=4 column=2 raw_text='灼加野猪' score=0.9282 accepted_name='灼加野猪' rejection_reason= slice=page_009_attempt_01_r04_c02.png
-2026-12-11 17:38:06,295 INFO page 9 region=pet_row_4 row=4 column=3 raw_text='烈猛鲨' score=0.9922 accepted_name='烈猛鲨' rejection_reason= slice=page_009_attempt_01_r04_c03.png
-2026-12-11 17:38:06,309 INFO page 9 region=pet_row_4 row=4 column=4 raw_text='爆爆鲨' score=0.9953 accepted_name='爆爆鲨' rejection_reason= slice=page_009_attempt_01_r04_c04.png
-2026-12-11 17:38:06,323 INFO page 9 region=pet_row_4 row=4 column=5 raw_text='铁球蜥' score=0.9520 accepted_name='铁球蜥' rejection_reason= slice=page_009_attempt_01_r04_c05.png
-2026-12-11 17:38:06,324 INFO 9号栏上半区：识别 19 个宠物：炎晶甲、赤晶甲、咩嗷仔、咩仔、落星猫、燃喵、一咩呜狼、火岩灵、耶罗达、耶罗达、利牙虎、尖牙虎、猪古力、拉加野猪、灼加野猪、灼加野猪、烈猛鲨、爆爆鲨、铁球蜥
-2026-12-11 17:38:06,325 INFO page 9 rows 1-4 OCR complete chinese=True pets=19; scrolling down next
-2026-12-11 17:38:06,325 INFO mouse move for scroll requested=(584, 568) actual=(584, 568)
-2026-12-11 17:38:06,326 INFO 9号栏已发出向下滚动，等待列表稳定后识别第 5 至 6 行…
-2026-12-11 17:38:07,130 INFO page 9 region=pet_row_5 OCR start box=(111, 919, 1063, 940) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
-2026-12-11 17:38:07,144 INFO page 9 region=pet_row_5 row=5 column=1 raw_text='幻蝶' score=0.9108 accepted_name='幻蝶' rejection_reason= slice=page_009_attempt_01_r05_c01.png
-2026-12-11 17:38:07,160 INFO page 9 region=pet_row_5 row=5 column=2 raw_text='浮蝶' score=0.9971 accepted_name='浮蝶' rejection_reason= slice=page_009_attempt_01_r05_c02.png
-2026-12-11 17:38:07,174 INFO page 9 region=pet_row_5 row=5 column=3 raw_text='小浮蝶' score=0.9671 accepted_name='小浮蝶' rejection_reason= slice=page_009_attempt_01_r05_c03.png
-2026-12-11 17:38:07,189 INFO page 9 region=pet_row_5 row=5 column=4 raw_text='影蝠' score=0.9412 accepted_name='影蝠' rejection_reason= slice=page_009_attempt_01_r05_c04.png
-2026-12-11 17:38:07,201 INFO page 9 region=pet_row_5 row=5 column=5 raw_text='影蝠' score=0.9845 accepted_name='影蝠' rejection_reason= slice=page_009_attempt_01_r05_c05.png
-2026-12-11 17:38:07,203 INFO page 9 region=pet_row_6 OCR start box=(109, 1111, 1059, 1136) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
-2026-12-11 17:38:07,216 INFO page 9 region=pet_row_6 row=6 column=1 raw_text='夜蝠' score=0.9926 accepted_name='夜蝠' rejection_reason= slice=page_009_attempt_01_r06_c01.png
-2026-12-11 17:38:07,230 INFO page 9 region=pet_row_6 row=6 column=2 raw_text='小夜蝠' score=0.9957 accepted_name='小夜蝠' rejection_reason= slice=page_009_attempt_01_r06_c02.png
-2026-12-11 17:38:07,243 INFO page 9 region=pet_row_6 row=6 column=3 raw_text='库库' score=0.9987 accepted_name='库库' rejection_reason= slice=page_009_attempt_01_r06_c03.png
-2026-12-11 17:38:07,257 INFO page 9 region=pet_row_6 row=6 column=4 raw_text='库库尔克' score=0.9987 accepted_name='库库尔克' rejection_reason= slice=page_009_attempt_01_r06_c04.png
-2026-12-11 17:38:07,271 INFO page 9 region=pet_row_6 row=6 column=5 raw_text='库库尔' score=0.9984 accepted_name='库库尔' rejection_reason= slice=page_009_attempt_01_r06_c05.png
-2026-12-11 17:38:07,272 INFO 9号栏下方两行：识别 10 个宠物：幻蝶、浮蝶、小浮蝶、影蝠、影蝠、夜蝠、小夜蝠、库库、库库尔克、库库尔
-2026-12-11 17:38:07,342 INFO left click sent region=pet_page_arrow client=(740, 289) screen=(742, 386)
-2026-12-11 17:38:07,797 INFO 已确认切换离开 9 号宠物栏，继续扫描。
-2026-12-11 17:38:07,797 INFO 10号栏编号已确认，等待列表刷新后识别 1 至 4 行…
-2026-12-11 17:38:08,602 INFO page 10 region=pet_row_1 OCR start box=(116, 459, 1049, 484) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:38:08,615 INFO page 10 region=pet_row_1 row=1 column=1 raw_text='库库' score=0.9994 accepted_name='库库' rejection_reason= slice=page_010_attempt_01_r01_c01.png
-2026-12-11 17:38:08,629 INFO page 10 region=pet_row_1 row=1 column=2 raw_text='库库' score=0.9996 accepted_name='库库' rejection_reason= slice=page_010_attempt_01_r01_c02.png
-2026-12-11 17:38:08,642 INFO page 10 region=pet_row_1 row=1 column=3 raw_text='库库尔' score=0.9990 accepted_name='库库尔' rejection_reason= slice=page_010_attempt_01_r01_c03.png
-2026-12-11 17:38:08,657 INFO page 10 region=pet_row_1 row=1 column=4 raw_text='库库尔' score=0.9995 accepted_name='库库尔' rejection_reason= slice=page_010_attempt_01_r01_c04.png
-2026-12-11 17:38:08,670 INFO page 10 region=pet_row_1 row=1 column=5 raw_text='库库尔' score=0.9992 accepted_name='库库尔' rejection_reason= slice=page_010_attempt_01_r01_c05.png
-2026-12-11 17:38:08,670 INFO page 10 region=pet_row_2 OCR start box=(121, 655, 1061, 679) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:38:08,684 INFO page 10 region=pet_row_2 row=2 column=1 raw_text='幼雷爪翼' score=0.9518 accepted_name='幼雷爪翼' rejection_reason= slice=page_010_attempt_01_r02_c01.png
-2026-12-11 17:38:08,698 INFO page 10 region=pet_row_2 row=2 column=2 raw_text='幼雷爪翼' score=0.9874 accepted_name='幼雷爪翼' rejection_reason= slice=page_010_attempt_01_r02_c02.png
-2026-12-11 17:38:08,711 INFO page 10 region=pet_row_2 row=2 column=3 raw_text='小音浮' score=0.9983 accepted_name='小音浮' rejection_reason= slice=page_010_attempt_01_r02_c03.png
-2026-12-11 17:38:08,726 INFO page 10 region=pet_row_2 row=2 column=4 raw_text='导电螳' score=0.9818 accepted_name='导电螳' rejection_reason= slice=page_010_attempt_01_r02_c04.png
-2026-12-11 17:38:08,740 INFO page 10 region=pet_row_2 row=2 column=5 raw_text='茸茸鼠' score=0.9902 accepted_name='茸茸鼠' rejection_reason= slice=page_010_attempt_01_r02_c05.png
-2026-12-11 17:38:08,740 INFO page 10 region=pet_row_3 OCR start box=(113, 847, 1061, 871) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:38:08,754 INFO page 10 region=pet_row_3 row=3 column=1 raw_text='小音浮' score=0.9939 accepted_name='小音浮' rejection_reason= slice=page_010_attempt_01_r03_c01.png
-2026-12-11 17:38:08,767 INFO page 10 region=pet_row_3 row=3 column=2 raw_text='啵啵丁' score=0.8979 accepted_name='啵啵丁' rejection_reason= slice=page_010_attempt_01_r03_c02.png
-2026-12-11 17:38:08,781 INFO page 10 region=pet_row_3 row=3 column=3 raw_text='水岩灵' score=0.9964 accepted_name='水岩灵' rejection_reason= slice=page_010_attempt_01_r03_c03.png
-2026-12-11 17:38:08,795 INFO page 10 region=pet_row_3 row=3 column=4 raw_text='水岩卫' score=0.9966 accepted_name='水岩卫' rejection_reason= slice=page_010_attempt_01_r03_c04.png
-2026-12-11 17:38:08,810 INFO page 10 region=pet_row_3 row=3 column=5 raw_text='水岩卫' score=0.9958 accepted_name='水岩卫' rejection_reason= slice=page_010_attempt_01_r03_c05.png
-2026-12-11 17:38:08,810 INFO page 10 region=pet_row_4 OCR start box=(111, 1043, 1059, 1067) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:38:08,823 INFO page 10 region=pet_row_4 row=4 column=1 raw_text='水岩卫' score=0.9945 accepted_name='水岩卫' rejection_reason= slice=page_010_attempt_01_r04_c01.png
-2026-12-11 17:38:08,836 INFO page 10 region=pet_row_4 row=4 column=2 raw_text='水岩灵' score=0.9960 accepted_name='水岩灵' rejection_reason= slice=page_010_attempt_01_r04_c02.png
-2026-12-11 17:38:08,849 INFO page 10 region=pet_row_4 row=4 column=3 raw_text='水岩卫' score=0.9977 accepted_name='水岩卫' rejection_reason= slice=page_010_attempt_01_r04_c03.png
-2026-12-11 17:38:08,863 INFO page 10 region=pet_row_4 row=4 column=4 raw_text='水岩灵' score=0.9963 accepted_name='水岩灵' rejection_reason= slice=page_010_attempt_01_r04_c04.png
-2026-12-11 17:38:08,878 INFO page 10 region=pet_row_4 row=4 column=5 raw_text='竖耳蝠' score=0.9814 accepted_name='竖耳蝠' rejection_reason= slice=page_010_attempt_01_r04_c05.png
-2026-12-11 17:38:08,878 INFO 10号栏上半区：识别 20 个宠物：库库、库库、库库尔、库库尔、库库尔、幼雷爪翼、幼雷爪翼、小音浮、导电螳、茸茸鼠、小音浮、啵啵丁、水岩灵、水岩卫、水岩卫、水岩卫、水岩灵、水岩卫、水岩灵、竖耳蝠
-2026-12-11 17:38:08,878 INFO page 10 rows 1-4 OCR complete chinese=True pets=20; scrolling down next
-2026-12-11 17:38:08,878 INFO mouse move for scroll requested=(584, 568) actual=(584, 568)
-2026-12-11 17:38:08,880 INFO 10号栏已发出向下滚动，等待列表稳定后识别第 5 至 6 行…
-2026-12-11 17:38:09,685 INFO page 10 region=pet_row_5 OCR start box=(111, 919, 1063, 940) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
-2026-12-11 17:38:09,700 INFO page 10 region=pet_row_5 row=5 column=1 raw_text='竖耳蝠' score=0.9842 accepted_name='竖耳蝠' rejection_reason= slice=page_010_attempt_01_r05_c01.png
-2026-12-11 17:38:09,714 INFO page 10 region=pet_row_5 row=5 column=2 raw_text='水岩灵' score=0.9984 accepted_name='水岩灵' rejection_reason= slice=page_010_attempt_01_r05_c02.png
-2026-12-11 17:38:09,728 INFO page 10 region=pet_row_5 row=5 column=3 raw_text='嘻哈蝠' score=0.9845 accepted_name='嘻哈蝠' rejection_reason= slice=page_010_attempt_01_r05_c03.png
-2026-12-11 17:38:09,741 INFO page 10 region=pet_row_5 row=5 column=4 raw_text='水岩灵' score=0.9942 accepted_name='水岩灵' rejection_reason= slice=page_010_attempt_01_r05_c04.png
-2026-12-11 17:38:09,756 INFO page 10 region=pet_row_5 row=5 column=5 raw_text='水岩灵' score=0.9963 accepted_name='水岩灵' rejection_reason= slice=page_010_attempt_01_r05_c05.png
-2026-12-11 17:38:09,756 INFO page 10 region=pet_row_6 OCR start box=(109, 1111, 1059, 1136) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
-2026-12-11 17:38:09,768 INFO page 10 region=pet_row_6 row=6 column=1 raw_text='小星喵' score=0.9949 accepted_name='小星喵' rejection_reason= slice=page_010_attempt_01_r06_c01.png
-2026-12-11 17:38:09,781 INFO page 10 region=pet_row_6 row=6 column=2 raw_text='小星喵' score=0.9955 accepted_name='小星喵' rejection_reason= slice=page_010_attempt_01_r06_c02.png
-2026-12-11 17:38:09,796 INFO page 10 region=pet_row_6 row=6 column=3 raw_text='水岩灵' score=0.9922 accepted_name='水岩灵' rejection_reason= slice=page_010_attempt_01_r06_c03.png
-2026-12-11 17:38:09,810 INFO page 10 region=pet_row_6 row=6 column=4 raw_text='水岩灵' score=0.9962 accepted_name='水岩灵' rejection_reason= slice=page_010_attempt_01_r06_c04.png
-2026-12-11 17:38:09,824 INFO page 10 region=pet_row_6 row=6 column=5 raw_text='水岩灵' score=0.9941 accepted_name='水岩灵' rejection_reason= slice=page_010_attempt_01_r06_c05.png
-2026-12-11 17:38:09,825 INFO 10号栏下方两行：识别 10 个宠物：竖耳蝠、水岩灵、嘻哈蝠、水岩灵、水岩灵、小星喵、小星喵、水岩灵、水岩灵、水岩灵
-2026-12-11 17:38:09,892 INFO left click sent region=pet_page_arrow client=(740, 289) screen=(742, 386)
-2026-12-11 17:38:10,349 INFO 已确认切换离开 10 号宠物栏，继续扫描。
-2026-12-11 17:38:10,349 INFO 11号栏编号已确认，等待列表刷新后识别 1 至 4 行…
-2026-12-11 17:38:11,156 INFO page 11 region=pet_row_1 OCR start box=(116, 459, 1049, 484) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:38:11,168 INFO page 11 region=pet_row_1 row=1 column=1 raw_text='水岩灵' score=0.9957 accepted_name='水岩灵' rejection_reason= slice=page_011_attempt_01_r01_c01.png
-2026-12-11 17:38:11,182 INFO page 11 region=pet_row_1 row=1 column=2 raw_text='炎紫霸主' score=0.8572 accepted_name='炎紫霸主' rejection_reason= slice=page_011_attempt_01_r01_c02.png
-2026-12-11 17:38:11,195 INFO page 11 region=pet_row_1 row=1 column=3 raw_text='宝箱怪' score=0.9993 accepted_name='宝箱怪' rejection_reason= slice=page_011_attempt_01_r01_c03.png
-2026-12-11 17:38:11,208 INFO page 11 region=pet_row_1 row=1 column=4 raw_text='木兜兜' score=0.9933 accepted_name='木兜兜' rejection_reason= slice=page_011_attempt_01_r01_c04.png
-2026-12-11 17:38:11,221 INFO page 11 region=pet_row_1 row=1 column=5 raw_text='木兜兜' score=0.9851 accepted_name='木兜兜' rejection_reason= slice=page_011_attempt_01_r01_c05.png
-2026-12-11 17:38:11,221 INFO page 11 region=pet_row_2 OCR start box=(121, 655, 1061, 679) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:38:11,233 INFO page 11 region=pet_row_2 row=2 column=1 raw_text='林蓬蓬' score=0.9840 accepted_name='林蓬蓬' rejection_reason= slice=page_011_attempt_01_r02_c01.png
-2026-12-11 17:38:11,248 INFO page 11 region=pet_row_2 row=2 column=2 raw_text='木兜兜' score=0.9954 accepted_name='木兜兜' rejection_reason= slice=page_011_attempt_01_r02_c02.png
-2026-12-11 17:38:11,261 INFO page 11 region=pet_row_2 row=2 column=3 raw_text='木兜兜' score=0.9951 accepted_name='木兜兜' rejection_reason= slice=page_011_attempt_01_r02_c03.png
-2026-12-11 17:38:11,275 INFO page 11 region=pet_row_2 row=2 column=4 raw_text='一烈豹' score=0.7278 accepted_name='一烈豹' rejection_reason= slice=page_011_attempt_01_r02_c04.png
-2026-12-11 17:38:11,289 INFO page 11 region=pet_row_2 row=2 column=5 raw_text='燃喵' score=0.9812 accepted_name='燃喵' rejection_reason= slice=page_011_attempt_01_r02_c05.png
-2026-12-11 17:38:11,289 INFO page 11 region=pet_row_3 OCR start box=(113, 847, 1061, 871) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:38:11,304 INFO page 11 region=pet_row_3 row=3 column=1 raw_text='燃喵' score=0.9977 accepted_name='燃喵' rejection_reason= slice=page_011_attempt_01_r03_c01.png
-2026-12-11 17:38:11,319 INFO page 11 region=pet_row_3 row=3 column=2 raw_text='炎豹' score=0.9961 accepted_name='炎豹' rejection_reason= slice=page_011_attempt_01_r03_c02.png
-2026-12-11 17:38:11,335 INFO page 11 region=pet_row_3 row=3 column=3 raw_text='木兜兜' score=0.9929 accepted_name='木兜兜' rejection_reason= slice=page_011_attempt_01_r03_c03.png
-2026-12-11 17:38:11,349 INFO page 11 region=pet_row_3 row=3 column=4 raw_text='木兜兜' score=0.9931 accepted_name='木兜兜' rejection_reason= slice=page_011_attempt_01_r03_c04.png
-2026-12-11 17:38:11,364 INFO page 11 region=pet_row_3 row=3 column=5 raw_text='木兜兜' score=0.9924 accepted_name='木兜兜' rejection_reason= slice=page_011_attempt_01_r03_c05.png
-2026-12-11 17:38:11,364 INFO page 11 region=pet_row_4 OCR start box=(111, 1043, 1059, 1067) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:38:11,378 INFO page 11 region=pet_row_4 row=4 column=1 raw_text='木兜兜' score=0.9910 accepted_name='木兜兜' rejection_reason= slice=page_011_attempt_01_r04_c01.png
-2026-12-11 17:38:11,392 INFO page 11 region=pet_row_4 row=4 column=2 raw_text='林蓬蓬' score=0.9869 accepted_name='林蓬蓬' rejection_reason= slice=page_011_attempt_01_r04_c02.png
-2026-12-11 17:38:11,407 INFO page 11 region=pet_row_4 row=4 column=3 raw_text='木兜兜' score=0.9926 accepted_name='木兜兜' rejection_reason= slice=page_011_attempt_01_r04_c03.png
-2026-12-11 17:38:11,420 INFO page 11 region=pet_row_4 row=4 column=4 raw_text='木兜兜' score=0.9824 accepted_name='木兜兜' rejection_reason= slice=page_011_attempt_01_r04_c04.png
-2026-12-11 17:38:11,434 INFO page 11 region=pet_row_4 row=4 column=5 raw_text='炎豹' score=0.9917 accepted_name='炎豹' rejection_reason= slice=page_011_attempt_01_r04_c05.png
-2026-12-11 17:38:11,436 INFO 11号栏上半区：识别 20 个宠物：水岩灵、炎紫霸主、宝箱怪、木兜兜、木兜兜、林蓬蓬、木兜兜、木兜兜、一烈豹、燃喵、燃喵、炎豹、木兜兜、木兜兜、木兜兜、木兜兜、林蓬蓬、木兜兜、木兜兜、炎豹
-2026-12-11 17:38:11,436 INFO page 11 rows 1-4 OCR complete chinese=True pets=20; scrolling down next
-2026-12-11 17:38:11,436 INFO mouse move for scroll requested=(584, 568) actual=(584, 568)
-2026-12-11 17:38:11,438 INFO 11号栏已发出向下滚动，等待列表稳定后识别第 5 至 6 行…
-2026-12-11 17:38:12,242 INFO page 11 region=pet_row_5 OCR start box=(111, 919, 1063, 940) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
-2026-12-11 17:38:12,257 INFO page 11 region=pet_row_5 row=5 column=1 raw_text='木兜兜' score=0.9905 accepted_name='木兜兜' rejection_reason= slice=page_011_attempt_01_r05_c01.png
-2026-12-11 17:38:12,272 INFO page 11 region=pet_row_5 row=5 column=2 raw_text='炎豹' score=0.9880 accepted_name='炎豹' rejection_reason= slice=page_011_attempt_01_r05_c02.png
-2026-12-11 17:38:12,287 INFO page 11 region=pet_row_5 row=5 column=3 raw_text='木兜兜' score=0.9835 accepted_name='木兜兜' rejection_reason= slice=page_011_attempt_01_r05_c03.png
-2026-12-11 17:38:12,302 INFO page 11 region=pet_row_5 row=5 column=4 raw_text='森浮浮' score=0.9907 accepted_name='森浮浮' rejection_reason= slice=page_011_attempt_01_r05_c04.png
-2026-12-11 17:38:12,318 INFO page 11 region=pet_row_5 row=5 column=5 raw_text='木兜兜' score=0.9872 accepted_name='木兜兜' rejection_reason= slice=page_011_attempt_01_r05_c05.png
-2026-12-11 17:38:12,318 INFO page 11 region=pet_row_6 OCR start box=(109, 1111, 1059, 1136) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
-2026-12-11 17:38:12,333 INFO page 11 region=pet_row_6 row=6 column=1 raw_text='木兜兜' score=0.9867 accepted_name='木兜兜' rejection_reason= slice=page_011_attempt_01_r06_c01.png
-2026-12-11 17:38:12,346 INFO page 11 region=pet_row_6 row=6 column=2 raw_text='粒扎德' score=0.9904 accepted_name='粒扎德' rejection_reason= slice=page_011_attempt_01_r06_c02.png
-2026-12-11 17:38:12,360 INFO page 11 region=pet_row_6 row=6 column=3 raw_text='粒扎德' score=0.9787 accepted_name='粒扎德' rejection_reason= slice=page_011_attempt_01_r06_c03.png
-2026-12-11 17:38:12,373 INFO page 11 region=pet_row_6 row=6 column=4 raw_text='粒粒大王' score=0.9830 accepted_name='粒粒大王' rejection_reason= slice=page_011_attempt_01_r06_c04.png
-2026-12-11 17:38:12,387 INFO page 11 region=pet_row_6 row=6 column=5 raw_text='粒扎德' score=0.9818 accepted_name='粒扎德' rejection_reason= slice=page_011_attempt_01_r06_c05.png
-2026-12-11 17:38:12,389 INFO 11号栏下方两行：识别 10 个宠物：木兜兜、炎豹、木兜兜、森浮浮、木兜兜、木兜兜、粒扎德、粒扎德、粒粒大王、粒扎德
-2026-12-11 17:38:12,458 INFO left click sent region=pet_page_arrow client=(740, 289) screen=(742, 386)
-2026-12-11 17:38:12,915 INFO 已确认切换离开 11 号宠物栏，继续扫描。
-2026-12-11 17:38:12,916 INFO 12号栏编号已确认，等待列表刷新后识别 1 至 4 行…
-2026-12-11 17:38:13,721 INFO page 12 region=pet_row_1 OCR start box=(116, 459, 1049, 484) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:38:13,734 INFO page 12 region=pet_row_1 row=1 column=1 raw_text='粒扎德' score=0.9871 accepted_name='粒扎德' rejection_reason= slice=page_012_attempt_01_r01_c01.png
-2026-12-11 17:38:13,748 INFO page 12 region=pet_row_1 row=1 column=2 raw_text='粒粒大王' score=0.9899 accepted_name='粒粒大王' rejection_reason= slice=page_012_attempt_01_r01_c02.png
-2026-12-11 17:38:13,760 INFO page 12 region=pet_row_1 row=1 column=3 raw_text='雷冠' score=0.9919 accepted_name='雷冠' rejection_reason= slice=page_012_attempt_01_r01_c03.png
-2026-12-11 17:38:13,772 INFO page 12 region=pet_row_1 row=1 column=4 raw_text='蓝宝刺' score=0.9871 accepted_name='蓝宝刺' rejection_reason= slice=page_012_attempt_01_r01_c04.png
-2026-12-11 17:38:13,785 INFO page 12 region=pet_row_1 row=1 column=5 raw_text='蓝宝刺' score=0.9890 accepted_name='蓝宝刺' rejection_reason= slice=page_012_attempt_01_r01_c05.png
-2026-12-11 17:38:13,785 INFO page 12 region=pet_row_2 OCR start box=(121, 655, 1061, 679) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:38:13,799 INFO page 12 region=pet_row_2 row=2 column=1 raw_text='蓝角刺' score=0.9755 accepted_name='蓝角刺' rejection_reason= slice=page_012_attempt_01_r02_c01.png
-2026-12-11 17:38:13,813 INFO page 12 region=pet_row_2 row=2 column=2 raw_text='蓝角刺' score=0.9809 accepted_name='蓝角刺' rejection_reason= slice=page_012_attempt_01_r02_c02.png
-2026-12-11 17:38:13,827 INFO page 12 region=pet_row_2 row=2 column=3 raw_text='蓝宝刺' score=0.9858 accepted_name='蓝宝刺' rejection_reason= slice=page_012_attempt_01_r02_c03.png
-2026-12-11 17:38:13,842 INFO page 12 region=pet_row_2 row=2 column=4 raw_text='蓝宝刺' score=0.9936 accepted_name='蓝宝刺' rejection_reason= slice=page_012_attempt_01_r02_c04.png
-2026-12-11 17:38:13,856 INFO page 12 region=pet_row_2 row=2 column=5 raw_text='炎紫霸主' score=0.8541 accepted_name='炎紫霸主' rejection_reason= slice=page_012_attempt_01_r02_c05.png
-2026-12-11 17:38:13,856 INFO page 12 region=pet_row_3 OCR start box=(113, 847, 1061, 871) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:38:13,870 INFO page 12 region=pet_row_3 row=3 column=1 raw_text='蓝晶刺' score=0.9606 accepted_name='蓝晶刺' rejection_reason= slice=page_012_attempt_01_r03_c01.png
-2026-12-11 17:38:13,884 INFO page 12 region=pet_row_3 row=3 column=2 raw_text='炎鬃霸主' score=0.8981 accepted_name='炎鬃霸主' rejection_reason= slice=page_012_attempt_01_r03_c02.png
-2026-12-11 17:38:13,898 INFO page 12 region=pet_row_3 row=3 column=3 raw_text='雷冠' score=0.9906 accepted_name='雷冠' rejection_reason= slice=page_012_attempt_01_r03_c03.png
-2026-12-11 17:38:13,912 INFO page 12 region=pet_row_3 row=3 column=4 raw_text='炎鬃霸主' score=0.8706 accepted_name='炎鬃霸主' rejection_reason= slice=page_012_attempt_01_r03_c04.png
-2026-12-11 17:38:13,925 INFO page 12 region=pet_row_3 row=3 column=5 raw_text='雷冠' score=0.9956 accepted_name='雷冠' rejection_reason= slice=page_012_attempt_01_r03_c05.png
-2026-12-11 17:38:13,925 INFO page 12 region=pet_row_4 OCR start box=(111, 1043, 1059, 1067) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
-2026-12-11 17:38:13,939 INFO page 12 region=pet_row_4 row=4 column=1 raw_text='蓝宝刺' score=0.9742 accepted_name='蓝宝刺' rejection_reason= slice=page_012_attempt_01_r04_c01.png
-2026-12-11 17:38:13,953 INFO page 12 region=pet_row_4 row=4 column=2 raw_text='蓝宝刺' score=0.9716 accepted_name='蓝宝刺' rejection_reason= slice=page_012_attempt_01_r04_c02.png
-2026-12-11 17:38:13,970 INFO page 12 region=pet_row_4 row=4 column=3 raw_text='蓝角刺' score=0.9840 accepted_name='蓝角刺' rejection_reason= slice=page_012_attempt_01_r04_c03.png
-2026-12-11 17:38:13,982 INFO page 12 region=pet_row_4 row=4 column=4 raw_text='' score=0.0000 accepted_name=None rejection_reason=invalid_or_short_name slice=page_012_attempt_01_r04_c04.png
-2026-12-11 17:38:13,997 INFO page 12 region=pet_row_4 row=4 column=5 raw_text='' score=0.0000 accepted_name=None rejection_reason=invalid_or_short_name slice=page_012_attempt_01_r04_c05.png
-2026-12-11 17:38:13,997 INFO 12号栏上半区：识别 18 个宠物：粒扎德、粒粒大王、雷冠、蓝宝刺、蓝宝刺、蓝角刺、蓝角刺、蓝宝刺、蓝宝刺、炎紫霸主、蓝晶刺、炎鬃霸主、雷冠、炎鬃霸主、雷冠、蓝宝刺、蓝宝刺、蓝角刺
-2026-12-11 17:38:13,998 INFO page 12 rows 1-4 OCR complete chinese=True pets=18; scrolling down next
-2026-12-11 17:38:13,998 INFO mouse move for scroll requested=(584, 568) actual=(584, 568)
-2026-12-11 17:38:13,998 INFO 12号栏已发出向下滚动，等待列表稳定后识别第 5 至 6 行…
-2026-12-11 17:38:14,804 INFO page 12 region=pet_row_5 OCR start box=(111, 919, 1063, 940) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
-2026-12-11 17:38:14,822 INFO page 12 region=pet_row_5 row=5 column=1 raw_text='' score=0.0000 accepted_name=None rejection_reason=invalid_or_short_name slice=page_012_attempt_01_r05_c01.png
-2026-12-11 17:38:14,835 INFO page 12 region=pet_row_5 row=5 column=2 raw_text='' score=0.0000 accepted_name=None rejection_reason=invalid_or_short_name slice=page_012_attempt_01_r05_c02.png
-2026-12-11 17:38:14,851 INFO page 12 region=pet_row_5 row=5 column=3 raw_text='' score=0.0000 accepted_name=None rejection_reason=invalid_or_short_name slice=page_012_attempt_01_r05_c03.png
-2026-12-11 17:38:14,865 INFO page 12 region=pet_row_5 row=5 column=4 raw_text='' score=0.0000 accepted_name=None rejection_reason=invalid_or_short_name slice=page_012_attempt_01_r05_c04.png
-2026-12-11 17:38:14,878 INFO page 12 region=pet_row_5 row=5 column=5 raw_text='' score=0.0000 accepted_name=None rejection_reason=invalid_or_short_name slice=page_012_attempt_01_r05_c05.png
-2026-12-11 17:38:14,878 INFO page 12 region=pet_row_6 OCR start box=(109, 1111, 1059, 1136) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
-2026-12-11 17:38:14,890 INFO page 12 region=pet_row_6 row=6 column=1 raw_text='' score=0.0000 accepted_name=None rejection_reason=invalid_or_short_name slice=page_012_attempt_01_r06_c01.png
-2026-12-11 17:38:14,903 INFO page 12 region=pet_row_6 row=6 column=2 raw_text='' score=0.0000 accepted_name=None rejection_reason=invalid_or_short_name slice=page_012_attempt_01_r06_c02.png
-2026-12-11 17:38:14,915 INFO page 12 region=pet_row_6 row=6 column=3 raw_text='' score=0.0000 accepted_name=None rejection_reason=invalid_or_short_name slice=page_012_attempt_01_r06_c03.png
-2026-12-11 17:38:14,929 INFO page 12 region=pet_row_6 row=6 column=4 raw_text='' score=0.0000 accepted_name=None rejection_reason=invalid_or_short_name slice=page_012_attempt_01_r06_c04.png
-2026-12-11 17:38:14,942 INFO page 12 region=pet_row_6 row=6 column=5 raw_text='' score=0.0000 accepted_name=None rejection_reason=invalid_or_short_name slice=page_012_attempt_01_r06_c05.png
-2026-12-11 17:38:14,943 INFO 12号栏下半区未识别到有效宠物（OCR中文=False），扫描结束。
-2026-12-11 17:38:14,947 INFO 初始化扫描完成：暂存 360 条宠物位置记录，等待名称确认后登记任务。
-2026-12-11 17:38:14,948 INFO 已识别 336 个宠物，共扫描 360 格。
-2026-12-11 17:38:14,948 INFO 初始化成功 records=360
+2026-12-11 19:24:50,557 INFO ========== 初始化开始 =========
+2026-12-11 19:24:50,557 INFO python=C:\Users\Rin\AppData\Local\Programs\Python\Python311\python.exe args={'regions': WindowsPath('D:/ai项目/自动刷奇波特技/ocr_debug/regions.json'), 'page_turn_interval': 0.4, 'pet_scroll_duration': 0.5, 'recognition_delay': 0.75, 'window_activation_delay': 0.25, 'window_title': 'AzurPromilia', 'debug': True}
+2026-12-11 19:24:50,558 INFO regions=D:\ai项目\自动刷奇波特技\ocr_debug\regions.json calibration_size=(1920, 1080)
+2026-12-11 19:24:50,559 INFO selected hwnd=3675574 title=AzurPromilia
+2026-12-11 19:24:50,559 INFO 正在激活游戏窗口…
+2026-12-11 19:24:51,233 INFO 游戏窗口已激活，正在检查分辨率与 OCR 环境…
+2026-12-11 19:24:55,182 INFO use model: C:\Users\Rin\AppData\Roaming\cnocr\2.3\ppocr\ch_PP-OCRv5\ch_PP-OCRv5_rec_infer.onnx
+2026-12-11 19:24:55,488 INFO use rec model: name=ch_PP-OCRv5, backend=onnx, lang_type=ch, fp=C:\Users\Rin\AppData\Roaming\cnocr\2.3\ppocr\ch_PP-OCRv5\ch_PP-OCRv5_rec_infer.onnx
+2026-12-11 19:24:55,488 INFO ocr_engine=CnOCR
+2026-12-11 19:24:55,488 INFO initialized index currently exists=True
+2026-12-11 19:24:55,488 INFO game client resolution=(2560, 1440); scaling calibration regions from (1920, 1080)
+2026-12-11 19:24:55,488 INFO 检测到游戏客户区分辨率 2560×1440，正在按 1920×1080 标定尺寸比例调整扫描区域…
+2026-12-11 19:24:55,534 INFO 初始化翻页间隔（秒）=0.4；统一识别延迟（秒）=0.75
+2026-12-11 19:24:55,534 INFO 宠物名称最低置信度=0.35
+2026-12-11 19:24:55,535 INFO 等待识别延迟后读取当前宠物栏编号…
+2026-12-11 19:24:56,374 INFO 宠物栏编号截图已保存：D:\ai项目\自动刷奇波特技\ocr_debug
+2026-12-11 19:24:56,510 INFO 当前宠物栏：6号；准备回到 1 号栏。
+2026-12-11 19:24:56,579 INFO left click sent region=pet_page_left_arrow client=(444, 290) screen=(446, 376)
+2026-12-11 19:24:57,040 INFO 已确认切换离开 6 号宠物栏，继续扫描。
+2026-12-11 19:24:57,104 INFO left click sent region=pet_page_left_arrow client=(444, 290) screen=(446, 376)
+2026-12-11 19:24:57,564 INFO 已确认切换离开 5 号宠物栏，继续扫描。
+2026-12-11 19:24:57,625 INFO left click sent region=pet_page_left_arrow client=(444, 290) screen=(446, 376)
+2026-12-11 19:24:58,084 INFO 已确认切换离开 4 号宠物栏，继续扫描。
+2026-12-11 19:24:58,144 INFO left click sent region=pet_page_left_arrow client=(444, 290) screen=(446, 376)
+2026-12-11 19:24:58,607 INFO 已确认切换离开 3 号宠物栏，继续扫描。
+2026-12-11 19:24:58,668 INFO left click sent region=pet_page_left_arrow client=(444, 290) screen=(446, 376)
+2026-12-11 19:24:59,130 INFO 已确认切换离开 2 号宠物栏，继续扫描。
+2026-12-11 19:24:59,131 INFO 1号栏编号已确认，等待列表刷新后识别 1 至 4 行…
+2026-12-11 19:24:59,940 INFO page 1 region=pet_row_1 OCR start box=(116, 459, 1049, 484) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:24:59,958 INFO page 1 region=pet_row_1 row=1 column=1 raw_text='乌尔·狼神降临' score=0.9690 accepted_name='乌尔·狼神降临' rejection_reason= slice=page_001_attempt_01_r01_c01.png
+2026-12-11 19:24:59,974 INFO page 1 region=pet_row_1 row=1 column=2 raw_text='蓝羽西格尼' score=0.9928 accepted_name='蓝羽西格尼' rejection_reason= slice=page_001_attempt_01_r01_c02.png
+2026-12-11 19:24:59,986 INFO page 1 region=pet_row_1 row=1 column=3 raw_text='异色森彩灵蝶' score=0.9806 accepted_name='森彩灵蝶' rejection_reason= slice=page_001_attempt_01_r01_c03.png
+2026-12-11 19:25:00,000 INFO page 1 region=pet_row_1 row=1 column=4 raw_text='竖耳蝠' score=0.9879 accepted_name='竖耳蝠' rejection_reason= slice=page_001_attempt_01_r01_c04.png
+2026-12-11 19:25:00,014 INFO page 1 region=pet_row_1 row=1 column=5 raw_text='粒粒大王' score=0.9741 accepted_name='粒粒大王' rejection_reason= slice=page_001_attempt_01_r01_c05.png
+2026-12-11 19:25:00,014 INFO page 1 region=pet_row_2 OCR start box=(121, 655, 1061, 679) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:00,034 INFO page 1 region=pet_row_2 row=2 column=1 raw_text='星彩燎焰炽龙' score=0.8900 accepted_name='燎焰炽龙' rejection_reason= slice=page_001_attempt_01_r02_c01.png
+2026-12-11 19:25:00,048 INFO page 1 region=pet_row_2 row=2 column=2 raw_text='（星彩角斗蜥”' score=0.8952 accepted_name=None rejection_reason=invalid_or_short_name slice=page_001_attempt_01_r02_c02.png
+2026-12-11 19:25:00,062 INFO page 1 region=pet_row_2 row=2 column=3 raw_text='丝绒' score=0.9742 accepted_name='丝绒' rejection_reason= slice=page_001_attempt_01_r02_c03.png
+2026-12-11 19:25:00,075 INFO page 1 region=pet_row_2 row=2 column=4 raw_text='烈焰角牛' score=0.9742 accepted_name='烈焰角牛' rejection_reason= slice=page_001_attempt_01_r02_c04.png
+2026-12-11 19:25:00,088 INFO page 1 region=pet_row_2 row=2 column=5 raw_text='森境鹿' score=0.9905 accepted_name='森境鹿' rejection_reason= slice=page_001_attempt_01_r02_c05.png
+2026-12-11 19:25:00,088 INFO page 1 region=pet_row_3 OCR start box=(113, 847, 1061, 871) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:00,111 INFO page 1 region=pet_row_3 row=3 column=1 raw_text='尾火羊' score=0.9744 accepted_name='尾火羊' rejection_reason= slice=page_001_attempt_01_r03_c01.png
+2026-12-11 19:25:00,134 INFO page 1 region=pet_row_3 row=3 column=2 raw_text='黑白无安' score=0.9486 accepted_name='黑白无安' rejection_reason= slice=page_001_attempt_01_r03_c02.png
+2026-12-11 19:25:00,148 INFO page 1 region=pet_row_3 row=3 column=3 raw_text='森境鹿' score=0.9955 accepted_name='森境鹿' rejection_reason= slice=page_001_attempt_01_r03_c03.png
+2026-12-11 19:25:00,161 INFO page 1 region=pet_row_3 row=3 column=4 raw_text='（暗夜守望者' score=0.9180 accepted_name=None rejection_reason=invalid_or_short_name slice=page_001_attempt_01_r03_c04.png
+2026-12-11 19:25:00,174 INFO page 1 region=pet_row_3 row=3 column=5 raw_text='蓝羽西格尼' score=0.9950 accepted_name='蓝羽西格尼' rejection_reason= slice=page_001_attempt_01_r03_c05.png
+2026-12-11 19:25:00,175 INFO page 1 region=pet_row_4 OCR start box=(111, 1043, 1059, 1067) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:00,198 INFO page 1 region=pet_row_4 row=4 column=1 raw_text='星彩电锯螳' score=0.9918 accepted_name='电锯螳' rejection_reason= slice=page_001_attempt_01_r04_c01.png
+2026-12-11 19:25:00,221 INFO page 1 region=pet_row_4 row=4 column=2 raw_text='（星彩绒绒云' score=0.9363 accepted_name=None rejection_reason=invalid_or_short_name slice=page_001_attempt_01_r04_c02.png
+2026-12-11 19:25:00,235 INFO page 1 region=pet_row_4 row=4 column=3 raw_text='炎鬃霸主' score=0.8698 accepted_name='炎鬃霸主' rejection_reason= slice=page_001_attempt_01_r04_c03.png
+2026-12-11 19:25:00,250 INFO page 1 region=pet_row_4 row=4 column=4 raw_text='蓝宝刺' score=0.9893 accepted_name='蓝宝刺' rejection_reason= slice=page_001_attempt_01_r04_c04.png
+2026-12-11 19:25:00,264 INFO page 1 region=pet_row_4 row=4 column=5 raw_text='碎冰兔' score=0.9316 accepted_name='碎冰兔' rejection_reason= slice=page_001_attempt_01_r04_c05.png
+2026-12-11 19:25:00,266 INFO 1号栏上半区：识别 17 个宠物：乌尔·狼神降临、蓝羽西格尼、森彩灵蝶、竖耳蝠、粒粒大王、燎焰炽龙、丝绒、烈焰角牛、森境鹿、尾火羊、黑白无安、森境鹿、蓝羽西格尼、电锯螳、炎鬃霸主、蓝宝刺、碎冰兔
+2026-12-11 19:25:00,266 INFO page 1 rows 1-4 OCR complete chinese=True pets=17; scrolling down next
+2026-12-11 19:25:00,266 INFO mouse move for scroll requested=(584, 557) actual=(584, 557)
+2026-12-11 19:25:00,772 INFO 1号栏已发出向下滚动，等待列表稳定后识别第 5 至 6 行…
+2026-12-11 19:25:01,580 INFO page 1 region=pet_row_5 OCR start box=(111, 919, 1063, 940) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
+2026-12-11 19:25:01,605 INFO page 1 region=pet_row_5 row=5 column=1 raw_text='玉鳞玄龙' score=0.9959 accepted_name='玉鳞玄龙' rejection_reason= slice=page_001_attempt_01_r05_c01.png
+2026-12-11 19:25:01,620 INFO page 1 region=pet_row_5 row=5 column=2 raw_text='导电螳' score=0.8516 accepted_name='导电螳' rejection_reason= slice=page_001_attempt_01_r05_c02.png
+2026-12-11 19:25:01,643 INFO page 1 region=pet_row_5 row=5 column=3 raw_text='宝箱怪' score=0.9805 accepted_name='宝箱怪' rejection_reason= slice=page_001_attempt_01_r05_c03.png
+2026-12-11 19:25:01,658 INFO page 1 region=pet_row_5 row=5 column=4 raw_text='乌尔' score=0.8130 accepted_name='乌尔' rejection_reason= slice=page_001_attempt_01_r05_c04.png
+2026-12-11 19:25:01,670 INFO page 1 region=pet_row_5 row=5 column=5 raw_text='加杜' score=0.7451 accepted_name='加杜' rejection_reason= slice=page_001_attempt_01_r05_c05.png
+2026-12-11 19:25:01,670 INFO page 1 region=pet_row_6 OCR start box=(109, 1111, 1059, 1136) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
+2026-12-11 19:25:01,687 INFO page 1 region=pet_row_6 row=6 column=1 raw_text='加杜' score=0.6778 accepted_name='加杜' rejection_reason= slice=page_001_attempt_01_r06_c01.png
+2026-12-11 19:25:01,699 INFO page 1 region=pet_row_6 row=6 column=2 raw_text='雷雷云' score=0.9422 accepted_name='雷雷云' rejection_reason= slice=page_001_attempt_01_r06_c02.png
+2026-12-11 19:25:01,712 INFO page 1 region=pet_row_6 row=6 column=3 raw_text='柔风鹰' score=0.8724 accepted_name='柔风鹰' rejection_reason= slice=page_001_attempt_01_r06_c03.png
+2026-12-11 19:25:01,727 INFO page 1 region=pet_row_6 row=6 column=4 raw_text='木灵朵' score=0.9885 accepted_name='木灵朵' rejection_reason= slice=page_001_attempt_01_r06_c04.png
+2026-12-11 19:25:01,740 INFO page 1 region=pet_row_6 row=6 column=5 raw_text='兔耳' score=0.8169 accepted_name='兔耳' rejection_reason= slice=page_001_attempt_01_r06_c05.png
+2026-12-11 19:25:01,742 INFO 1号栏下方两行：识别 10 个宠物：玉鳞玄龙、导电螳、宝箱怪、乌尔、加杜、加杜、雷雷云、柔风鹰、木灵朵、兔耳
+2026-12-11 19:25:01,811 INFO left click sent region=pet_page_arrow client=(740, 289) screen=(742, 375)
+2026-12-11 19:25:02,272 INFO 已确认切换离开 1 号宠物栏，继续扫描。
+2026-12-11 19:25:02,273 INFO 2号栏编号已确认，等待列表刷新后识别 1 至 4 行…
+2026-12-11 19:25:03,085 INFO page 2 region=pet_row_1 OCR start box=(116, 459, 1049, 484) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:03,100 INFO page 2 region=pet_row_1 row=1 column=1 raw_text='水灵偶' score=0.9894 accepted_name='水灵偶' rejection_reason= slice=page_002_attempt_01_r01_c01.png
+2026-12-11 19:25:03,112 INFO page 2 region=pet_row_1 row=1 column=2 raw_text='叶冠驼' score=0.9983 accepted_name='叶冠驼' rejection_reason= slice=page_002_attempt_01_r01_c02.png
+2026-12-11 19:25:03,125 INFO page 2 region=pet_row_1 row=1 column=3 raw_text='冰灵仔' score=0.9920 accepted_name='冰灵仔' rejection_reason= slice=page_002_attempt_01_r01_c03.png
+2026-12-11 19:25:03,137 INFO page 2 region=pet_row_1 row=1 column=4 raw_text='火烈鹰' score=0.9660 accepted_name='火烈鹰' rejection_reason= slice=page_002_attempt_01_r01_c04.png
+2026-12-11 19:25:03,150 INFO page 2 region=pet_row_1 row=1 column=5 raw_text='碧羽灵龙' score=0.9909 accepted_name='碧羽灵龙' rejection_reason= slice=page_002_attempt_01_r01_c05.png
+2026-12-11 19:25:03,150 INFO page 2 region=pet_row_2 OCR start box=(121, 655, 1061, 679) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:03,163 INFO page 2 region=pet_row_2 row=2 column=1 raw_text='木兜兜' score=0.9903 accepted_name='木兜兜' rejection_reason= slice=page_002_attempt_01_r02_c01.png
+2026-12-11 19:25:03,177 INFO page 2 region=pet_row_2 row=2 column=2 raw_text='球飞鼠' score=0.9996 accepted_name='球飞鼠' rejection_reason= slice=page_002_attempt_01_r02_c02.png
+2026-12-11 19:25:03,190 INFO page 2 region=pet_row_2 row=2 column=3 raw_text='小岩蹄' score=0.9980 accepted_name='小岩蹄' rejection_reason= slice=page_002_attempt_01_r02_c03.png
+2026-12-11 19:25:03,202 INFO page 2 region=pet_row_2 row=2 column=4 raw_text='重岩蹄' score=0.9973 accepted_name='重岩蹄' rejection_reason= slice=page_002_attempt_01_r02_c04.png
+2026-12-11 19:25:03,215 INFO page 2 region=pet_row_2 row=2 column=5 raw_text='猪勇力' score=0.9745 accepted_name='猪勇力' rejection_reason= slice=page_002_attempt_01_r02_c05.png
+2026-12-11 19:25:03,215 INFO page 2 region=pet_row_3 OCR start box=(113, 847, 1061, 871) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:03,230 INFO page 2 region=pet_row_3 row=3 column=1 raw_text='小星喵' score=0.9790 accepted_name='小星喵' rejection_reason= slice=page_002_attempt_01_r03_c01.png
+2026-12-11 19:25:03,244 INFO page 2 region=pet_row_3 row=3 column=2 raw_text='水岩灵' score=0.9956 accepted_name='水岩灵' rejection_reason= slice=page_002_attempt_01_r03_c02.png
+2026-12-11 19:25:03,259 INFO page 2 region=pet_row_3 row=3 column=3 raw_text='旋风鹰' score=0.9415 accepted_name='旋风鹰' rejection_reason= slice=page_002_attempt_01_r03_c03.png
+2026-12-11 19:25:03,273 INFO page 2 region=pet_row_3 row=3 column=4 raw_text='森浮浮' score=0.9883 accepted_name='森浮浮' rejection_reason= slice=page_002_attempt_01_r03_c04.png
+2026-12-11 19:25:03,286 INFO page 2 region=pet_row_3 row=3 column=5 raw_text='宝箱怪' score=0.9994 accepted_name='宝箱怪' rejection_reason= slice=page_002_attempt_01_r03_c05.png
+2026-12-11 19:25:03,286 INFO page 2 region=pet_row_4 OCR start box=(111, 1043, 1059, 1067) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:03,300 INFO page 2 region=pet_row_4 row=4 column=1 raw_text='布鲁达' score=0.9931 accepted_name='布鲁达' rejection_reason= slice=page_002_attempt_01_r04_c01.png
+2026-12-11 19:25:03,315 INFO page 2 region=pet_row_4 row=4 column=2 raw_text='梦华九尾' score=0.9985 accepted_name='梦华九尾' rejection_reason= slice=page_002_attempt_01_r04_c02.png
+2026-12-11 19:25:03,329 INFO page 2 region=pet_row_4 row=4 column=3 raw_text='萝冠灵狐' score=0.9896 accepted_name='萝冠灵狐' rejection_reason= slice=page_002_attempt_01_r04_c03.png
+2026-12-11 19:25:03,342 INFO page 2 region=pet_row_4 row=4 column=4 raw_text='柯瑞夏' score=0.9833 accepted_name='柯瑞夏' rejection_reason= slice=page_002_attempt_01_r04_c04.png
+2026-12-11 19:25:03,355 INFO page 2 region=pet_row_4 row=4 column=5 raw_text='森彩灵蝶' score=0.9968 accepted_name='森彩灵蝶' rejection_reason= slice=page_002_attempt_01_r04_c05.png
+2026-12-11 19:25:03,356 INFO 2号栏上半区：识别 20 个宠物：水灵偶、叶冠驼、冰灵仔、火烈鹰、碧羽灵龙、木兜兜、球飞鼠、小岩蹄、重岩蹄、猪勇力、小星喵、水岩灵、旋风鹰、森浮浮、宝箱怪、布鲁达、梦华九尾、萝冠灵狐、柯瑞夏、森彩灵蝶
+2026-12-11 19:25:03,357 INFO page 2 rows 1-4 OCR complete chinese=True pets=20; scrolling down next
+2026-12-11 19:25:03,357 INFO mouse move for scroll requested=(584, 557) actual=(584, 557)
+2026-12-11 19:25:03,862 INFO 2号栏已发出向下滚动，等待列表稳定后识别第 5 至 6 行…
+2026-12-11 19:25:04,675 INFO page 2 region=pet_row_5 OCR start box=(111, 919, 1063, 940) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
+2026-12-11 19:25:04,690 INFO page 2 region=pet_row_5 row=5 column=1 raw_text='摩空球' score=0.9984 accepted_name='摩空球' rejection_reason= slice=page_002_attempt_01_r05_c01.png
+2026-12-11 19:25:04,704 INFO page 2 region=pet_row_5 row=5 column=2 raw_text='风灵苞' score=0.9811 accepted_name='风灵苞' rejection_reason= slice=page_002_attempt_01_r05_c02.png
+2026-12-11 19:25:04,718 INFO page 2 region=pet_row_5 row=5 column=3 raw_text='岚音花' score=0.9905 accepted_name='岚音花' rejection_reason= slice=page_002_attempt_01_r05_c03.png
+2026-12-11 19:25:04,733 INFO page 2 region=pet_row_5 row=5 column=4 raw_text='汐灵偶' score=0.9856 accepted_name='汐灵偶' rejection_reason= slice=page_002_attempt_01_r05_c04.png
+2026-12-11 19:25:04,747 INFO page 2 region=pet_row_5 row=5 column=5 raw_text='水灵偶' score=0.9939 accepted_name='水灵偶' rejection_reason= slice=page_002_attempt_01_r05_c05.png
+2026-12-11 19:25:04,748 INFO page 2 region=pet_row_6 OCR start box=(109, 1111, 1059, 1136) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
+2026-12-11 19:25:04,760 INFO page 2 region=pet_row_6 row=6 column=1 raw_text='驮驮龙' score=0.6537 accepted_name='驮驮龙' rejection_reason= slice=page_002_attempt_01_r06_c01.png
+2026-12-11 19:25:04,772 INFO page 2 region=pet_row_6 row=6 column=2 raw_text='烈豹' score=0.9970 accepted_name='烈豹' rejection_reason= slice=page_002_attempt_01_r06_c02.png
+2026-12-11 19:25:04,786 INFO page 2 region=pet_row_6 row=6 column=3 raw_text='宝箱怪' score=0.9985 accepted_name='宝箱怪' rejection_reason= slice=page_002_attempt_01_r06_c03.png
+2026-12-11 19:25:04,800 INFO page 2 region=pet_row_6 row=6 column=4 raw_text='呼姆猴' score=0.9788 accepted_name='呼姆猴' rejection_reason= slice=page_002_attempt_01_r06_c04.png
+2026-12-11 19:25:04,814 INFO page 2 region=pet_row_6 row=6 column=5 raw_text='蔓音花' score=0.9946 accepted_name='蔓音花' rejection_reason= slice=page_002_attempt_01_r06_c05.png
+2026-12-11 19:25:04,816 INFO 2号栏下方两行：识别 10 个宠物：摩空球、风灵苞、岚音花、汐灵偶、水灵偶、驮驮龙、烈豹、宝箱怪、呼姆猴、蔓音花
+2026-12-11 19:25:04,886 INFO left click sent region=pet_page_arrow client=(740, 289) screen=(742, 375)
+2026-12-11 19:25:05,346 INFO 已确认切换离开 2 号宠物栏，继续扫描。
+2026-12-11 19:25:05,348 INFO 3号栏编号已确认，等待列表刷新后识别 1 至 4 行…
+2026-12-11 19:25:06,162 INFO page 3 region=pet_row_1 OCR start box=(116, 459, 1049, 484) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:06,176 INFO page 3 region=pet_row_1 row=1 column=1 raw_text='粒粒大王' score=0.9903 accepted_name='粒粒大王' rejection_reason= slice=page_003_attempt_01_r01_c01.png
+2026-12-11 19:25:06,190 INFO page 3 region=pet_row_1 row=1 column=2 raw_text='豬勇力' score=0.8325 accepted_name='豬勇力' rejection_reason= slice=page_003_attempt_01_r01_c02.png
+2026-12-11 19:25:06,202 INFO page 3 region=pet_row_1 row=1 column=3 raw_text='水岩灵' score=0.9948 accepted_name='水岩灵' rejection_reason= slice=page_003_attempt_01_r01_c03.png
+2026-12-11 19:25:06,216 INFO page 3 region=pet_row_1 row=1 column=4 raw_text='木兜兜' score=0.9935 accepted_name='木兜兜' rejection_reason= slice=page_003_attempt_01_r01_c04.png
+2026-12-11 19:25:06,228 INFO page 3 region=pet_row_1 row=1 column=5 raw_text='嘻哈蝠' score=0.9804 accepted_name='嘻哈蝠' rejection_reason= slice=page_003_attempt_01_r01_c05.png
+2026-12-11 19:25:06,228 INFO page 3 region=pet_row_2 OCR start box=(121, 655, 1061, 679) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:06,242 INFO page 3 region=pet_row_2 row=2 column=1 raw_text='蓝角刺' score=0.9785 accepted_name='蓝角刺' rejection_reason= slice=page_003_attempt_01_r02_c01.png
+2026-12-11 19:25:06,256 INFO page 3 region=pet_row_2 row=2 column=2 raw_text='蓝宝刺' score=0.9836 accepted_name='蓝宝刺' rejection_reason= slice=page_003_attempt_01_r02_c02.png
+2026-12-11 19:25:06,270 INFO page 3 region=pet_row_2 row=2 column=3 raw_text='雷冠牦' score=0.7762 accepted_name='雷冠牦' rejection_reason= slice=page_003_attempt_01_r02_c03.png
+2026-12-11 19:25:06,284 INFO page 3 region=pet_row_2 row=2 column=4 raw_text='蓝宝刺' score=0.9943 accepted_name='蓝宝刺' rejection_reason= slice=page_003_attempt_01_r02_c04.png
+2026-12-11 19:25:06,298 INFO page 3 region=pet_row_2 row=2 column=5 raw_text='蓝宝刺' score=0.9808 accepted_name='蓝宝刺' rejection_reason= slice=page_003_attempt_01_r02_c05.png
+2026-12-11 19:25:06,298 INFO page 3 region=pet_row_3 OCR start box=(113, 847, 1061, 871) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:06,313 INFO page 3 region=pet_row_3 row=3 column=1 raw_text='嘻哈蝠' score=0.9833 accepted_name='嘻哈蝠' rejection_reason= slice=page_003_attempt_01_r03_c01.png
+2026-12-11 19:25:06,328 INFO page 3 region=pet_row_3 row=3 column=2 raw_text='嘻哈蝠' score=0.9840 accepted_name='嘻哈蝠' rejection_reason= slice=page_003_attempt_01_r03_c02.png
+2026-12-11 19:25:06,342 INFO page 3 region=pet_row_3 row=3 column=3 raw_text='炎豹' score=0.9928 accepted_name='炎豹' rejection_reason= slice=page_003_attempt_01_r03_c03.png
+2026-12-11 19:25:06,357 INFO page 3 region=pet_row_3 row=3 column=4 raw_text='绮华灵狐' score=0.9819 accepted_name='绮华灵狐' rejection_reason= slice=page_003_attempt_01_r03_c04.png
+2026-12-11 19:25:06,371 INFO page 3 region=pet_row_3 row=3 column=5 raw_text='嘻哈蝠' score=0.9851 accepted_name='嘻哈蝠' rejection_reason= slice=page_003_attempt_01_r03_c05.png
+2026-12-11 19:25:06,371 INFO page 3 region=pet_row_4 OCR start box=(111, 1043, 1059, 1067) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:06,385 INFO page 3 region=pet_row_4 row=4 column=1 raw_text='蓝宝刺' score=0.9743 accepted_name='蓝宝刺' rejection_reason= slice=page_003_attempt_01_r04_c01.png
+2026-12-11 19:25:06,400 INFO page 3 region=pet_row_4 row=4 column=2 raw_text='炎鬃霸主' score=0.9204 accepted_name='炎鬃霸主' rejection_reason= slice=page_003_attempt_01_r04_c02.png
+2026-12-11 19:25:06,414 INFO page 3 region=pet_row_4 row=4 column=3 raw_text='烈豹' score=0.9910 accepted_name='烈豹' rejection_reason= slice=page_003_attempt_01_r04_c03.png
+2026-12-11 19:25:06,428 INFO page 3 region=pet_row_4 row=4 column=4 raw_text='嘻哈蝠' score=0.9739 accepted_name='嘻哈蝠' rejection_reason= slice=page_003_attempt_01_r04_c04.png
+2026-12-11 19:25:06,442 INFO page 3 region=pet_row_4 row=4 column=5 raw_text='蓝角刺' score=0.9659 accepted_name='蓝角刺' rejection_reason= slice=page_003_attempt_01_r04_c05.png
+2026-12-11 19:25:06,444 INFO 3号栏上半区：识别 20 个宠物：粒粒大王、豬勇力、水岩灵、木兜兜、嘻哈蝠、蓝角刺、蓝宝刺、雷冠牦、蓝宝刺、蓝宝刺、嘻哈蝠、嘻哈蝠、炎豹、绮华灵狐、嘻哈蝠、蓝宝刺、炎鬃霸主、烈豹、嘻哈蝠、蓝角刺
+2026-12-11 19:25:06,444 INFO page 3 rows 1-4 OCR complete chinese=True pets=20; scrolling down next
+2026-12-11 19:25:06,444 INFO mouse move for scroll requested=(584, 557) actual=(584, 557)
+2026-12-11 19:25:06,954 INFO 3号栏已发出向下滚动，等待列表稳定后识别第 5 至 6 行…
+2026-12-11 19:25:07,766 INFO page 3 region=pet_row_5 OCR start box=(111, 919, 1063, 940) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
+2026-12-11 19:25:07,780 INFO page 3 region=pet_row_5 row=5 column=1 raw_text='导电螳' score=0.9157 accepted_name='导电螳' rejection_reason= slice=page_003_attempt_01_r05_c01.png
+2026-12-11 19:25:07,795 INFO page 3 region=pet_row_5 row=5 column=2 raw_text='竖耳蝠' score=0.9828 accepted_name='竖耳蝠' rejection_reason= slice=page_003_attempt_01_r05_c02.png
+2026-12-11 19:25:07,810 INFO page 3 region=pet_row_5 row=5 column=3 raw_text='竖耳蝠' score=0.9586 accepted_name='竖耳蝠' rejection_reason= slice=page_003_attempt_01_r05_c03.png
+2026-12-11 19:25:07,824 INFO page 3 region=pet_row_5 row=5 column=4 raw_text='萤萤' score=0.6799 accepted_name='萤萤' rejection_reason= slice=page_003_attempt_01_r05_c04.png
+2026-12-11 19:25:07,838 INFO page 3 region=pet_row_5 row=5 column=5 raw_text='滚地' score=0.9782 accepted_name='滚地' rejection_reason= slice=page_003_attempt_01_r05_c05.png
+2026-12-11 19:25:07,839 INFO page 3 region=pet_row_6 OCR start box=(109, 1111, 1059, 1136) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
+2026-12-11 19:25:07,852 INFO page 3 region=pet_row_6 row=6 column=1 raw_text='洛伊莱' score=0.8698 accepted_name='洛伊莱' rejection_reason= slice=page_003_attempt_01_r06_c01.png
+2026-12-11 19:25:07,865 INFO page 3 region=pet_row_6 row=6 column=2 raw_text='莱朵斯' score=0.9642 accepted_name='莱朵斯' rejection_reason= slice=page_003_attempt_01_r06_c02.png
+2026-12-11 19:25:07,879 INFO page 3 region=pet_row_6 row=6 column=3 raw_text='霆羽兽' score=0.9526 accepted_name='霆羽兽' rejection_reason= slice=page_003_attempt_01_r06_c03.png
+2026-12-11 19:25:07,891 INFO page 3 region=pet_row_6 row=6 column=4 raw_text='焰翎龙' score=0.9159 accepted_name='焰翎龙' rejection_reason= slice=page_003_attempt_01_r06_c04.png
+2026-12-11 19:25:07,905 INFO page 3 region=pet_row_6 row=6 column=5 raw_text='萤萤' score=0.7197 accepted_name='萤萤' rejection_reason= slice=page_003_attempt_01_r06_c05.png
+2026-12-11 19:25:07,906 INFO 3号栏下方两行：识别 10 个宠物：导电螳、竖耳蝠、竖耳蝠、萤萤、滚地、洛伊莱、莱朵斯、霆羽兽、焰翎龙、萤萤
+2026-12-11 19:25:07,982 INFO left click sent region=pet_page_arrow client=(740, 289) screen=(742, 375)
+2026-12-11 19:25:08,441 INFO 已确认切换离开 3 号宠物栏，继续扫描。
+2026-12-11 19:25:08,443 INFO 4号栏编号已确认，等待列表刷新后识别 1 至 4 行…
+2026-12-11 19:25:09,259 INFO page 4 region=pet_row_1 OCR start box=(116, 459, 1049, 484) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:09,273 INFO page 4 region=pet_row_1 row=1 column=1 raw_text='菜鸡' score=0.9856 accepted_name='菜鸡' rejection_reason= slice=page_004_attempt_01_r01_c01.png
+2026-12-11 19:25:09,285 INFO page 4 region=pet_row_1 row=1 column=2 raw_text='尾火羊' score=0.9958 accepted_name='尾火羊' rejection_reason= slice=page_004_attempt_01_r01_c02.png
+2026-12-11 19:25:09,298 INFO page 4 region=pet_row_1 row=1 column=3 raw_text='音霸蛙' score=0.9939 accepted_name='音霸蛙' rejection_reason= slice=page_004_attempt_01_r01_c03.png
+2026-12-11 19:25:09,311 INFO page 4 region=pet_row_1 row=1 column=4 raw_text='星云伊欧' score=0.9990 accepted_name='星云伊欧' rejection_reason= slice=page_004_attempt_01_r01_c04.png
+2026-12-11 19:25:09,323 INFO page 4 region=pet_row_1 row=1 column=5 raw_text='星彩碧羽灵龙' score=0.9942 accepted_name='碧羽灵龙' rejection_reason= slice=page_004_attempt_01_r01_c05.png
+2026-12-11 19:25:09,323 INFO page 4 region=pet_row_2 OCR start box=(121, 655, 1061, 679) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:09,337 INFO page 4 region=pet_row_2 row=2 column=1 raw_text='加杜' score=0.7949 accepted_name='加杜' rejection_reason= slice=page_004_attempt_01_r02_c01.png
+2026-12-11 19:25:09,350 INFO page 4 region=pet_row_2 row=2 column=2 raw_text='加杜' score=0.8435 accepted_name='加杜' rejection_reason= slice=page_004_attempt_01_r02_c02.png
+2026-12-11 19:25:09,365 INFO page 4 region=pet_row_2 row=2 column=3 raw_text='加杜' score=0.8583 accepted_name='加杜' rejection_reason= slice=page_004_attempt_01_r02_c03.png
+2026-12-11 19:25:09,380 INFO page 4 region=pet_row_2 row=2 column=4 raw_text='加杜' score=0.8458 accepted_name='加杜' rejection_reason= slice=page_004_attempt_01_r02_c04.png
+2026-12-11 19:25:09,394 INFO page 4 region=pet_row_2 row=2 column=5 raw_text='水岩卫' score=0.9971 accepted_name='水岩卫' rejection_reason= slice=page_004_attempt_01_r02_c05.png
+2026-12-11 19:25:09,394 INFO page 4 region=pet_row_3 OCR start box=(113, 847, 1061, 871) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:09,408 INFO page 4 region=pet_row_3 row=3 column=1 raw_text='嘻哈蝠' score=0.9907 accepted_name='嘻哈蝠' rejection_reason= slice=page_004_attempt_01_r03_c01.png
+2026-12-11 19:25:09,422 INFO page 4 region=pet_row_3 row=3 column=2 raw_text='狱鬼面' score=0.9672 accepted_name='狱鬼面' rejection_reason= slice=page_004_attempt_01_r03_c02.png
+2026-12-11 19:25:09,436 INFO page 4 region=pet_row_3 row=3 column=3 raw_text='雷冠' score=0.9906 accepted_name='雷冠' rejection_reason= slice=page_004_attempt_01_r03_c03.png
+2026-12-11 19:25:09,450 INFO page 4 region=pet_row_3 row=3 column=4 raw_text='蓬尾狐' score=0.9882 accepted_name='蓬尾狐' rejection_reason= slice=page_004_attempt_01_r03_c04.png
+2026-12-11 19:25:09,466 INFO page 4 region=pet_row_3 row=3 column=5 raw_text='嗔怨坊' score=0.9311 accepted_name='嗔怨坊' rejection_reason= slice=page_004_attempt_01_r03_c05.png
+2026-12-11 19:25:09,466 INFO page 4 region=pet_row_4 OCR start box=(111, 1043, 1059, 1067) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:09,480 INFO page 4 region=pet_row_4 row=4 column=1 raw_text='星彩阿玛尔蒂亚' score=0.9970 accepted_name='阿玛尔蒂亚' rejection_reason= slice=page_004_attempt_01_r04_c01.png
+2026-12-11 19:25:09,493 INFO page 4 region=pet_row_4 row=4 column=2 raw_text='风翼狮鹫' score=0.9083 accepted_name='风翼狮鹫' rejection_reason= slice=page_004_attempt_01_r04_c02.png
+2026-12-11 19:25:09,507 INFO page 4 region=pet_row_4 row=4 column=3 raw_text='绒耳' score=0.9875 accepted_name='绒耳' rejection_reason= slice=page_004_attempt_01_r04_c03.png
+2026-12-11 19:25:09,521 INFO page 4 region=pet_row_4 row=4 column=4 raw_text='松野鹿' score=0.9940 accepted_name='松野鹿' rejection_reason= slice=page_004_attempt_01_r04_c04.png
+2026-12-11 19:25:09,537 INFO page 4 region=pet_row_4 row=4 column=5 raw_text='幽幽稻草人' score=0.9840 accepted_name='幽幽稻草人' rejection_reason= slice=page_004_attempt_01_r04_c05.png
+2026-12-11 19:25:09,538 INFO 4号栏上半区：识别 20 个宠物：菜鸡、尾火羊、音霸蛙、星云伊欧、碧羽灵龙、加杜、加杜、加杜、加杜、水岩卫、嘻哈蝠、狱鬼面、雷冠、蓬尾狐、嗔怨坊、阿玛尔蒂亚、风翼狮鹫、绒耳、松野鹿、幽幽稻草人
+2026-12-11 19:25:09,538 INFO page 4 rows 1-4 OCR complete chinese=True pets=20; scrolling down next
+2026-12-11 19:25:09,539 INFO mouse move for scroll requested=(584, 557) actual=(584, 557)
+2026-12-11 19:25:10,044 INFO 4号栏已发出向下滚动，等待列表稳定后识别第 5 至 6 行…
+2026-12-11 19:25:10,856 INFO page 4 region=pet_row_5 OCR start box=(111, 919, 1063, 940) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
+2026-12-11 19:25:10,872 INFO page 4 region=pet_row_5 row=5 column=1 raw_text='加杜' score=0.7761 accepted_name='加杜' rejection_reason= slice=page_004_attempt_01_r05_c01.png
+2026-12-11 19:25:10,885 INFO page 4 region=pet_row_5 row=5 column=2 raw_text='蓬尾狐' score=0.9955 accepted_name='蓬尾狐' rejection_reason= slice=page_004_attempt_01_r05_c02.png
+2026-12-11 19:25:10,899 INFO page 4 region=pet_row_5 row=5 column=3 raw_text='（绒心布里尼' score=0.9390 accepted_name=None rejection_reason=invalid_or_short_name slice=page_004_attempt_01_r05_c03.png
+2026-12-11 19:25:10,913 INFO page 4 region=pet_row_5 row=5 column=4 raw_text='阿玛尔蒂亚' score=0.9936 accepted_name='阿玛尔蒂亚' rejection_reason= slice=page_004_attempt_01_r05_c04.png
+2026-12-11 19:25:10,927 INFO page 4 region=pet_row_5 row=5 column=5 raw_text='绒心布里尼' score=0.9972 accepted_name='绒心布里尼' rejection_reason= slice=page_004_attempt_01_r05_c05.png
+2026-12-11 19:25:10,928 INFO page 4 region=pet_row_6 OCR start box=(109, 1111, 1059, 1136) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
+2026-12-11 19:25:10,940 INFO page 4 region=pet_row_6 row=6 column=1 raw_text='炽煌龙' score=0.9492 accepted_name='炽煌龙' rejection_reason= slice=page_004_attempt_01_r06_c01.png
+2026-12-11 19:25:10,952 INFO page 4 region=pet_row_6 row=6 column=2 raw_text='焰牛牛' score=0.9633 accepted_name='焰牛牛' rejection_reason= slice=page_004_attempt_01_r06_c02.png
+2026-12-11 19:25:10,965 INFO page 4 region=pet_row_6 row=6 column=3 raw_text='炽煌龙' score=0.9588 accepted_name='炽煌龙' rejection_reason= slice=page_004_attempt_01_r06_c03.png
+2026-12-11 19:25:10,980 INFO page 4 region=pet_row_6 row=6 column=4 raw_text='焰牛牛' score=0.9024 accepted_name='焰牛牛' rejection_reason= slice=page_004_attempt_01_r06_c04.png
+2026-12-11 19:25:10,994 INFO page 4 region=pet_row_6 row=6 column=5 raw_text='音霸蛙' score=0.9865 accepted_name='音霸蛙' rejection_reason= slice=page_004_attempt_01_r06_c05.png
+2026-12-11 19:25:10,996 INFO 4号栏下方两行：识别 9 个宠物：加杜、蓬尾狐、阿玛尔蒂亚、绒心布里尼、炽煌龙、焰牛牛、炽煌龙、焰牛牛、音霸蛙
+2026-12-11 19:25:11,065 INFO left click sent region=pet_page_arrow client=(740, 289) screen=(742, 375)
+2026-12-11 19:25:11,525 INFO 已确认切换离开 4 号宠物栏，继续扫描。
+2026-12-11 19:25:11,526 INFO 5号栏编号已确认，等待列表刷新后识别 1 至 4 行…
+2026-12-11 19:25:12,338 INFO page 5 region=pet_row_1 OCR start box=(116, 459, 1049, 484) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:12,353 INFO page 5 region=pet_row_1 row=1 column=1 raw_text='加杜' score=0.7144 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r01_c01.png
+2026-12-11 19:25:12,365 INFO page 5 region=pet_row_1 row=1 column=2 raw_text='加杜' score=0.7721 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r01_c02.png
+2026-12-11 19:25:12,377 INFO page 5 region=pet_row_1 row=1 column=3 raw_text='加杜' score=0.7135 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r01_c03.png
+2026-12-11 19:25:12,390 INFO page 5 region=pet_row_1 row=1 column=4 raw_text='加杜' score=0.8103 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r01_c04.png
+2026-12-11 19:25:12,403 INFO page 5 region=pet_row_1 row=1 column=5 raw_text='加' score=0.9991 accepted_name=None rejection_reason=invalid_or_short_name slice=page_005_attempt_01_r01_c05.png
+2026-12-11 19:25:12,403 INFO page 5 region=pet_row_2 OCR start box=(121, 655, 1061, 679) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:12,416 INFO page 5 region=pet_row_2 row=2 column=1 raw_text='加杜' score=0.7596 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r02_c01.png
+2026-12-11 19:25:12,431 INFO page 5 region=pet_row_2 row=2 column=2 raw_text='加杜' score=0.8147 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r02_c02.png
+2026-12-11 19:25:12,443 INFO page 5 region=pet_row_2 row=2 column=3 raw_text='加杜' score=0.8402 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r02_c03.png
+2026-12-11 19:25:12,456 INFO page 5 region=pet_row_2 row=2 column=4 raw_text='加杜' score=0.8239 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r02_c04.png
+2026-12-11 19:25:12,469 INFO page 5 region=pet_row_2 row=2 column=5 raw_text='加杜' score=0.7458 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r02_c05.png
+2026-12-11 19:25:12,469 INFO page 5 region=pet_row_3 OCR start box=(113, 847, 1061, 871) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:12,483 INFO page 5 region=pet_row_3 row=3 column=1 raw_text='加杜' score=0.7241 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r03_c01.png
+2026-12-11 19:25:12,497 INFO page 5 region=pet_row_3 row=3 column=2 raw_text='加杜' score=0.7456 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r03_c02.png
+2026-12-11 19:25:12,510 INFO page 5 region=pet_row_3 row=3 column=3 raw_text='加杜' score=0.7591 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r03_c03.png
+2026-12-11 19:25:12,523 INFO page 5 region=pet_row_3 row=3 column=4 raw_text='加' score=0.9994 accepted_name=None rejection_reason=invalid_or_short_name slice=page_005_attempt_01_r03_c04.png
+2026-12-11 19:25:12,538 INFO page 5 region=pet_row_3 row=3 column=5 raw_text='加杜' score=0.7468 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r03_c05.png
+2026-12-11 19:25:12,538 INFO page 5 region=pet_row_4 OCR start box=(111, 1043, 1059, 1067) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:12,551 INFO page 5 region=pet_row_4 row=4 column=1 raw_text='加杜' score=0.7573 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r04_c01.png
+2026-12-11 19:25:12,564 INFO page 5 region=pet_row_4 row=4 column=2 raw_text='加杜' score=0.7720 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r04_c02.png
+2026-12-11 19:25:12,578 INFO page 5 region=pet_row_4 row=4 column=3 raw_text='加杜' score=0.6943 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r04_c03.png
+2026-12-11 19:25:12,591 INFO page 5 region=pet_row_4 row=4 column=4 raw_text='加杜' score=0.7454 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r04_c04.png
+2026-12-11 19:25:12,604 INFO page 5 region=pet_row_4 row=4 column=5 raw_text='加杜' score=0.6772 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r04_c05.png
+2026-12-11 19:25:12,607 INFO 5号栏上半区：识别 18 个宠物：加杜、加杜、加杜、加杜、加杜、加杜、加杜、加杜、加杜、加杜、加杜、加杜、加杜、加杜、加杜、加杜、加杜、加杜
+2026-12-11 19:25:12,607 INFO page 5 rows 1-4 OCR complete chinese=True pets=18; scrolling down next
+2026-12-11 19:25:12,607 INFO mouse move for scroll requested=(584, 557) actual=(584, 557)
+2026-12-11 19:25:13,112 INFO 5号栏已发出向下滚动，等待列表稳定后识别第 5 至 6 行…
+2026-12-11 19:25:13,920 INFO page 5 region=pet_row_5 OCR start box=(111, 919, 1063, 940) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
+2026-12-11 19:25:13,934 INFO page 5 region=pet_row_5 row=5 column=1 raw_text='加杜' score=0.7765 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r05_c01.png
+2026-12-11 19:25:13,948 INFO page 5 region=pet_row_5 row=5 column=2 raw_text='加杜' score=0.7825 accepted_name='加杜' rejection_reason= slice=page_005_attempt_01_r05_c02.png
+2026-12-11 19:25:13,964 INFO page 5 region=pet_row_5 row=5 column=3 raw_text='水岩灵' score=0.9880 accepted_name='水岩灵' rejection_reason= slice=page_005_attempt_01_r05_c03.png
+2026-12-11 19:25:13,979 INFO page 5 region=pet_row_5 row=5 column=4 raw_text='木兜兜' score=0.9928 accepted_name='木兜兜' rejection_reason= slice=page_005_attempt_01_r05_c04.png
+2026-12-11 19:25:13,994 INFO page 5 region=pet_row_5 row=5 column=5 raw_text='小星喵' score=0.9923 accepted_name='小星喵' rejection_reason= slice=page_005_attempt_01_r05_c05.png
+2026-12-11 19:25:13,994 INFO page 5 region=pet_row_6 OCR start box=(109, 1111, 1059, 1136) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
+2026-12-11 19:25:14,007 INFO page 5 region=pet_row_6 row=6 column=1 raw_text='嘻哈蝠' score=0.9896 accepted_name='嘻哈蝠' rejection_reason= slice=page_005_attempt_01_r06_c01.png
+2026-12-11 19:25:14,020 INFO page 5 region=pet_row_6 row=6 column=2 raw_text='水岩灵' score=0.9954 accepted_name='水岩灵' rejection_reason= slice=page_005_attempt_01_r06_c02.png
+2026-12-11 19:25:14,034 INFO page 5 region=pet_row_6 row=6 column=3 raw_text='烈豹' score=0.9905 accepted_name='烈豹' rejection_reason= slice=page_005_attempt_01_r06_c03.png
+2026-12-11 19:25:14,046 INFO page 5 region=pet_row_6 row=6 column=4 raw_text='烈豹' score=0.9518 accepted_name='烈豹' rejection_reason= slice=page_005_attempt_01_r06_c04.png
+2026-12-11 19:25:14,059 INFO page 5 region=pet_row_6 row=6 column=5 raw_text='蓝宝刺' score=0.9882 accepted_name='蓝宝刺' rejection_reason= slice=page_005_attempt_01_r06_c05.png
+2026-12-11 19:25:14,060 INFO 5号栏下方两行：识别 10 个宠物：加杜、加杜、水岩灵、木兜兜、小星喵、嘻哈蝠、水岩灵、烈豹、烈豹、蓝宝刺
+2026-12-11 19:25:14,131 INFO left click sent region=pet_page_arrow client=(740, 289) screen=(742, 375)
+2026-12-11 19:25:14,592 INFO 已确认切换离开 5 号宠物栏，继续扫描。
+2026-12-11 19:25:14,593 INFO 6号栏编号已确认，等待列表刷新后识别 1 至 4 行…
+2026-12-11 19:25:15,404 INFO page 6 region=pet_row_1 OCR start box=(116, 459, 1049, 484) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:15,418 INFO page 6 region=pet_row_1 row=1 column=1 raw_text='雷冠' score=0.9889 accepted_name='雷冠' rejection_reason= slice=page_006_attempt_01_r01_c01.png
+2026-12-11 19:25:15,431 INFO page 6 region=pet_row_1 row=1 column=2 raw_text='霜灵偶' score=0.9973 accepted_name='霜灵偶' rejection_reason= slice=page_006_attempt_01_r01_c02.png
+2026-12-11 19:25:15,444 INFO page 6 region=pet_row_1 row=1 column=3 raw_text='幽幽稻草人' score=0.9924 accepted_name='幽幽稻草人' rejection_reason= slice=page_006_attempt_01_r01_c03.png
+2026-12-11 19:25:15,456 INFO page 6 region=pet_row_1 row=1 column=4 raw_text='蓝宝刺' score=0.9870 accepted_name='蓝宝刺' rejection_reason= slice=page_006_attempt_01_r01_c04.png
+2026-12-11 19:25:15,468 INFO page 6 region=pet_row_1 row=1 column=5 raw_text='河狸仔' score=0.9788 accepted_name='河狸仔' rejection_reason= slice=page_006_attempt_01_r01_c05.png
+2026-12-11 19:25:15,469 INFO page 6 region=pet_row_2 OCR start box=(121, 655, 1061, 679) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:15,483 INFO page 6 region=pet_row_2 row=2 column=1 raw_text='嗔怨坊' score=0.9764 accepted_name='嗔怨坊' rejection_reason= slice=page_006_attempt_01_r02_c01.png
+2026-12-11 19:25:15,498 INFO page 6 region=pet_row_2 row=2 column=2 raw_text='炽煌龙' score=0.9883 accepted_name='炽煌龙' rejection_reason= slice=page_006_attempt_01_r02_c02.png
+2026-12-11 19:25:15,512 INFO page 6 region=pet_row_2 row=2 column=3 raw_text='嘻哈蝠' score=0.9945 accepted_name='嘻哈蝠' rejection_reason= slice=page_006_attempt_01_r02_c03.png
+2026-12-11 19:25:15,525 INFO page 6 region=pet_row_2 row=2 column=4 raw_text='小星喵' score=0.9935 accepted_name='小星喵' rejection_reason= slice=page_006_attempt_01_r02_c04.png
+2026-12-11 19:25:15,540 INFO page 6 region=pet_row_2 row=2 column=5 raw_text='小星喵' score=0.9886 accepted_name='小星喵' rejection_reason= slice=page_006_attempt_01_r02_c05.png
+2026-12-11 19:25:15,540 INFO page 6 region=pet_row_3 OCR start box=(113, 847, 1061, 871) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:15,554 INFO page 6 region=pet_row_3 row=3 column=1 raw_text='小星喵' score=0.9963 accepted_name='小星喵' rejection_reason= slice=page_006_attempt_01_r03_c01.png
+2026-12-11 19:25:15,568 INFO page 6 region=pet_row_3 row=3 column=2 raw_text='小星喵' score=0.9941 accepted_name='小星喵' rejection_reason= slice=page_006_attempt_01_r03_c02.png
+2026-12-11 19:25:15,581 INFO page 6 region=pet_row_3 row=3 column=3 raw_text='霆羽兽' score=0.9672 accepted_name='霆羽兽' rejection_reason= slice=page_006_attempt_01_r03_c03.png
+2026-12-11 19:25:15,595 INFO page 6 region=pet_row_3 row=3 column=4 raw_text='（星彩蓝羽西格尼' score=0.9432 accepted_name=None rejection_reason=invalid_or_short_name slice=page_006_attempt_01_r03_c04.png
+2026-12-11 19:25:15,610 INFO page 6 region=pet_row_3 row=3 column=5 raw_text='焰牛牛' score=0.9325 accepted_name='焰牛牛' rejection_reason= slice=page_006_attempt_01_r03_c05.png
+2026-12-11 19:25:15,610 INFO page 6 region=pet_row_4 OCR start box=(111, 1043, 1059, 1067) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:15,623 INFO page 6 region=pet_row_4 row=4 column=1 raw_text='星云伊欧' score=0.9989 accepted_name='星云伊欧' rejection_reason= slice=page_006_attempt_01_r04_c01.png
+2026-12-11 19:25:15,636 INFO page 6 region=pet_row_4 row=4 column=2 raw_text='（绒心布里尼' score=0.9375 accepted_name=None rejection_reason=invalid_or_short_name slice=page_006_attempt_01_r04_c02.png
+2026-12-11 19:25:15,649 INFO page 6 region=pet_row_4 row=4 column=3 raw_text='焰牛牛' score=0.9656 accepted_name='焰牛牛' rejection_reason= slice=page_006_attempt_01_r04_c03.png
+2026-12-11 19:25:15,663 INFO page 6 region=pet_row_4 row=4 column=4 raw_text='霆羽兽' score=0.9544 accepted_name='霆羽兽' rejection_reason= slice=page_006_attempt_01_r04_c04.png
+2026-12-11 19:25:15,678 INFO page 6 region=pet_row_4 row=4 column=5 raw_text='霆羽兽' score=0.9334 accepted_name='霆羽兽' rejection_reason= slice=page_006_attempt_01_r04_c05.png
+2026-12-11 19:25:15,680 INFO 6号栏上半区：识别 18 个宠物：雷冠、霜灵偶、幽幽稻草人、蓝宝刺、河狸仔、嗔怨坊、炽煌龙、嘻哈蝠、小星喵、小星喵、小星喵、小星喵、霆羽兽、焰牛牛、星云伊欧、焰牛牛、霆羽兽、霆羽兽
+2026-12-11 19:25:15,680 INFO page 6 rows 1-4 OCR complete chinese=True pets=18; scrolling down next
+2026-12-11 19:25:15,680 INFO mouse move for scroll requested=(584, 557) actual=(584, 557)
+2026-12-11 19:25:16,186 INFO 6号栏已发出向下滚动，等待列表稳定后识别第 5 至 6 行…
+2026-12-11 19:25:16,995 INFO page 6 region=pet_row_5 OCR start box=(111, 919, 1063, 940) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
+2026-12-11 19:25:17,012 INFO page 6 region=pet_row_5 row=5 column=1 raw_text='蓬尾狐' score=0.9960 accepted_name='蓬尾狐' rejection_reason= slice=page_006_attempt_01_r05_c01.png
+2026-12-11 19:25:17,026 INFO page 6 region=pet_row_5 row=5 column=2 raw_text='波河狸' score=0.9926 accepted_name='波河狸' rejection_reason= slice=page_006_attempt_01_r05_c02.png
+2026-12-11 19:25:17,040 INFO page 6 region=pet_row_5 row=5 column=3 raw_text='蓬尾狐' score=0.9960 accepted_name='蓬尾狐' rejection_reason= slice=page_006_attempt_01_r05_c03.png
+2026-12-11 19:25:17,054 INFO page 6 region=pet_row_5 row=5 column=4 raw_text='嗔怨坊' score=0.9647 accepted_name='嗔怨坊' rejection_reason= slice=page_006_attempt_01_r05_c04.png
+2026-12-11 19:25:17,068 INFO page 6 region=pet_row_5 row=5 column=5 raw_text='小芽狐' score=0.9939 accepted_name='小芽狐' rejection_reason= slice=page_006_attempt_01_r05_c05.png
+2026-12-11 19:25:17,069 INFO page 6 region=pet_row_6 OCR start box=(109, 1111, 1059, 1136) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
+2026-12-11 19:25:17,082 INFO page 6 region=pet_row_6 row=6 column=1 raw_text='焰' score=0.9527 accepted_name=None rejection_reason=invalid_or_short_name slice=page_006_attempt_01_r06_c01.png
+2026-12-11 19:25:17,094 INFO page 6 region=pet_row_6 row=6 column=2 raw_text='幼雷爪翼' score=0.9756 accepted_name='幼雷爪翼' rejection_reason= slice=page_006_attempt_01_r06_c02.png
+2026-12-11 19:25:17,107 INFO page 6 region=pet_row_6 row=6 column=3 raw_text='小芽狐' score=0.9897 accepted_name='小芽狐' rejection_reason= slice=page_006_attempt_01_r06_c03.png
+2026-12-11 19:25:17,119 INFO page 6 region=pet_row_6 row=6 column=4 raw_text='星彩乐乐蛙' score=0.9968 accepted_name='乐乐蛙' rejection_reason= slice=page_006_attempt_01_r06_c04.png
+2026-12-11 19:25:17,131 INFO page 6 region=pet_row_6 row=6 column=5 raw_text='摩空球' score=0.9989 accepted_name='摩空球' rejection_reason= slice=page_006_attempt_01_r06_c05.png
+2026-12-11 19:25:17,133 INFO 6号栏下方两行：识别 9 个宠物：蓬尾狐、波河狸、蓬尾狐、嗔怨坊、小芽狐、幼雷爪翼、小芽狐、乐乐蛙、摩空球
+2026-12-11 19:25:17,201 INFO left click sent region=pet_page_arrow client=(740, 289) screen=(742, 375)
+2026-12-11 19:25:17,663 INFO 已确认切换离开 6 号宠物栏，继续扫描。
+2026-12-11 19:25:17,665 INFO 7号栏编号已确认，等待列表刷新后识别 1 至 4 行…
+2026-12-11 19:25:18,477 INFO page 7 region=pet_row_1 OCR start box=(116, 459, 1049, 484) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:18,492 INFO page 7 region=pet_row_1 row=1 column=1 raw_text='星云伊欧' score=0.9990 accepted_name='星云伊欧' rejection_reason= slice=page_007_attempt_01_r01_c01.png
+2026-12-11 19:25:18,506 INFO page 7 region=pet_row_1 row=1 column=2 raw_text='绒心布里尼' score=0.9962 accepted_name='绒心布里尼' rejection_reason= slice=page_007_attempt_01_r01_c02.png
+2026-12-11 19:25:18,519 INFO page 7 region=pet_row_1 row=1 column=3 raw_text='呼姆猴' score=0.9948 accepted_name='呼姆猴' rejection_reason= slice=page_007_attempt_01_r01_c03.png
+2026-12-11 19:25:18,532 INFO page 7 region=pet_row_1 row=1 column=4 raw_text='星彩长尾啾' score=0.9995 accepted_name='长尾啾' rejection_reason= slice=page_007_attempt_01_r01_c04.png
+2026-12-11 19:25:18,544 INFO page 7 region=pet_row_1 row=1 column=5 raw_text='火岩灵' score=0.9986 accepted_name='火岩灵' rejection_reason= slice=page_007_attempt_01_r01_c05.png
+2026-12-11 19:25:18,544 INFO page 7 region=pet_row_2 OCR start box=(121, 655, 1061, 679) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:18,556 INFO page 7 region=pet_row_2 row=2 column=1 raw_text='嗔怨坊' score=0.9764 accepted_name='嗔怨坊' rejection_reason= slice=page_007_attempt_01_r02_c01.png
+2026-12-11 19:25:18,570 INFO page 7 region=pet_row_2 row=2 column=2 raw_text='冰速狼' score=0.9954 accepted_name='冰速狼' rejection_reason= slice=page_007_attempt_01_r02_c02.png
+2026-12-11 19:25:18,584 INFO page 7 region=pet_row_2 row=2 column=3 raw_text='星云伊欧「' score=0.8964 accepted_name=None rejection_reason=invalid_or_short_name slice=page_007_attempt_01_r02_c03.png
+2026-12-11 19:25:18,599 INFO page 7 region=pet_row_2 row=2 column=4 raw_text='加杜' score=0.8361 accepted_name='加杜' rejection_reason= slice=page_007_attempt_01_r02_c04.png
+2026-12-11 19:25:18,613 INFO page 7 region=pet_row_2 row=2 column=5 raw_text='星云伊欧「' score=0.9055 accepted_name=None rejection_reason=invalid_or_short_name slice=page_007_attempt_01_r02_c05.png
+2026-12-11 19:25:18,613 INFO page 7 region=pet_row_3 OCR start box=(113, 847, 1061, 871) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:18,627 INFO page 7 region=pet_row_3 row=3 column=1 raw_text='绒心布里尼' score=0.9945 accepted_name='绒心布里尼' rejection_reason= slice=page_007_attempt_01_r03_c01.png
+2026-12-11 19:25:18,641 INFO page 7 region=pet_row_3 row=3 column=2 raw_text='加杜' score=0.7211 accepted_name='加杜' rejection_reason= slice=page_007_attempt_01_r03_c02.png
+2026-12-11 19:25:18,655 INFO page 7 region=pet_row_3 row=3 column=3 raw_text='霜刀狼' score=0.8299 accepted_name='霜刀狼' rejection_reason= slice=page_007_attempt_01_r03_c03.png
+2026-12-11 19:25:18,669 INFO page 7 region=pet_row_3 row=3 column=4 raw_text='冰速狼' score=0.9919 accepted_name='冰速狼' rejection_reason= slice=page_007_attempt_01_r03_c04.png
+2026-12-11 19:25:18,684 INFO page 7 region=pet_row_3 row=3 column=5 raw_text='笑般若' score=0.9865 accepted_name='笑般若' rejection_reason= slice=page_007_attempt_01_r03_c05.png
+2026-12-11 19:25:18,684 INFO page 7 region=pet_row_4 OCR start box=(111, 1043, 1059, 1067) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:18,698 INFO page 7 region=pet_row_4 row=4 column=1 raw_text='冰速狼' score=0.9677 accepted_name='冰速狼' rejection_reason= slice=page_007_attempt_01_r04_c01.png
+2026-12-11 19:25:18,713 INFO page 7 region=pet_row_4 row=4 column=2 raw_text='库库' score=0.9995 accepted_name='库库' rejection_reason= slice=page_007_attempt_01_r04_c02.png
+2026-12-11 19:25:18,727 INFO page 7 region=pet_row_4 row=4 column=3 raw_text='茸茸鼠' score=0.9936 accepted_name='茸茸鼠' rejection_reason= slice=page_007_attempt_01_r04_c03.png
+2026-12-11 19:25:18,742 INFO page 7 region=pet_row_4 row=4 column=4 raw_text='导电螳' score=0.9394 accepted_name='导电螳' rejection_reason= slice=page_007_attempt_01_r04_c04.png
+2026-12-11 19:25:18,755 INFO page 7 region=pet_row_4 row=4 column=5 raw_text='辣鸡' score=0.9949 accepted_name='辣鸡' rejection_reason= slice=page_007_attempt_01_r04_c05.png
+2026-12-11 19:25:18,758 INFO 7号栏上半区：识别 18 个宠物：星云伊欧、绒心布里尼、呼姆猴、长尾啾、火岩灵、嗔怨坊、冰速狼、加杜、绒心布里尼、加杜、霜刀狼、冰速狼、笑般若、冰速狼、库库、茸茸鼠、导电螳、辣鸡
+2026-12-11 19:25:18,758 INFO page 7 rows 1-4 OCR complete chinese=True pets=18; scrolling down next
+2026-12-11 19:25:18,758 INFO mouse move for scroll requested=(584, 557) actual=(584, 557)
+2026-12-11 19:25:19,263 INFO 7号栏已发出向下滚动，等待列表稳定后识别第 5 至 6 行…
+2026-12-11 19:25:20,077 INFO page 7 region=pet_row_5 OCR start box=(111, 919, 1063, 940) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
+2026-12-11 19:25:20,093 INFO page 7 region=pet_row_5 row=5 column=1 raw_text='椒鸡' score=0.9718 accepted_name='椒鸡' rejection_reason= slice=page_007_attempt_01_r05_c01.png
+2026-12-11 19:25:20,108 INFO page 7 region=pet_row_5 row=5 column=2 raw_text='蒜绒' score=0.9822 accepted_name='蒜绒' rejection_reason= slice=page_007_attempt_01_r05_c02.png
+2026-12-11 19:25:20,121 INFO page 7 region=pet_row_5 row=5 column=3 raw_text='蒜鸟' score=0.9034 accepted_name='蒜鸟' rejection_reason= slice=page_007_attempt_01_r05_c03.png
+2026-12-11 19:25:20,136 INFO page 7 region=pet_row_5 row=5 column=4 raw_text='目绒兔' score=0.8744 accepted_name='目绒兔' rejection_reason= slice=page_007_attempt_01_r05_c04.png
+2026-12-11 19:25:20,151 INFO page 7 region=pet_row_5 row=5 column=5 raw_text='火灵仔' score=0.9977 accepted_name='火灵仔' rejection_reason= slice=page_007_attempt_01_r05_c05.png
+2026-12-11 19:25:20,151 INFO page 7 region=pet_row_6 OCR start box=(109, 1111, 1059, 1136) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
+2026-12-11 19:25:20,165 INFO page 7 region=pet_row_6 row=6 column=1 raw_text='火灵偶' score=0.9924 accepted_name='火灵偶' rejection_reason= slice=page_007_attempt_01_r06_c01.png
+2026-12-11 19:25:20,178 INFO page 7 region=pet_row_6 row=6 column=2 raw_text='焰灵偶' score=0.9918 accepted_name='焰灵偶' rejection_reason= slice=page_007_attempt_01_r06_c02.png
+2026-12-11 19:25:20,192 INFO page 7 region=pet_row_6 row=6 column=3 raw_text='风灵仔' score=0.9813 accepted_name='风灵仔' rejection_reason= slice=page_007_attempt_01_r06_c03.png
+2026-12-11 19:25:20,205 INFO page 7 region=pet_row_6 row=6 column=4 raw_text='木灵偶' score=0.9908 accepted_name='木灵偶' rejection_reason= slice=page_007_attempt_01_r06_c04.png
+2026-12-11 19:25:20,219 INFO page 7 region=pet_row_6 row=6 column=5 raw_text='木灵偶' score=0.9921 accepted_name='木灵偶' rejection_reason= slice=page_007_attempt_01_r06_c05.png
+2026-12-11 19:25:20,220 INFO 7号栏下方两行：识别 10 个宠物：椒鸡、蒜绒、蒜鸟、目绒兔、火灵仔、火灵偶、焰灵偶、风灵仔、木灵偶、木灵偶
+2026-12-11 19:25:20,288 INFO left click sent region=pet_page_arrow client=(740, 289) screen=(742, 375)
+2026-12-11 19:25:20,749 INFO 已确认切换离开 7 号宠物栏，继续扫描。
+2026-12-11 19:25:20,750 INFO 8号栏编号已确认，等待列表刷新后识别 1 至 4 行…
+2026-12-11 19:25:21,561 INFO page 8 region=pet_row_1 OCR start box=(116, 459, 1049, 484) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:21,576 INFO page 8 region=pet_row_1 row=1 column=1 raw_text='木灵仔' score=0.9951 accepted_name='木灵仔' rejection_reason= slice=page_008_attempt_01_r01_c01.png
+2026-12-11 19:25:21,589 INFO page 8 region=pet_row_1 row=1 column=2 raw_text='冰灵偶' score=0.9971 accepted_name='冰灵偶' rejection_reason= slice=page_008_attempt_01_r01_c02.png
+2026-12-11 19:25:21,600 INFO page 8 region=pet_row_1 row=1 column=3 raw_text='水灵仔' score=0.9958 accepted_name='水灵仔' rejection_reason= slice=page_008_attempt_01_r01_c03.png
+2026-12-11 19:25:21,615 INFO page 8 region=pet_row_1 row=1 column=4 raw_text='电灵偶' score=0.9951 accepted_name='电灵偶' rejection_reason= slice=page_008_attempt_01_r01_c04.png
+2026-12-11 19:25:21,628 INFO page 8 region=pet_row_1 row=1 column=5 raw_text='雷灵偶' score=0.9934 accepted_name='雷灵偶' rejection_reason= slice=page_008_attempt_01_r01_c05.png
+2026-12-11 19:25:21,628 INFO page 8 region=pet_row_2 OCR start box=(121, 655, 1061, 679) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:21,641 INFO page 8 region=pet_row_2 row=2 column=1 raw_text='雷灵仔' score=0.9935 accepted_name='雷灵仔' rejection_reason= slice=page_008_attempt_01_r02_c01.png
+2026-12-11 19:25:21,655 INFO page 8 region=pet_row_2 row=2 column=2 raw_text='哈加' score=0.9968 accepted_name='哈加' rejection_reason= slice=page_008_attempt_01_r02_c02.png
+2026-12-11 19:25:21,667 INFO page 8 region=pet_row_2 row=2 column=3 raw_text='木灵苞' score=0.9958 accepted_name='木灵苞' rejection_reason= slice=page_008_attempt_01_r02_c03.png
+2026-12-11 19:25:21,681 INFO page 8 region=pet_row_2 row=2 column=4 raw_text='木灵朵' score=0.9972 accepted_name='木灵朵' rejection_reason= slice=page_008_attempt_01_r02_c04.png
+2026-12-11 19:25:21,696 INFO page 8 region=pet_row_2 row=2 column=5 raw_text='电音花' score=0.9922 accepted_name='电音花' rejection_reason= slice=page_008_attempt_01_r02_c05.png
+2026-12-11 19:25:21,696 INFO page 8 region=pet_row_3 OCR start box=(113, 847, 1061, 871) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:21,711 INFO page 8 region=pet_row_3 row=3 column=1 raw_text='雷灵朵' score=0.9943 accepted_name='雷灵朵' rejection_reason= slice=page_008_attempt_01_r03_c01.png
+2026-12-11 19:25:21,727 INFO page 8 region=pet_row_3 row=3 column=2 raw_text='雷灵朵' score=0.9939 accepted_name='雷灵朵' rejection_reason= slice=page_008_attempt_01_r03_c02.png
+2026-12-11 19:25:21,742 INFO page 8 region=pet_row_3 row=3 column=3 raw_text='星彩蒜鸟' score=0.9950 accepted_name='蒜鸟' rejection_reason= slice=page_008_attempt_01_r03_c03.png
+2026-12-11 19:25:21,756 INFO page 8 region=pet_row_3 row=3 column=4 raw_text='焰火雀' score=0.9739 accepted_name='焰火雀' rejection_reason= slice=page_008_attempt_01_r03_c04.png
+2026-12-11 19:25:21,769 INFO page 8 region=pet_row_3 row=3 column=5 raw_text='伶牙狼' score=0.9898 accepted_name='伶牙狼' rejection_reason= slice=page_008_attempt_01_r03_c05.png
+2026-12-11 19:25:21,769 INFO page 8 region=pet_row_4 OCR start box=(111, 1043, 1059, 1067) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:21,784 INFO page 8 region=pet_row_4 row=4 column=1 raw_text='迅狼' score=0.9786 accepted_name='迅狼' rejection_reason= slice=page_008_attempt_01_r04_c01.png
+2026-12-11 19:25:21,798 INFO page 8 region=pet_row_4 row=4 column=2 raw_text='加多利' score=0.9954 accepted_name='加多利' rejection_reason= slice=page_008_attempt_01_r04_c02.png
+2026-12-11 19:25:21,811 INFO page 8 region=pet_row_4 row=4 column=3 raw_text='加多利' score=0.9904 accepted_name='加多利' rejection_reason= slice=page_008_attempt_01_r04_c03.png
+2026-12-11 19:25:21,825 INFO page 8 region=pet_row_4 row=4 column=4 raw_text='松野鹿' score=0.9940 accepted_name='松野鹿' rejection_reason= slice=page_008_attempt_01_r04_c04.png
+2026-12-11 19:25:21,840 INFO page 8 region=pet_row_4 row=4 column=5 raw_text='环尾猴' score=0.9829 accepted_name='环尾猴' rejection_reason= slice=page_008_attempt_01_r04_c05.png
+2026-12-11 19:25:21,841 INFO 8号栏上半区：识别 20 个宠物：木灵仔、冰灵偶、水灵仔、电灵偶、雷灵偶、雷灵仔、哈加、木灵苞、木灵朵、电音花、雷灵朵、雷灵朵、蒜鸟、焰火雀、伶牙狼、迅狼、加多利、加多利、松野鹿、环尾猴
+2026-12-11 19:25:21,841 INFO page 8 rows 1-4 OCR complete chinese=True pets=20; scrolling down next
+2026-12-11 19:25:21,842 INFO mouse move for scroll requested=(584, 557) actual=(584, 557)
+2026-12-11 19:25:22,347 INFO 8号栏已发出向下滚动，等待列表稳定后识别第 5 至 6 行…
+2026-12-11 19:25:23,157 INFO page 8 region=pet_row_5 OCR start box=(111, 919, 1063, 940) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
+2026-12-11 19:25:23,171 INFO page 8 region=pet_row_5 row=5 column=1 raw_text='雾粘蛙' score=0.9908 accepted_name='雾粘蛙' rejection_reason= slice=page_008_attempt_01_r05_c01.png
+2026-12-11 19:25:23,187 INFO page 8 region=pet_row_5 row=5 column=2 raw_text='雾球蛙' score=0.9978 accepted_name='雾球蛙' rejection_reason= slice=page_008_attempt_01_r05_c02.png
+2026-12-11 19:25:23,201 INFO page 8 region=pet_row_5 row=5 column=3 raw_text='乐乐蛙' score=0.9849 accepted_name='乐乐蛙' rejection_reason= slice=page_008_attempt_01_r05_c03.png
+2026-12-11 19:25:23,215 INFO page 8 region=pet_row_5 row=5 column=4 raw_text='瞬啪丁' score=0.6005 accepted_name='瞬啪丁' rejection_reason= slice=page_008_attempt_01_r05_c04.png
+2026-12-11 19:25:23,229 INFO page 8 region=pet_row_5 row=5 column=5 raw_text='焰翎龙' score=0.9490 accepted_name='焰翎龙' rejection_reason= slice=page_008_attempt_01_r05_c05.png
+2026-12-11 19:25:23,229 INFO page 8 region=pet_row_6 OCR start box=(109, 1111, 1059, 1136) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
+2026-12-11 19:25:23,242 INFO page 8 region=pet_row_6 row=6 column=1 raw_text='炎灼角羊' score=0.9467 accepted_name='炎灼角羊' rejection_reason= slice=page_008_attempt_01_r06_c01.png
+2026-12-11 19:25:23,254 INFO page 8 region=pet_row_6 row=6 column=2 raw_text='秋日守望者' score=0.9891 accepted_name='秋日守望者' rejection_reason= slice=page_008_attempt_01_r06_c02.png
+2026-12-11 19:25:23,266 INFO page 8 region=pet_row_6 row=6 column=3 raw_text='绒翼鼠' score=0.9707 accepted_name='绒翼鼠' rejection_reason= slice=page_008_attempt_01_r06_c03.png
+2026-12-11 19:25:23,279 INFO page 8 region=pet_row_6 row=6 column=4 raw_text='覆甲犰' score=0.9034 accepted_name='覆甲犰' rejection_reason= slice=page_008_attempt_01_r06_c04.png
+2026-12-11 19:25:23,292 INFO page 8 region=pet_row_6 row=6 column=5 raw_text='钻山蜥' score=0.9805 accepted_name='钻山蜥' rejection_reason= slice=page_008_attempt_01_r06_c05.png
+2026-12-11 19:25:23,294 INFO 8号栏下方两行：识别 10 个宠物：雾粘蛙、雾球蛙、乐乐蛙、瞬啪丁、焰翎龙、炎灼角羊、秋日守望者、绒翼鼠、覆甲犰、钻山蜥
+2026-12-11 19:25:23,363 INFO left click sent region=pet_page_arrow client=(740, 289) screen=(742, 375)
+2026-12-11 19:25:23,823 INFO 已确认切换离开 8 号宠物栏，继续扫描。
+2026-12-11 19:25:23,825 INFO 9号栏编号已确认，等待列表刷新后识别 1 至 4 行…
+2026-12-11 19:25:24,635 INFO page 9 region=pet_row_1 OCR start box=(116, 459, 1049, 484) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:24,648 INFO page 9 region=pet_row_1 row=1 column=1 raw_text='炎晶甲' score=0.9929 accepted_name='炎晶甲' rejection_reason= slice=page_009_attempt_01_r01_c01.png
+2026-12-11 19:25:24,660 INFO page 9 region=pet_row_1 row=1 column=2 raw_text='赤晶甲' score=0.9951 accepted_name='赤晶甲' rejection_reason= slice=page_009_attempt_01_r01_c02.png
+2026-12-11 19:25:24,674 INFO page 9 region=pet_row_1 row=1 column=3 raw_text='飞' score=0.9994 accepted_name=None rejection_reason=invalid_or_short_name slice=page_009_attempt_01_r01_c03.png
+2026-12-11 19:25:24,687 INFO page 9 region=pet_row_1 row=1 column=4 raw_text='咩嗷仔' score=0.9574 accepted_name='咩嗷仔' rejection_reason= slice=page_009_attempt_01_r01_c04.png
+2026-12-11 19:25:24,700 INFO page 9 region=pet_row_1 row=1 column=5 raw_text='咩仔' score=0.9346 accepted_name='咩仔' rejection_reason= slice=page_009_attempt_01_r01_c05.png
+2026-12-11 19:25:24,700 INFO page 9 region=pet_row_2 OCR start box=(121, 655, 1061, 679) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:24,714 INFO page 9 region=pet_row_2 row=2 column=1 raw_text='落星猫' score=0.9076 accepted_name='落星猫' rejection_reason= slice=page_009_attempt_01_r02_c01.png
+2026-12-11 19:25:24,727 INFO page 9 region=pet_row_2 row=2 column=2 raw_text='燃喵' score=0.9969 accepted_name='燃喵' rejection_reason= slice=page_009_attempt_01_r02_c02.png
+2026-12-11 19:25:24,741 INFO page 9 region=pet_row_2 row=2 column=3 raw_text='一咩呜狼' score=0.6592 accepted_name='一咩呜狼' rejection_reason= slice=page_009_attempt_01_r02_c03.png
+2026-12-11 19:25:24,756 INFO page 9 region=pet_row_2 row=2 column=4 raw_text='火岩灵' score=0.9951 accepted_name='火岩灵' rejection_reason= slice=page_009_attempt_01_r02_c04.png
+2026-12-11 19:25:24,770 INFO page 9 region=pet_row_2 row=2 column=5 raw_text='耶罗达' score=0.9756 accepted_name='耶罗达' rejection_reason= slice=page_009_attempt_01_r02_c05.png
+2026-12-11 19:25:24,770 INFO page 9 region=pet_row_3 OCR start box=(113, 847, 1061, 871) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:24,782 INFO page 9 region=pet_row_3 row=3 column=1 raw_text='耶罗达' score=0.9936 accepted_name='耶罗达' rejection_reason= slice=page_009_attempt_01_r03_c01.png
+2026-12-11 19:25:24,796 INFO page 9 region=pet_row_3 row=3 column=2 raw_text='利牙虎' score=0.9939 accepted_name='利牙虎' rejection_reason= slice=page_009_attempt_01_r03_c02.png
+2026-12-11 19:25:24,811 INFO page 9 region=pet_row_3 row=3 column=3 raw_text='尖牙虎' score=0.9949 accepted_name='尖牙虎' rejection_reason= slice=page_009_attempt_01_r03_c03.png
+2026-12-11 19:25:24,824 INFO page 9 region=pet_row_3 row=3 column=4 raw_text='猪古力' score=0.8611 accepted_name='猪古力' rejection_reason= slice=page_009_attempt_01_r03_c04.png
+2026-12-11 19:25:24,839 INFO page 9 region=pet_row_3 row=3 column=5 raw_text='拉加野猪' score=0.9401 accepted_name='拉加野猪' rejection_reason= slice=page_009_attempt_01_r03_c05.png
+2026-12-11 19:25:24,839 INFO page 9 region=pet_row_4 OCR start box=(111, 1043, 1059, 1067) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:24,853 INFO page 9 region=pet_row_4 row=4 column=1 raw_text='灼加野猪' score=0.9259 accepted_name='灼加野猪' rejection_reason= slice=page_009_attempt_01_r04_c01.png
+2026-12-11 19:25:24,866 INFO page 9 region=pet_row_4 row=4 column=2 raw_text='灼加野猪' score=0.9282 accepted_name='灼加野猪' rejection_reason= slice=page_009_attempt_01_r04_c02.png
+2026-12-11 19:25:24,881 INFO page 9 region=pet_row_4 row=4 column=3 raw_text='烈猛鲨' score=0.9922 accepted_name='烈猛鲨' rejection_reason= slice=page_009_attempt_01_r04_c03.png
+2026-12-11 19:25:24,896 INFO page 9 region=pet_row_4 row=4 column=4 raw_text='爆爆鲨' score=0.9953 accepted_name='爆爆鲨' rejection_reason= slice=page_009_attempt_01_r04_c04.png
+2026-12-11 19:25:24,908 INFO page 9 region=pet_row_4 row=4 column=5 raw_text='铁球蜥' score=0.9520 accepted_name='铁球蜥' rejection_reason= slice=page_009_attempt_01_r04_c05.png
+2026-12-11 19:25:24,910 INFO 9号栏上半区：识别 19 个宠物：炎晶甲、赤晶甲、咩嗷仔、咩仔、落星猫、燃喵、一咩呜狼、火岩灵、耶罗达、耶罗达、利牙虎、尖牙虎、猪古力、拉加野猪、灼加野猪、灼加野猪、烈猛鲨、爆爆鲨、铁球蜥
+2026-12-11 19:25:24,910 INFO page 9 rows 1-4 OCR complete chinese=True pets=19; scrolling down next
+2026-12-11 19:25:24,911 INFO mouse move for scroll requested=(584, 557) actual=(584, 557)
+2026-12-11 19:25:25,418 INFO 9号栏已发出向下滚动，等待列表稳定后识别第 5 至 6 行…
+2026-12-11 19:25:26,227 INFO page 9 region=pet_row_5 OCR start box=(111, 919, 1063, 940) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
+2026-12-11 19:25:26,244 INFO page 9 region=pet_row_5 row=5 column=1 raw_text='幻蝶' score=0.9141 accepted_name='幻蝶' rejection_reason= slice=page_009_attempt_01_r05_c01.png
+2026-12-11 19:25:26,260 INFO page 9 region=pet_row_5 row=5 column=2 raw_text='浮蝶' score=0.9970 accepted_name='浮蝶' rejection_reason= slice=page_009_attempt_01_r05_c02.png
+2026-12-11 19:25:26,274 INFO page 9 region=pet_row_5 row=5 column=3 raw_text='小浮蝶' score=0.9688 accepted_name='小浮蝶' rejection_reason= slice=page_009_attempt_01_r05_c03.png
+2026-12-11 19:25:26,290 INFO page 9 region=pet_row_5 row=5 column=4 raw_text='影蝠' score=0.9399 accepted_name='影蝠' rejection_reason= slice=page_009_attempt_01_r05_c04.png
+2026-12-11 19:25:26,304 INFO page 9 region=pet_row_5 row=5 column=5 raw_text='影蝠' score=0.9842 accepted_name='影蝠' rejection_reason= slice=page_009_attempt_01_r05_c05.png
+2026-12-11 19:25:26,304 INFO page 9 region=pet_row_6 OCR start box=(109, 1111, 1059, 1136) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
+2026-12-11 19:25:26,317 INFO page 9 region=pet_row_6 row=6 column=1 raw_text='夜蝠' score=0.9927 accepted_name='夜蝠' rejection_reason= slice=page_009_attempt_01_r06_c01.png
+2026-12-11 19:25:26,330 INFO page 9 region=pet_row_6 row=6 column=2 raw_text='小夜蝠' score=0.9958 accepted_name='小夜蝠' rejection_reason= slice=page_009_attempt_01_r06_c02.png
+2026-12-11 19:25:26,343 INFO page 9 region=pet_row_6 row=6 column=3 raw_text='库库' score=0.9987 accepted_name='库库' rejection_reason= slice=page_009_attempt_01_r06_c03.png
+2026-12-11 19:25:26,357 INFO page 9 region=pet_row_6 row=6 column=4 raw_text='库库尔克' score=0.9987 accepted_name='库库尔克' rejection_reason= slice=page_009_attempt_01_r06_c04.png
+2026-12-11 19:25:26,370 INFO page 9 region=pet_row_6 row=6 column=5 raw_text='库库尔' score=0.9984 accepted_name='库库尔' rejection_reason= slice=page_009_attempt_01_r06_c05.png
+2026-12-11 19:25:26,372 INFO 9号栏下方两行：识别 10 个宠物：幻蝶、浮蝶、小浮蝶、影蝠、影蝠、夜蝠、小夜蝠、库库、库库尔克、库库尔
+2026-12-11 19:25:26,442 INFO left click sent region=pet_page_arrow client=(740, 289) screen=(742, 375)
+2026-12-11 19:25:26,911 INFO 已确认切换离开 9 号宠物栏，继续扫描。
+2026-12-11 19:25:26,913 INFO 10号栏编号已确认，等待列表刷新后识别 1 至 4 行…
+2026-12-11 19:25:27,722 INFO page 10 region=pet_row_1 OCR start box=(116, 459, 1049, 484) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:27,737 INFO page 10 region=pet_row_1 row=1 column=1 raw_text='库库' score=0.9994 accepted_name='库库' rejection_reason= slice=page_010_attempt_01_r01_c01.png
+2026-12-11 19:25:27,750 INFO page 10 region=pet_row_1 row=1 column=2 raw_text='库库' score=0.9996 accepted_name='库库' rejection_reason= slice=page_010_attempt_01_r01_c02.png
+2026-12-11 19:25:27,763 INFO page 10 region=pet_row_1 row=1 column=3 raw_text='库库尔' score=0.9992 accepted_name='库库尔' rejection_reason= slice=page_010_attempt_01_r01_c03.png
+2026-12-11 19:25:27,776 INFO page 10 region=pet_row_1 row=1 column=4 raw_text='库库尔' score=0.9995 accepted_name='库库尔' rejection_reason= slice=page_010_attempt_01_r01_c04.png
+2026-12-11 19:25:27,789 INFO page 10 region=pet_row_1 row=1 column=5 raw_text='库库尔' score=0.9992 accepted_name='库库尔' rejection_reason= slice=page_010_attempt_01_r01_c05.png
+2026-12-11 19:25:27,789 INFO page 10 region=pet_row_2 OCR start box=(121, 655, 1061, 679) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:27,803 INFO page 10 region=pet_row_2 row=2 column=1 raw_text='幼雷爪翼' score=0.9518 accepted_name='幼雷爪翼' rejection_reason= slice=page_010_attempt_01_r02_c01.png
+2026-12-11 19:25:27,817 INFO page 10 region=pet_row_2 row=2 column=2 raw_text='幼雷爪翼' score=0.9874 accepted_name='幼雷爪翼' rejection_reason= slice=page_010_attempt_01_r02_c02.png
+2026-12-11 19:25:27,831 INFO page 10 region=pet_row_2 row=2 column=3 raw_text='小音浮' score=0.9983 accepted_name='小音浮' rejection_reason= slice=page_010_attempt_01_r02_c03.png
+2026-12-11 19:25:27,844 INFO page 10 region=pet_row_2 row=2 column=4 raw_text='导电螳' score=0.9818 accepted_name='导电螳' rejection_reason= slice=page_010_attempt_01_r02_c04.png
+2026-12-11 19:25:27,857 INFO page 10 region=pet_row_2 row=2 column=5 raw_text='茸茸鼠' score=0.9902 accepted_name='茸茸鼠' rejection_reason= slice=page_010_attempt_01_r02_c05.png
+2026-12-11 19:25:27,857 INFO page 10 region=pet_row_3 OCR start box=(113, 847, 1061, 871) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:27,870 INFO page 10 region=pet_row_3 row=3 column=1 raw_text='小音浮' score=0.9939 accepted_name='小音浮' rejection_reason= slice=page_010_attempt_01_r03_c01.png
+2026-12-11 19:25:27,884 INFO page 10 region=pet_row_3 row=3 column=2 raw_text='啵啵丁' score=0.8979 accepted_name='啵啵丁' rejection_reason= slice=page_010_attempt_01_r03_c02.png
+2026-12-11 19:25:27,898 INFO page 10 region=pet_row_3 row=3 column=3 raw_text='水岩灵' score=0.9964 accepted_name='水岩灵' rejection_reason= slice=page_010_attempt_01_r03_c03.png
+2026-12-11 19:25:27,910 INFO page 10 region=pet_row_3 row=3 column=4 raw_text='水岩卫' score=0.9966 accepted_name='水岩卫' rejection_reason= slice=page_010_attempt_01_r03_c04.png
+2026-12-11 19:25:27,925 INFO page 10 region=pet_row_3 row=3 column=5 raw_text='水岩卫' score=0.9958 accepted_name='水岩卫' rejection_reason= slice=page_010_attempt_01_r03_c05.png
+2026-12-11 19:25:27,925 INFO page 10 region=pet_row_4 OCR start box=(111, 1043, 1059, 1067) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:27,938 INFO page 10 region=pet_row_4 row=4 column=1 raw_text='水岩卫' score=0.9945 accepted_name='水岩卫' rejection_reason= slice=page_010_attempt_01_r04_c01.png
+2026-12-11 19:25:27,952 INFO page 10 region=pet_row_4 row=4 column=2 raw_text='水岩灵' score=0.9960 accepted_name='水岩灵' rejection_reason= slice=page_010_attempt_01_r04_c02.png
+2026-12-11 19:25:27,965 INFO page 10 region=pet_row_4 row=4 column=3 raw_text='水岩卫' score=0.9977 accepted_name='水岩卫' rejection_reason= slice=page_010_attempt_01_r04_c03.png
+2026-12-11 19:25:27,980 INFO page 10 region=pet_row_4 row=4 column=4 raw_text='水岩灵' score=0.9963 accepted_name='水岩灵' rejection_reason= slice=page_010_attempt_01_r04_c04.png
+2026-12-11 19:25:27,993 INFO page 10 region=pet_row_4 row=4 column=5 raw_text='竖耳蝠' score=0.9814 accepted_name='竖耳蝠' rejection_reason= slice=page_010_attempt_01_r04_c05.png
+2026-12-11 19:25:27,995 INFO 10号栏上半区：识别 20 个宠物：库库、库库、库库尔、库库尔、库库尔、幼雷爪翼、幼雷爪翼、小音浮、导电螳、茸茸鼠、小音浮、啵啵丁、水岩灵、水岩卫、水岩卫、水岩卫、水岩灵、水岩卫、水岩灵、竖耳蝠
+2026-12-11 19:25:27,995 INFO page 10 rows 1-4 OCR complete chinese=True pets=20; scrolling down next
+2026-12-11 19:25:27,995 INFO mouse move for scroll requested=(584, 557) actual=(584, 557)
+2026-12-11 19:25:28,501 INFO 10号栏已发出向下滚动，等待列表稳定后识别第 5 至 6 行…
+2026-12-11 19:25:29,310 INFO page 10 region=pet_row_5 OCR start box=(111, 919, 1063, 940) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
+2026-12-11 19:25:29,325 INFO page 10 region=pet_row_5 row=5 column=1 raw_text='竖耳蝠' score=0.9840 accepted_name='竖耳蝠' rejection_reason= slice=page_010_attempt_01_r05_c01.png
+2026-12-11 19:25:29,339 INFO page 10 region=pet_row_5 row=5 column=2 raw_text='水岩灵' score=0.9984 accepted_name='水岩灵' rejection_reason= slice=page_010_attempt_01_r05_c02.png
+2026-12-11 19:25:29,352 INFO page 10 region=pet_row_5 row=5 column=3 raw_text='嘻哈蝠' score=0.9843 accepted_name='嘻哈蝠' rejection_reason= slice=page_010_attempt_01_r05_c03.png
+2026-12-11 19:25:29,365 INFO page 10 region=pet_row_5 row=5 column=4 raw_text='水岩灵' score=0.9943 accepted_name='水岩灵' rejection_reason= slice=page_010_attempt_01_r05_c04.png
+2026-12-11 19:25:29,378 INFO page 10 region=pet_row_5 row=5 column=5 raw_text='水岩灵' score=0.9965 accepted_name='水岩灵' rejection_reason= slice=page_010_attempt_01_r05_c05.png
+2026-12-11 19:25:29,379 INFO page 10 region=pet_row_6 OCR start box=(109, 1111, 1059, 1136) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
+2026-12-11 19:25:29,391 INFO page 10 region=pet_row_6 row=6 column=1 raw_text='小星喵' score=0.9949 accepted_name='小星喵' rejection_reason= slice=page_010_attempt_01_r06_c01.png
+2026-12-11 19:25:29,406 INFO page 10 region=pet_row_6 row=6 column=2 raw_text='小星喵' score=0.9956 accepted_name='小星喵' rejection_reason= slice=page_010_attempt_01_r06_c02.png
+2026-12-11 19:25:29,418 INFO page 10 region=pet_row_6 row=6 column=3 raw_text='水岩灵' score=0.9928 accepted_name='水岩灵' rejection_reason= slice=page_010_attempt_01_r06_c03.png
+2026-12-11 19:25:29,432 INFO page 10 region=pet_row_6 row=6 column=4 raw_text='水岩灵' score=0.9963 accepted_name='水岩灵' rejection_reason= slice=page_010_attempt_01_r06_c04.png
+2026-12-11 19:25:29,446 INFO page 10 region=pet_row_6 row=6 column=5 raw_text='水岩灵' score=0.9937 accepted_name='水岩灵' rejection_reason= slice=page_010_attempt_01_r06_c05.png
+2026-12-11 19:25:29,447 INFO 10号栏下方两行：识别 10 个宠物：竖耳蝠、水岩灵、嘻哈蝠、水岩灵、水岩灵、小星喵、小星喵、水岩灵、水岩灵、水岩灵
+2026-12-11 19:25:29,517 INFO left click sent region=pet_page_arrow client=(740, 289) screen=(742, 375)
+2026-12-11 19:25:29,977 INFO 已确认切换离开 10 号宠物栏，继续扫描。
+2026-12-11 19:25:29,979 INFO 11号栏编号已确认，等待列表刷新后识别 1 至 4 行…
+2026-12-11 19:25:30,788 INFO page 11 region=pet_row_1 OCR start box=(116, 459, 1049, 484) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:30,803 INFO page 11 region=pet_row_1 row=1 column=1 raw_text='水岩灵' score=0.9956 accepted_name='水岩灵' rejection_reason= slice=page_011_attempt_01_r01_c01.png
+2026-12-11 19:25:30,817 INFO page 11 region=pet_row_1 row=1 column=2 raw_text='炎紫霸主' score=0.8590 accepted_name='炎紫霸主' rejection_reason= slice=page_011_attempt_01_r01_c02.png
+2026-12-11 19:25:30,830 INFO page 11 region=pet_row_1 row=1 column=3 raw_text='宝箱怪' score=0.9993 accepted_name='宝箱怪' rejection_reason= slice=page_011_attempt_01_r01_c03.png
+2026-12-11 19:25:30,842 INFO page 11 region=pet_row_1 row=1 column=4 raw_text='木兜兜' score=0.9934 accepted_name='木兜兜' rejection_reason= slice=page_011_attempt_01_r01_c04.png
+2026-12-11 19:25:30,854 INFO page 11 region=pet_row_1 row=1 column=5 raw_text='木兜兜' score=0.9853 accepted_name='木兜兜' rejection_reason= slice=page_011_attempt_01_r01_c05.png
+2026-12-11 19:25:30,854 INFO page 11 region=pet_row_2 OCR start box=(121, 655, 1061, 679) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:30,869 INFO page 11 region=pet_row_2 row=2 column=1 raw_text='林蓬蓬' score=0.9840 accepted_name='林蓬蓬' rejection_reason= slice=page_011_attempt_01_r02_c01.png
+2026-12-11 19:25:30,883 INFO page 11 region=pet_row_2 row=2 column=2 raw_text='木兜兜' score=0.9954 accepted_name='木兜兜' rejection_reason= slice=page_011_attempt_01_r02_c02.png
+2026-12-11 19:25:30,896 INFO page 11 region=pet_row_2 row=2 column=3 raw_text='木兜兜' score=0.9951 accepted_name='木兜兜' rejection_reason= slice=page_011_attempt_01_r02_c03.png
+2026-12-11 19:25:30,909 INFO page 11 region=pet_row_2 row=2 column=4 raw_text='一烈豹' score=0.7278 accepted_name='一烈豹' rejection_reason= slice=page_011_attempt_01_r02_c04.png
+2026-12-11 19:25:30,923 INFO page 11 region=pet_row_2 row=2 column=5 raw_text='燃喵' score=0.9834 accepted_name='燃喵' rejection_reason= slice=page_011_attempt_01_r02_c05.png
+2026-12-11 19:25:30,923 INFO page 11 region=pet_row_3 OCR start box=(113, 847, 1061, 871) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:30,938 INFO page 11 region=pet_row_3 row=3 column=1 raw_text='燃喵' score=0.9977 accepted_name='燃喵' rejection_reason= slice=page_011_attempt_01_r03_c01.png
+2026-12-11 19:25:30,952 INFO page 11 region=pet_row_3 row=3 column=2 raw_text='炎豹' score=0.9961 accepted_name='炎豹' rejection_reason= slice=page_011_attempt_01_r03_c02.png
+2026-12-11 19:25:30,966 INFO page 11 region=pet_row_3 row=3 column=3 raw_text='木兜兜' score=0.9929 accepted_name='木兜兜' rejection_reason= slice=page_011_attempt_01_r03_c03.png
+2026-12-11 19:25:30,980 INFO page 11 region=pet_row_3 row=3 column=4 raw_text='木兜兜' score=0.9931 accepted_name='木兜兜' rejection_reason= slice=page_011_attempt_01_r03_c04.png
+2026-12-11 19:25:30,993 INFO page 11 region=pet_row_3 row=3 column=5 raw_text='木兜兜' score=0.9924 accepted_name='木兜兜' rejection_reason= slice=page_011_attempt_01_r03_c05.png
+2026-12-11 19:25:30,993 INFO page 11 region=pet_row_4 OCR start box=(111, 1043, 1059, 1067) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:31,006 INFO page 11 region=pet_row_4 row=4 column=1 raw_text='木兜兜' score=0.9910 accepted_name='木兜兜' rejection_reason= slice=page_011_attempt_01_r04_c01.png
+2026-12-11 19:25:31,021 INFO page 11 region=pet_row_4 row=4 column=2 raw_text='林蓬蓬' score=0.9869 accepted_name='林蓬蓬' rejection_reason= slice=page_011_attempt_01_r04_c02.png
+2026-12-11 19:25:31,035 INFO page 11 region=pet_row_4 row=4 column=3 raw_text='木兜兜' score=0.9927 accepted_name='木兜兜' rejection_reason= slice=page_011_attempt_01_r04_c03.png
+2026-12-11 19:25:31,050 INFO page 11 region=pet_row_4 row=4 column=4 raw_text='木兜兜' score=0.9824 accepted_name='木兜兜' rejection_reason= slice=page_011_attempt_01_r04_c04.png
+2026-12-11 19:25:31,063 INFO page 11 region=pet_row_4 row=4 column=5 raw_text='炎豹' score=0.9918 accepted_name='炎豹' rejection_reason= slice=page_011_attempt_01_r04_c05.png
+2026-12-11 19:25:31,064 INFO 11号栏上半区：识别 20 个宠物：水岩灵、炎紫霸主、宝箱怪、木兜兜、木兜兜、林蓬蓬、木兜兜、木兜兜、一烈豹、燃喵、燃喵、炎豹、木兜兜、木兜兜、木兜兜、木兜兜、林蓬蓬、木兜兜、木兜兜、炎豹
+2026-12-11 19:25:31,064 INFO page 11 rows 1-4 OCR complete chinese=True pets=20; scrolling down next
+2026-12-11 19:25:31,065 INFO mouse move for scroll requested=(584, 557) actual=(584, 557)
+2026-12-11 19:25:31,570 INFO 11号栏已发出向下滚动，等待列表稳定后识别第 5 至 6 行…
+2026-12-11 19:25:32,380 INFO page 11 region=pet_row_5 OCR start box=(111, 919, 1063, 940) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
+2026-12-11 19:25:32,395 INFO page 11 region=pet_row_5 row=5 column=1 raw_text='木兜兜' score=0.9903 accepted_name='木兜兜' rejection_reason= slice=page_011_attempt_01_r05_c01.png
+2026-12-11 19:25:32,409 INFO page 11 region=pet_row_5 row=5 column=2 raw_text='炎豹' score=0.9877 accepted_name='炎豹' rejection_reason= slice=page_011_attempt_01_r05_c02.png
+2026-12-11 19:25:32,423 INFO page 11 region=pet_row_5 row=5 column=3 raw_text='木兜兜' score=0.9837 accepted_name='木兜兜' rejection_reason= slice=page_011_attempt_01_r05_c03.png
+2026-12-11 19:25:32,436 INFO page 11 region=pet_row_5 row=5 column=4 raw_text='森浮浮' score=0.9908 accepted_name='森浮浮' rejection_reason= slice=page_011_attempt_01_r05_c04.png
+2026-12-11 19:25:32,452 INFO page 11 region=pet_row_5 row=5 column=5 raw_text='木兜兜' score=0.9867 accepted_name='木兜兜' rejection_reason= slice=page_011_attempt_01_r05_c05.png
+2026-12-11 19:25:32,452 INFO page 11 region=pet_row_6 OCR start box=(109, 1111, 1059, 1136) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
+2026-12-11 19:25:32,464 INFO page 11 region=pet_row_6 row=6 column=1 raw_text='木兜兜' score=0.9866 accepted_name='木兜兜' rejection_reason= slice=page_011_attempt_01_r06_c01.png
+2026-12-11 19:25:32,476 INFO page 11 region=pet_row_6 row=6 column=2 raw_text='粒扎德' score=0.9906 accepted_name='粒扎德' rejection_reason= slice=page_011_attempt_01_r06_c02.png
+2026-12-11 19:25:32,490 INFO page 11 region=pet_row_6 row=6 column=3 raw_text='粒扎德' score=0.9784 accepted_name='粒扎德' rejection_reason= slice=page_011_attempt_01_r06_c03.png
+2026-12-11 19:25:32,504 INFO page 11 region=pet_row_6 row=6 column=4 raw_text='粒粒大王' score=0.9827 accepted_name='粒粒大王' rejection_reason= slice=page_011_attempt_01_r06_c04.png
+2026-12-11 19:25:32,517 INFO page 11 region=pet_row_6 row=6 column=5 raw_text='粒扎德' score=0.9823 accepted_name='粒扎德' rejection_reason= slice=page_011_attempt_01_r06_c05.png
+2026-12-11 19:25:32,519 INFO 11号栏下方两行：识别 10 个宠物：木兜兜、炎豹、木兜兜、森浮浮、木兜兜、木兜兜、粒扎德、粒扎德、粒粒大王、粒扎德
+2026-12-11 19:25:32,587 INFO left click sent region=pet_page_arrow client=(740, 289) screen=(742, 375)
+2026-12-11 19:25:33,047 INFO 已确认切换离开 11 号宠物栏，继续扫描。
+2026-12-11 19:25:33,048 INFO 12号栏编号已确认，等待列表刷新后识别 1 至 4 行…
+2026-12-11 19:25:33,859 INFO page 12 region=pet_row_1 OCR start box=(116, 459, 1049, 484) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:33,874 INFO page 12 region=pet_row_1 row=1 column=1 raw_text='粒扎德' score=0.9871 accepted_name='粒扎德' rejection_reason= slice=page_012_attempt_01_r01_c01.png
+2026-12-11 19:25:33,888 INFO page 12 region=pet_row_1 row=1 column=2 raw_text='粒粒大王' score=0.9894 accepted_name='粒粒大王' rejection_reason= slice=page_012_attempt_01_r01_c02.png
+2026-12-11 19:25:33,902 INFO page 12 region=pet_row_1 row=1 column=3 raw_text='雷冠' score=0.9918 accepted_name='雷冠' rejection_reason= slice=page_012_attempt_01_r01_c03.png
+2026-12-11 19:25:33,916 INFO page 12 region=pet_row_1 row=1 column=4 raw_text='蓝宝刺' score=0.9871 accepted_name='蓝宝刺' rejection_reason= slice=page_012_attempt_01_r01_c04.png
+2026-12-11 19:25:33,928 INFO page 12 region=pet_row_1 row=1 column=5 raw_text='蓝宝刺' score=0.9889 accepted_name='蓝宝刺' rejection_reason= slice=page_012_attempt_01_r01_c05.png
+2026-12-11 19:25:33,928 INFO page 12 region=pet_row_2 OCR start box=(121, 655, 1061, 679) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:33,941 INFO page 12 region=pet_row_2 row=2 column=1 raw_text='蓝角刺' score=0.9755 accepted_name='蓝角刺' rejection_reason= slice=page_012_attempt_01_r02_c01.png
+2026-12-11 19:25:33,956 INFO page 12 region=pet_row_2 row=2 column=2 raw_text='蓝角刺' score=0.9809 accepted_name='蓝角刺' rejection_reason= slice=page_012_attempt_01_r02_c02.png
+2026-12-11 19:25:33,970 INFO page 12 region=pet_row_2 row=2 column=3 raw_text='蓝宝刺' score=0.9858 accepted_name='蓝宝刺' rejection_reason= slice=page_012_attempt_01_r02_c03.png
+2026-12-11 19:25:33,984 INFO page 12 region=pet_row_2 row=2 column=4 raw_text='蓝宝刺' score=0.9936 accepted_name='蓝宝刺' rejection_reason= slice=page_012_attempt_01_r02_c04.png
+2026-12-11 19:25:33,998 INFO page 12 region=pet_row_2 row=2 column=5 raw_text='炎紫霸主' score=0.8541 accepted_name='炎紫霸主' rejection_reason= slice=page_012_attempt_01_r02_c05.png
+2026-12-11 19:25:33,998 INFO page 12 region=pet_row_3 OCR start box=(113, 847, 1061, 871) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:34,010 INFO page 12 region=pet_row_3 row=3 column=1 raw_text='蓝晶刺' score=0.9611 accepted_name='蓝晶刺' rejection_reason= slice=page_012_attempt_01_r03_c01.png
+2026-12-11 19:25:34,024 INFO page 12 region=pet_row_3 row=3 column=2 raw_text='炎鬃霸主' score=0.8981 accepted_name='炎鬃霸主' rejection_reason= slice=page_012_attempt_01_r03_c02.png
+2026-12-11 19:25:34,038 INFO page 12 region=pet_row_3 row=3 column=3 raw_text='雷冠' score=0.9906 accepted_name='雷冠' rejection_reason= slice=page_012_attempt_01_r03_c03.png
+2026-12-11 19:25:34,052 INFO page 12 region=pet_row_3 row=3 column=4 raw_text='炎鬃霸主' score=0.8706 accepted_name='炎鬃霸主' rejection_reason= slice=page_012_attempt_01_r03_c04.png
+2026-12-11 19:25:34,065 INFO page 12 region=pet_row_3 row=3 column=5 raw_text='雷冠' score=0.9956 accepted_name='雷冠' rejection_reason= slice=page_012_attempt_01_r03_c05.png
+2026-12-11 19:25:34,065 INFO page 12 region=pet_row_4 OCR start box=(111, 1043, 1059, 1067) slices=D:\ai项目\自动刷奇波特技\ocr_debug\top
+2026-12-11 19:25:34,079 INFO page 12 region=pet_row_4 row=4 column=1 raw_text='蓝宝刺' score=0.9742 accepted_name='蓝宝刺' rejection_reason= slice=page_012_attempt_01_r04_c01.png
+2026-12-11 19:25:34,093 INFO page 12 region=pet_row_4 row=4 column=2 raw_text='蓝宝刺' score=0.9716 accepted_name='蓝宝刺' rejection_reason= slice=page_012_attempt_01_r04_c02.png
+2026-12-11 19:25:34,108 INFO page 12 region=pet_row_4 row=4 column=3 raw_text='蓝角刺' score=0.9840 accepted_name='蓝角刺' rejection_reason= slice=page_012_attempt_01_r04_c03.png
+2026-12-11 19:25:34,123 INFO page 12 region=pet_row_4 row=4 column=4 raw_text='宝箱怪' score=0.9984 accepted_name='宝箱怪' rejection_reason= slice=page_012_attempt_01_r04_c04.png
+2026-12-11 19:25:34,137 INFO page 12 region=pet_row_4 row=4 column=5 raw_text='苗鸡' score=0.9881 accepted_name='苗鸡' rejection_reason= slice=page_012_attempt_01_r04_c05.png
+2026-12-11 19:25:34,138 INFO 12号栏上半区：识别 20 个宠物：粒扎德、粒粒大王、雷冠、蓝宝刺、蓝宝刺、蓝角刺、蓝角刺、蓝宝刺、蓝宝刺、炎紫霸主、蓝晶刺、炎鬃霸主、雷冠、炎鬃霸主、雷冠、蓝宝刺、蓝宝刺、蓝角刺、宝箱怪、苗鸡
+2026-12-11 19:25:34,138 INFO page 12 rows 1-4 OCR complete chinese=True pets=20; scrolling down next
+2026-12-11 19:25:34,139 INFO mouse move for scroll requested=(584, 557) actual=(584, 557)
+2026-12-11 19:25:34,645 INFO 12号栏已发出向下滚动，等待列表稳定后识别第 5 至 6 行…
+2026-12-11 19:25:35,454 INFO page 12 region=pet_row_5 OCR start box=(111, 919, 1063, 940) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
+2026-12-11 19:25:35,473 INFO page 12 region=pet_row_5 row=5 column=1 raw_text='' score=0.0000 accepted_name=None rejection_reason=invalid_or_short_name slice=page_012_attempt_01_r05_c01.png
+2026-12-11 19:25:35,487 INFO page 12 region=pet_row_5 row=5 column=2 raw_text='' score=0.0000 accepted_name=None rejection_reason=invalid_or_short_name slice=page_012_attempt_01_r05_c02.png
+2026-12-11 19:25:35,503 INFO page 12 region=pet_row_5 row=5 column=3 raw_text='' score=0.0000 accepted_name=None rejection_reason=invalid_or_short_name slice=page_012_attempt_01_r05_c03.png
+2026-12-11 19:25:35,516 INFO page 12 region=pet_row_5 row=5 column=4 raw_text='' score=0.0000 accepted_name=None rejection_reason=invalid_or_short_name slice=page_012_attempt_01_r05_c04.png
+2026-12-11 19:25:35,528 INFO page 12 region=pet_row_5 row=5 column=5 raw_text='' score=0.0000 accepted_name=None rejection_reason=invalid_or_short_name slice=page_012_attempt_01_r05_c05.png
+2026-12-11 19:25:35,529 INFO page 12 region=pet_row_6 OCR start box=(109, 1111, 1059, 1136) slices=D:\ai项目\自动刷奇波特技\ocr_debug\bottom
+2026-12-11 19:25:35,542 INFO page 12 region=pet_row_6 row=6 column=1 raw_text='' score=0.0000 accepted_name=None rejection_reason=invalid_or_short_name slice=page_012_attempt_01_r06_c01.png
+2026-12-11 19:25:35,555 INFO page 12 region=pet_row_6 row=6 column=2 raw_text='' score=0.0000 accepted_name=None rejection_reason=invalid_or_short_name slice=page_012_attempt_01_r06_c02.png
+2026-12-11 19:25:35,568 INFO page 12 region=pet_row_6 row=6 column=3 raw_text='' score=0.0000 accepted_name=None rejection_reason=invalid_or_short_name slice=page_012_attempt_01_r06_c03.png
+2026-12-11 19:25:35,581 INFO page 12 region=pet_row_6 row=6 column=4 raw_text='' score=0.0000 accepted_name=None rejection_reason=invalid_or_short_name slice=page_012_attempt_01_r06_c04.png
+2026-12-11 19:25:35,594 INFO page 12 region=pet_row_6 row=6 column=5 raw_text='' score=0.0000 accepted_name=None rejection_reason=invalid_or_short_name slice=page_012_attempt_01_r06_c05.png
+2026-12-11 19:25:35,596 INFO 12号栏下半区未识别到有效宠物（OCR中文=False），扫描结束。
+2026-12-11 19:25:35,599 INFO 初始化扫描完成：暂存 360 条宠物位置记录，等待名称确认后登记任务。
+2026-12-11 19:25:35,601 INFO 已识别 338 个宠物，共扫描 360 格。
+2026-12-11 19:25:35,601 INFO 初始化成功 records=360
 �，共扫描 360 格。
 ===== 子进程退出码：0 =====

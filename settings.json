@@ -16,7 +16,8 @@
   "ocr_wait_timeout": 15.0,
   "window_activation_delay": 0.25,
   "esc_retry_count": 5,
-  "debug": true,
+  "debug": false,
   "stop_hotkey": "Ctrl+B",
-  "page_turn_interval": 0.4
+  "page_turn_interval": 0.4,
+  "image_match_confidence": 0.4
 }

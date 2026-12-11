@@ -3,6 +3,7 @@ from unittest.mock import Mock, call, patch
 
 from PIL import Image
 
+import select_pets
 from select_pets import q_skill_loop, run_challenges, scroll_pet_list, select_initialized_team
 from select_pets import Game
 
@@ -133,16 +134,17 @@ class ChallengeFlowTests(unittest.TestCase):
         press.assert_called_once_with('q', _pause=False)
 
     @patch('select_pets.time.sleep')
-    def test_escape_retries_until_retry_button_is_recognized(self, sleep):
+    def test_escape_retries_until_retry_button_image_matches(self, sleep):
         game = object.__new__(Game)
         game.press = Mock()
-        game.read_region_text = Mock(side_effect=['', '重新挑战本间'])
+        game.wait_for_image = Mock(side_effect=[select_pets.ImageMatchTimeoutError('匹配超时'), object()])
 
         game.confirm_escape_menu(retry_count=5, retry_interval=0.15)
 
         self.assertEqual(game.press.call_args_list, [call('esc'), call('esc')])
-        self.assertEqual(game.read_region_text.call_args_list, [
-            call('challenge_retry'), call('challenge_retry'),
+        self.assertEqual(game.wait_for_image.call_args_list, [
+            call('challenge_retry', '重新挑战本间.png', timeout=0.15),
+            call('challenge_retry', '重新挑战本间.png', timeout=0.15),
         ])
         self.assertEqual(sleep.call_args_list, [call(0.15), call(0.15)])
 
@@ -150,14 +152,14 @@ class ChallengeFlowTests(unittest.TestCase):
     def test_escape_stops_without_progress_after_retries_are_exhausted(self, sleep):
         game = object.__new__(Game)
         game.press = Mock()
-        game.read_region_text = Mock(return_value='')
+        game.wait_for_image = Mock(side_effect=select_pets.ImageMatchTimeoutError('等待图片匹配超时'))
         game.debug = False
 
-        with patch('builtins.print'), self.assertRaisesRegex(RuntimeError, '未更新本轮进度'):
+        with patch('builtins.print'), self.assertRaisesRegex(RuntimeError, '未匹配到.*图片'):
             game.confirm_escape_menu(retry_count=3, retry_interval=0.1)
 
         self.assertEqual(game.press.call_args_list, [call('esc')] * 3)
-        self.assertEqual(game.read_region_text.call_count, 3)
+        self.assertEqual(game.wait_for_image.call_count, 3)
         self.assertEqual(sleep.call_args_list, [call(0.1)] * 3)
 
     @patch('select_pets.time.sleep')
@@ -179,11 +181,52 @@ class ChallengeFlowTests(unittest.TestCase):
 
         save.assert_not_called()
 
-    def test_selection_screen_waits_for_start_challenge_button_text(self):
+    def test_selection_screen_waits_for_start_challenge_image(self):
         game = object.__new__(Game)
-        game.wait_for_text = Mock()
+        game.wait_for_image = Mock()
         game.wait_for_selection_screen()
-        game.wait_for_text.assert_called_once_with('start_challenge', '开始挑战')
+        game.wait_for_image.assert_called_once_with('start_challenge', '开始挑战.png')
+
+    @patch('select_pets.pag.locate', return_value=(1, 2, 3, 4))
+    @patch('select_pets.calibration.capture_visible_client')
+    @patch('select_pets.Image.open')
+    def test_wait_for_image_uses_region_and_configured_confidence(
+            self, open_image, capture, locate):
+        game = object.__new__(Game)
+        game.ensure_ready = Mock()
+        game.hwnd = 123
+        game.size = (40, 30)
+        game.regions = {'challenge_retry': (5, 6, 25, 20)}
+        game.image_match_confidence = 0.73
+        game.ocr_poll_interval = 0.1
+        screenshot = Image.new('RGB', game.size)
+        template = Image.new('RGB', (5, 4))
+        capture.return_value = screenshot
+        open_image.return_value = template
+        match = game.wait_for_image('challenge_retry', '重新挑战本间.png')
+
+        self.assertEqual(match, (1, 2, 3, 4))
+        open_image.assert_called_once_with(select_pets.IMAGE_ASSET_DIR / '重新挑战本间.png')
+        locate.assert_called_once_with(template, screenshot.crop((5, 6, 25, 20)), confidence=0.73)
+
+    @patch('select_pets.time.sleep')
+    @patch('select_pets.time.monotonic', side_effect=(0, 0, 2))
+    @patch('select_pets.pag.locate', return_value=None)
+    @patch('select_pets.calibration.capture_visible_client')
+    @patch('select_pets.Image.open')
+    def test_wait_for_image_raises_typed_timeout(self, open_image, capture, _locate, _clock, _sleep):
+        game = object.__new__(Game)
+        game.ensure_ready = Mock()
+        game.hwnd = 123
+        game.size = (20, 10)
+        game.regions = {'challenge_retry': (0, 0, 20, 10)}
+        game.image_match_confidence = 0.8
+        game.ocr_poll_interval = 0.1
+        capture.return_value = Image.new('RGB', game.size)
+        open_image.return_value = Image.new('RGB', (5, 2))
+
+        with self.assertRaises(select_pets.ImageMatchTimeoutError):
+            game.wait_for_image('challenge_retry', '重新挑战本间.png', timeout=1)
 
     @patch('select_pets.time.sleep')
     @patch('select_pets.pyinput.click')

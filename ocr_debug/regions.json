@@ -43,22 +43,22 @@
       "height": 64
     },
     "start_challenge": {
-      "left": 1289,
-      "top": 864,
-      "width": 468,
-      "height": 74
+      "left": 1319,
+      "top": 878,
+      "width": 396,
+      "height": 53
     },
     "challenge_dismiss": {
-      "left": 881,
-      "top": 1007,
-      "width": 159,
-      "height": 54
+      "left": 887,
+      "top": 1023,
+      "width": 143,
+      "height": 30
     },
     "challenge_retry": {
-      "left": 886,
-      "top": 697,
-      "width": 247,
-      "height": 71
+      "left": 901,
+      "top": 711,
+      "width": 214,
+      "height": 45
     },
     "challenge_edit_team": {
       "left": 584,
@@ -67,10 +67,10 @@
       "height": 71
     },
     "challenge_confirm_team": {
-      "left": 1097,
+      "left": 1091,
       "top": 628,
-      "width": 302,
-      "height": 69
+      "width": 310,
+      "height": 70
     },
     "pet_row_1": {
       "left": 87,

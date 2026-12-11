@@ -12,8 +12,10 @@ import time
 from ctypes import wintypes
 from dataclasses import dataclass
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 import pydirectinput as pyinput
+import pyautogui as pag
 import numpy as np
 from PIL import Image, ImageOps
 
@@ -24,6 +26,23 @@ from ocr_config import DEFAULT_PET_NAME_CONFIDENCE, create_cnocr_engine
 GOAL = 50
 DEFAULT_PAGE_TURN_INTERVAL = 0.1
 DEFAULT_PET_SCROLL_DURATION = 0.5
+DEFAULT_IMAGE_MATCH_CONFIDENCE = 0.8
+IMAGE_ASSET_DIR = calibration.ROOT / 'src'
+
+
+class ImageMatchTimeoutError(RuntimeError):
+    """Raised when a reference image is not found before the matching timeout."""
+
+
+def image_search_crop(screenshot, region, template_size):
+    """Expand a calibrated label crop around its center to fit a full button template."""
+    left, top, right, bottom = region
+    width = min(screenshot.width, max(right - left, template_size[0]))
+    height = min(screenshot.height, max(bottom - top, template_size[1]))
+    center_x, center_y = (left + right) // 2, (top + bottom) // 2
+    x0 = max(0, min(screenshot.width - width, center_x - width // 2))
+    y0 = max(0, min(screenshot.height - height, center_y - height // 2))
+    return screenshot.crop((x0, y0, x0 + width, y0 + height))
 DEFAULT_CHALLENGE_DELAYS = {
     'entry_delay': 0.2,
     'forward_duration': 1.0,
@@ -70,7 +89,7 @@ COLUMNS = 5
 CHINESE = re.compile(r'[\u3400-\u9fff]')
 NAME = re.compile(r'[\u3400-\u9fff·・]+')
 PREFIXES = re.compile(r'^(?:(?:异色|星彩))+')
-PROGRESS_PATH = calibration.ROOT / 'pet_progress.json'
+PROGRESS_PATH = calibration.ROOT / 'pet_data.json'
 _OCR_ENGINE = None
 DEBUG_LOG_PATH = calibration.OUT_DIR / 'challenge.log'
 
@@ -292,10 +311,7 @@ def load_config(path, target_size=None):
     return window['title'], (width, height), regions
 
 
-def load_progress(path):
-    if not path.exists():
-        return {}
-    raw = json.loads(path.read_text(encoding='utf-8-sig'))
+def _normalize_progress(raw):
     if not isinstance(raw, dict):
         raise ValueError('进度文件应为宠物名称到已释放次数的 JSON 对象。')
     progress = {}
@@ -307,15 +323,51 @@ def load_progress(path):
     return progress
 
 
-def save_progress(path, progress):
-    """Atomically save normalized pet-name counts without changing any counts."""
+def load_pet_data(path):
+    try:
+        data = json.loads(path.read_text(encoding='utf-8-sig'))
+    except FileNotFoundError:
+        data = {'schema_version': 1, 'initialized': False, 'records': [], 'progress': {}}
+        if path == PROGRESS_PATH:
+            legacy_index = calibration.OUT_DIR / 'pet_index.json'
+            legacy_progress = calibration.ROOT / 'pet_progress.json'
+            if legacy_index.exists() or legacy_progress.exists():
+                if legacy_index.exists():
+                    data.update(load_pet_data(legacy_index))
+                if legacy_progress.exists():
+                    data['progress'] = json.loads(legacy_progress.read_text(encoding='utf-8-sig'))
+                _normalize_progress(data['progress'])
+                save_pet_data(path, data)
+    if (not isinstance(data, dict) or data.get('schema_version') != 1
+            or not isinstance(data.get('records'), list)):
+        raise ValueError('宠物数据格式无效。')
+    return data
+
+
+def save_pet_data(path, data):
+    """Replace the pet data file after writing the full document."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(path.name + '.tmp')
-    temporary.write_text(
-        json.dumps(progress, ensure_ascii=False, indent=2) + '\n',
-        encoding='utf-8',
-    )
-    temporary.replace(path)
+    temporary = None
+    try:
+        with NamedTemporaryFile(mode='w', encoding='utf-8', dir=path.parent,
+                                prefix=path.name + '.', suffix='.tmp', delete=False) as stream:
+            temporary = Path(stream.name)
+            json.dump(data, stream, ensure_ascii=False, indent=2)
+            stream.write('\n')
+        temporary.replace(path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
+def load_progress(path):
+    return _normalize_progress(load_pet_data(path).get('progress', {}))
+
+
+def save_progress(path, progress):
+    data = load_pet_data(path)
+    data['progress'] = progress
+    save_pet_data(path, data)
 
 
 class Game:
@@ -323,6 +375,7 @@ class Game:
     shift_tap_interval = DEFAULT_CHALLENGE_DELAYS['shift_tap_interval']
     ocr_poll_interval = DEFAULT_CHALLENGE_DELAYS['ocr_poll_interval']
     ocr_wait_timeout = DEFAULT_CHALLENGE_DELAYS['ocr_wait_timeout']
+    image_match_confidence = DEFAULT_IMAGE_MATCH_CONFIDENCE
 
     def __init__(self, hwnd, size, regions, ocr_engine, progress_path, progress):
         self.hwnd = hwnd
@@ -396,8 +449,49 @@ class Game:
         )
 
     def wait_for_selection_screen(self):
-        """Wait until CnOCR recognizes the start-challenge label in its button region."""
-        self.wait_for_text('start_challenge', '开始挑战')
+        """Wait until the start-challenge reference image appears in its region."""
+        print('正在等待「开始挑战」图片匹配…', flush=True)
+        self.wait_for_image('start_challenge', '开始挑战.png')
+        print('「开始挑战」图片已匹配，已确认选宠界面。', flush=True)
+
+    def wait_for_image(self, region, filename, timeout=None):
+        """Wait for a reference image to match inside a calibrated client region."""
+        if not math.isfinite(self.image_match_confidence) or not 0 <= self.image_match_confidence <= 1:
+            raise ValueError('图片匹配置信度必须在 0 到 1 之间。')
+        template_path = IMAGE_ASSET_DIR / filename
+        if not template_path.is_file():
+            raise RuntimeError(f'找不到图片匹配素材：{template_path}')
+        template = Image.open(template_path).convert('RGB')
+        deadline = time.monotonic() + (self.ocr_wait_timeout if timeout is None else timeout)
+        last_match = None
+        while time.monotonic() < deadline:
+            self.ensure_ready()
+            screenshot = calibration.capture_visible_client(self.hwnd)
+            if screenshot.size != self.size:
+                raise RuntimeError('游戏客户区分辨率改变，请停止操作并重新运行。')
+            crop = image_search_crop(screenshot, self.regions[region], template.size)
+            try:
+                last_match = pag.locate(
+                    template, crop, confidence=self.image_match_confidence,
+                )
+            except pag.ImageNotFoundException:
+                last_match = None
+            if last_match is not None:
+                if self.debug:
+                    logging.getLogger('select_pets').info(
+                        'image match region=%s file=%s confidence=%.3f match=%s',
+                        region, filename, self.image_match_confidence, last_match,
+                    )
+                return last_match
+            time.sleep(self.ocr_poll_interval)
+        raise ImageMatchTimeoutError(
+            f'等待图片「{filename}」在区域「{region}」匹配超时 '
+            f'（置信度 {self.image_match_confidence:.2f}）。'
+        )
+
+    def click_region_center(self, region):
+        """Click the calibrated center of a button after its image gate succeeds."""
+        self.click(self.center(region))
 
     def press(self, key):
         self.ensure_ready()
@@ -405,7 +499,7 @@ class Game:
 
     def confirm_escape_menu(self, retry_count=DEFAULT_ESC_RETRY_COUNT,
                             retry_interval=DEFAULT_CHALLENGE_DELAYS['esc_retry_interval']):
-        """Send Esc until OCR confirms the retry button is visible, or fail safely."""
+        """Send Esc until the retry reference image appears, or fail safely."""
         if type(retry_count) is not int or retry_count < 1:
             raise ValueError('Esc 重试次数必须是大于 0 的整数。')
         if not math.isfinite(retry_interval) or retry_interval <= 0:
@@ -413,18 +507,17 @@ class Game:
         for attempt in range(1, retry_count + 1):
             self.press('esc')
             time.sleep(retry_interval)
-            text = self.read_region_text('challenge_retry')
-            if getattr(self, 'debug', False):
-                logging.getLogger('select_pets').info(
-                    'escape menu check attempt=%s/%s text=%r', attempt, retry_count, text,
-                )
-            if '重新挑战本间' in text:
+            try:
+                self.wait_for_image('challenge_retry', '重新挑战本间.png', timeout=retry_interval)
+            except ImageMatchTimeoutError:
+                pass
+            else:
                 print(f'已确认 Esc 菜单（第 {attempt}/{retry_count} 次）。', flush=True)
                 return
             if attempt < retry_count:
-                print(f'第 {attempt}/{retry_count} 次 Esc 后未识别到「重新挑战本间」，将重试。', flush=True)
+                print(f'第 {attempt}/{retry_count} 次 Esc 后图片未匹配到「重新挑战本间」，将重试。', flush=True)
         raise RuntimeError(
-            f'连续发送 {retry_count} 次 Esc 后，仍未识别到「重新挑战本间」；已停止，未更新本轮进度。'
+            f'连续发送 {retry_count} 次 Esc 后，仍未匹配到「重新挑战本间」图片；已停止，未更新本轮进度。'
         )
 
     def walk_forward(self, entry_delay, forward_duration):
@@ -701,12 +794,13 @@ def run_challenges(game, records, chosen, targets, smart, page_turn_interval, co
             print(f'本轮进度已保存：{counts}', flush=True)
             if team_finished:
                 break
-            game.click_challenge_button('challenge_retry', '重新挑战本间')
+            game.click_region_center('challenge_retry')
 
-        game.click_challenge_button('challenge_edit_team', '编队调整')
+        game.click_region_center('challenge_edit_team')
         if interface_load_delay:
             time.sleep(interface_load_delay)
-        game.click_challenge_button('challenge_confirm_team', '确认')
+        game.wait_for_image('challenge_confirm_team', '确认.png')
+        game.click_region_center('challenge_confirm_team')
         game.wait_for_selection_screen()
         if not ordered_task_names(records, game.progress, targets):
             print('所有可匹配的宠物任务已完成。', flush=True)
@@ -720,7 +814,7 @@ def main():
 
     parser = argparse.ArgumentParser(description='按宠物网格位置选宠并循环挑战，直到任务进度达标。')
     parser.add_argument('--regions', type=Path, default=calibration.CONFIG_PATH)
-    parser.add_argument('--progress', type=Path, default=PROGRESS_PATH)
+    parser.add_argument('--pet-data', '--progress', dest='pet_data', type=Path, default=PROGRESS_PATH)
     parser.add_argument('--target', action='append', default=[], help='保留的任务筛选选项。')
     parser.add_argument('--max-pages', type=int, default=20)
     parser.add_argument('--window-title', help='由 GUI 选择的游戏窗口标题。')
@@ -728,6 +822,8 @@ def main():
     parser.add_argument('--debug', action='store_true', help='在 ocr_debug 保存运行日志和 OCR 裁剪图。')
     parser.add_argument('--page-turn-interval', '--delay', dest='page_turn_interval', type=float,
                         default=DEFAULT_PAGE_TURN_INTERVAL)
+    parser.add_argument('--image-match-confidence', type=float,
+                        default=DEFAULT_IMAGE_MATCH_CONFIDENCE)
     for key, default in DEFAULT_CHALLENGE_DELAYS.items():
         parser.add_argument('--' + key.replace('_', '-'), type=float, default=default)
     parser.add_argument('--esc-retry-count', type=int, default=DEFAULT_ESC_RETRY_COUNT)
@@ -749,13 +845,16 @@ def main():
             raise ValueError(DELAY_VALIDATION_MESSAGE)
         if args.esc_retry_count < 1:
             raise ValueError('--esc-retry-count 必须是大于 0 的整数。')
+        if not math.isfinite(args.image_match_confidence) or not 0 <= args.image_match_confidence <= 1:
+            raise ValueError('--image-match-confidence 必须在 0 到 1 之间。')
         title, _calibration_size, calibrated_regions = load_config(args.regions)
         missing = [label for name, label in calibration.CHALLENGE_REGIONS if name not in calibrated_regions]
         if missing:
             raise ValueError('请先在设置中标定挑战区域：' + '、'.join(missing))
-        progress = load_progress(args.progress)
+        progress = load_progress(args.pet_data)
+        print('正在加载 OCR 模型…', flush=True)
         ocr_engine = get_ocr_engine()
-        index = pet_initializer.load_index()
+        index = pet_initializer.load_index(args.pet_data)
         if index['window']['title'] != title:
             raise ValueError('初始化索引与区域标定窗口不匹配，请重新初始化。')
         targets = {normalize(name) for name in args.target}
@@ -785,12 +884,14 @@ def main():
             raise RuntimeError(str(error)) from error
         if calibration.foreground_window() != hwnd:
             raise RuntimeError('游戏窗口置前后未能保持前台状态，已取消任务。')
+        print('已确认游戏窗口在前台，正在读取客户区标定。', flush=True)
         _title, _size, regions = load_config(args.regions, target_size=size)
         index_size = calibration.validate_resolution((
             index['window']['client_width'], index['window']['client_height']
         ))
-        game = Game(hwnd, size, regions, ocr_engine, args.progress, progress)
+        game = Game(hwnd, size, regions, ocr_engine, args.pet_data, progress)
         game.debug = args.debug
+        game.image_match_confidence = args.image_match_confidence
         game.pet_scroll_down_delay = challenge_delays.pop('pet_scroll_down_delay')
         game.pet_scroll_duration = challenge_delays.pop('pet_scroll_duration')
         game.shift_tap_interval = challenge_delays.pop('shift_tap_interval')

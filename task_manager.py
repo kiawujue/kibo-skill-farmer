@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ctypes
 import json
+import math
 import os
 import queue
 import re
@@ -351,6 +352,7 @@ class TaskManager:
             'capture_settle_delay': calibration.DEFAULT_CAPTURE_SETTLE_DELAY,
             **select_pets.DEFAULT_CHALLENGE_DELAYS,
             'esc_retry_count': select_pets.DEFAULT_ESC_RETRY_COUNT,
+            'image_match_confidence': select_pets.DEFAULT_IMAGE_MATCH_CONFIDENCE,
             'debug': False,
             'stop_hotkey': DEFAULT_STOP_HOTKEY,
         }
@@ -368,9 +370,15 @@ class TaskManager:
                     if key in data
                 ]
                 data['recognition_delay'] = max(legacy_recognition_delays, default=defaults['recognition_delay'])
+            image_match_confidence = float(data.get(
+                'image_match_confidence', defaults['image_match_confidence']))
+            if (not math.isfinite(image_match_confidence)
+                    or not 0 <= image_match_confidence <= 1):
+                raise ValueError
             delays = {
                 key: float(data.get(key, defaults[key]))
-                for key in defaults if key not in ('stop_hotkey', 'debug', 'esc_retry_count')
+                for key in defaults if key not in (
+                    'stop_hotkey', 'debug', 'esc_retry_count', 'image_match_confidence')
             }
             if any(not select_pets.valid_delay(key, delay) for key, delay in delays.items()):
                 raise ValueError
@@ -385,6 +393,7 @@ class TaskManager:
             return {
                 **defaults, **delays, 'esc_retry_count': esc_retry_count,
                 'debug': debug, 'stop_hotkey': stop_hotkey,
+                'image_match_confidence': image_match_confidence,
             }
         except (OSError, ValueError, TypeError, json.JSONDecodeError):
             return defaults
@@ -474,7 +483,13 @@ class TaskManager:
                 ttk.Label(fields_frame, text=label).grid(row=row, column=0, sticky='w', padx=(0, 8), pady=3)
                 ttk.Entry(fields_frame, textvariable=delay_vars[key], width=7).grid(row=row, column=1, sticky='w')
         hotkey_frame = ttk.Frame(frame)
-        hotkey_frame.grid(row=1, column=0, columnspan=4, sticky='w', pady=(4, 10))
+        image_confidence_frame = ttk.Frame(frame)
+        image_confidence_frame.grid(row=1, column=0, columnspan=4, sticky='w', pady=(4, 4))
+        ttk.Label(image_confidence_frame, text='界面图片匹配置信度（0～1）').pack(side='left', padx=(0, 8))
+        image_confidence_var = tk.StringVar(value=str(self.settings['image_match_confidence']))
+        ttk.Entry(image_confidence_frame, textvariable=image_confidence_var, width=8).pack(side='left')
+
+        hotkey_frame.grid(row=2, column=0, columnspan=4, sticky='w', pady=(4, 10))
         ttk.Label(hotkey_frame, text='强制停止快捷键').pack(side='left', padx=(0, 8))
         hotkey_var = tk.StringVar(value=self.settings['stop_hotkey'])
         ttk.Entry(hotkey_frame, textvariable=hotkey_var, width=18).pack(side='left')
@@ -485,7 +500,7 @@ class TaskManager:
         confidence_var = self._build_ocr_model_picker(frame, dialog)
 
         ttk.Button(frame, text='编辑识别区…', command=lambda: (region_dialog.deiconify(), region_dialog.lift()),
-        ).grid(row=3, column=0, columnspan=4, sticky='w', pady=(4, 6))
+        ).grid(row=4, column=0, columnspan=4, sticky='w', pady=(4, 6))
 
         editor_shell = ttk.Frame(region_dialog)
         editor_shell.pack(fill='both', expand=True)
@@ -778,9 +793,8 @@ class TaskManager:
                     screenshot_image['title'], screenshot_image['size'], key, rect,
                 )
                 current_regions[key] = saved_rect
-                pet_initializer.INDEX_PATH.unlink(missing_ok=True)
                 self.check_initialized()
-                self.status_var.set(f'已更新截图区域：{region_display_names[key]}；请重新初始化宠物位置。')
+                self.status_var.set(f'已更新截图区域：{region_display_names[key]}。')
             except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as error:
                 messagebox.showerror('保存区域失败', str(error), parent=region_dialog)
                 return
@@ -894,6 +908,9 @@ class TaskManager:
                 stop_hotkey = hotkey_var.get().strip()
                 _parse_hotkey(stop_hotkey)
                 threshold = ocr_config.validate_pet_name_confidence(confidence_var.get())
+                image_match_confidence = float(image_confidence_var.get())
+                if not math.isfinite(image_match_confidence) or not 0 <= image_match_confidence <= 1:
+                    raise ValueError('界面图片匹配置信度必须在 0 到 1 之间。')
             except ValueError as error:
                 messagebox.showwarning('设置无效', str(error), parent=dialog)
                 return
@@ -905,6 +922,7 @@ class TaskManager:
             self.settings.update(delays)
             self.settings['stop_hotkey'] = stop_hotkey
             self.settings['debug'] = debug_var.get()
+            self.settings['image_match_confidence'] = image_match_confidence
             try:
                 existing_settings = json.loads(
                     (calibration.ROOT / 'settings.json').read_text(encoding='utf-8-sig'))
@@ -922,7 +940,7 @@ class TaskManager:
 
     def _build_ocr_model_picker(self, frame, dialog):
         model_frame = ttk.Frame(frame)
-        model_frame.grid(row=2, column=0, columnspan=4, sticky='ew', pady=(0, 10))
+        model_frame.grid(row=3, column=0, columnspan=4, sticky='ew', pady=(0, 10))
         ttk.Label(model_frame, text='CnOCR 识别模型').grid(row=0, column=0, padx=(0, 10), sticky='w')
         rec_combo = ttk.Combobox(model_frame, state='disabled', width=34)
         rec_combo.grid(row=0, column=1, sticky='w')
@@ -1066,7 +1084,7 @@ class TaskManager:
             self.loaded_ok = True
         self.refresh_tasks()
 
-    def save_tasks(self, *, parent=None):
+    def save_tasks(self, *, parent=None, data=None):
         if self.process is not None:
             self.status_var.set('脚本运行期间无法编辑任务进度。')
             return False
@@ -1075,8 +1093,12 @@ class TaskManager:
                                  parent=parent or self.root)
             return False
         try:
-            select_pets.save_progress(PROGRESS_PATH, self.progress)
-        except OSError as error:
+            if data is None:
+                select_pets.save_progress(PROGRESS_PATH, self.progress)
+            else:
+                data['progress'] = self.progress
+                select_pets.save_pet_data(PROGRESS_PATH, data)
+        except (OSError, ValueError, TypeError) as error:
             messagebox.showerror('保存任务失败', str(error), parent=parent or self.root)
             return False
         return True
@@ -1091,30 +1113,24 @@ class TaskManager:
         self._delete_tasks(names)
 
     def _delete_tasks(self, names, *, parent=None):
+        if self.process is not None:
+            self.status_var.set('脚本运行期间无法删除任务。')
+            return False
         if not self.loaded_ok:
             messagebox.showerror('无法删除', '任务文件未能成功读取，为避免覆盖数据，本次不删除。',
                                  parent=parent or self.root)
             return False
 
-        original_progress = self.progress.copy()
+        progress = self.progress.copy()
         for name in names:
-            self.progress.pop(name, None)
-        if not self.save_tasks(parent=parent):
-            self.progress = original_progress
-            self.refresh_tasks()
-            return False
+            progress.pop(name, None)
 
         try:
-            removed_positions = pet_initializer.delete_index_tasks(names)
-        except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as error:
-            self.progress = original_progress
-            try:
-                select_pets.save_progress(PROGRESS_PATH, self.progress)
-            except (OSError, ValueError, TypeError) as rollback_error:
-                error = RuntimeError(f'{error}；恢复任务文件也失败：{rollback_error}')
-            self.refresh_tasks()
+            removed_positions = pet_initializer.delete_index_tasks(names, PROGRESS_PATH, progress=progress)
+        except (OSError, ValueError, KeyError, TypeError) as error:
             messagebox.showerror('删除失败', str(error), parent=parent or self.root)
             return False
+        self.progress = progress
         if self.editing_name in names:
             self.editing_name = None
             self._set_editor_values('', '0')
@@ -1332,18 +1348,19 @@ class TaskManager:
 
     def _commit_preview_index(self, draft, progress):
         """Atomically commit preview edits, sparse-position gaps and task progress."""
-        data = pet_initializer.load_index()
-        data['scan_includes_empty_slots'] = True
-        data['records'] = draft
-        for order, record in enumerate(data['records']):
-            record['scan_order'] = order
-        path = pet_initializer.INDEX_PATH
-        temporary = path.with_name(path.name + '.tmp')
-        temporary.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-        temporary.replace(path)
+        if self.process is not None:
+            self.status_var.set('脚本运行期间无法导入任务。')
+            return False
         try:
-            select_pets.save_progress(PROGRESS_PATH, progress)
-        except (OSError, ValueError, TypeError) as error:
+            data = pet_initializer.load_index()
+            data['scan_includes_empty_slots'] = True
+            data['records'] = draft
+            data['initialized'] = bool(draft)
+            data['progress'] = progress
+            for order, record in enumerate(draft):
+                record['scan_order'] = order
+            select_pets.save_pet_data(PROGRESS_PATH, data)
+        except (OSError, ValueError, KeyError, TypeError) as error:
             messagebox.showerror('导入失败', str(error), parent=self.root)
             return False
         return True
@@ -1442,6 +1459,8 @@ class TaskManager:
 
     def _save_slot_edit(self, name, count):
         """Save a new or edited task after confirming any conflicts."""
+        if self.process is not None or not self.loaded_ok:
+            return
         old_name = self.editing_name if self.editing_slot else None
         old_location = self.editing_location if self.editing_slot else None
         try:
@@ -1449,14 +1468,12 @@ class TaskManager:
         except ValueError as error:
             messagebox.showwarning('位置无效', str(error), parent=self.root)
             return
-        path = pet_initializer.INDEX_PATH
-        temporary = None
         old_progress = self.progress.copy()
         try:
-            data = None
-            if location is not None or old_location is not None or (name != old_name and path.exists()):
-                data = pet_initializer.load_index(path)
-            records = data['records'] if data is not None else []
+            data = select_pets.load_pet_data(PROGRESS_PATH)
+            if data.get('initialized') or location is not None or old_location is not None:
+                data = pet_initializer.load_index(PROGRESS_PATH)
+            records = data['records']
             positions = _position_map(records)
             previous = positions.get(old_location)
             target = positions.get(location)
@@ -1487,28 +1504,16 @@ class TaskManager:
                     target['name'] = name
                 for order, record in enumerate(records):
                     record['scan_order'] = order
-                temporary = path.with_name(path.name + '.tmp')
-                temporary.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
             if old_name and name and old_name != name:
                 self.progress.pop(old_name, None)
             if name or old_name:
                 self.progress[name or old_name] = count
-            if not self.save_tasks():
+            if not self.save_tasks(data=data):
                 self.progress = old_progress
                 return
-            if temporary is not None:
-                try:
-                    temporary.replace(path)
-                except OSError:
-                    self.progress = old_progress
-                    select_pets.save_progress(PROGRESS_PATH, old_progress)
-                    raise
         except (OSError, ValueError, KeyError, TypeError) as error:
             messagebox.showerror('保存任务失败', str(error), parent=self.root)
             return
-        finally:
-            if temporary is not None:
-                temporary.unlink(missing_ok=True)
         self.clear_task_editor()
         self.refresh_tasks()
         self.status_var.set(f'已保存任务，位置为{_location_text(location)}。')
@@ -1723,6 +1728,8 @@ class TaskManager:
             return
         try:
             index = pet_initializer.load_index()
+            if index['window']['title'] != title:
+                raise ValueError('宠物位置索引与当前游戏窗口不匹配。')
             visible_order = [self.tree.item(iid, 'values')[0] for iid in self.tree.get_children()]
             indexed_names = {select_pets.normalize(record['name']) for record in index['records']}
             targets = [select_pets.normalize(name) for name in visible_order
@@ -1733,11 +1740,12 @@ class TaskManager:
             self.check_initialized()
             return
         if not targets:
-            messagebox.showwarning('任务不足', '当前列表中没有未达成的宠物任务。', parent=self.root)
+            messagebox.showwarning('任务不足', '当前显示的列表中没有同时具备位置且进度未满的宠物任务。', parent=self.root)
             return
         command = [sys.executable, str(RUNNER_PATH), '--regions', str(config_path),
-                   '--progress', str(PROGRESS_PATH), '--window-title', selected[1],
-                   '--page-turn-interval', str(self.settings['page_turn_interval'])]
+                   '--pet-data', str(PROGRESS_PATH), '--window-title', selected[1],
+                   '--page-turn-interval', str(self.settings['page_turn_interval']),
+                   '--image-match-confidence', str(self.settings['image_match_confidence'])]
         for key in select_pets.DEFAULT_CHALLENGE_DELAYS:
             command.extend(('--' + key.replace('_', '-'), str(self.settings[key])))
         command.extend(('--esc-retry-count', str(self.settings['esc_retry_count'])))
@@ -1766,15 +1774,19 @@ class TaskManager:
     def read_output(self, process):
         log_path = getattr(self, 'initialization_log_path', None)
         assert process.stdout is not None
+        last_line = ''
         try:
             for line in process.stdout:
                 line = line.rstrip()
+                if line:
+                    last_line = line
                 if log_path:
                     with log_path.open('a', encoding='utf-8') as log:
                         log.write(f'[child] {line}\n')
                 self.messages.put(('log', line))
         except Exception as error:
-            self.messages.put(('log', f'读取子进程输出失败：{error!r}'))
+            last_line = f'读取子进程输出失败：{error!r}'
+            self.messages.put(('log', last_line))
         finally:
             code = process.wait()
             try:
@@ -1784,7 +1796,7 @@ class TaskManager:
                 elif self._stop_requested:
                     select_pets.release_forward_key()
             finally:
-                self.messages.put(('finished', code))
+                self.messages.put(('finished', (code, last_line)))
 
     def poll_messages(self):
         try:
@@ -1793,6 +1805,7 @@ class TaskManager:
                 if kind == 'log' and value:
                     self.status_var.set(value[:180])
                 elif kind == 'finished':
+                    value, last_line = value
                     self.process = None
                     is_initializing = bool(getattr(self, 'is_initializing', False))
                     review_names = (is_initializing and value == 0
@@ -1807,7 +1820,8 @@ class TaskManager:
                     else:
                         end_status = ('脚本已强制停止（管理器仍在运行）' if self._forced_stop_requested else
                                       '任务已停止' if self._stop_requested else
-                                      '任务已结束' if value == 0 else f'任务停止（退出码 {value}）')
+                                       '任务已结束' if value == 0 else
+                                       last_line[:180] or f'任务停止（退出码 {value}）')
                     self._stop_requested = False
                     self._forced_stop_requested = False
                     self._set_running(False, end_status)

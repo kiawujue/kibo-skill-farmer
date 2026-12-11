@@ -5,11 +5,11 @@ Windows 桌面工具。使用 CnOCR 识别奇波名称和挑战界面，自动�
 ## 安装与启动
 
 1. 在 GitHub 仓库页面选择 **Code → Download ZIP**，下载后解压。
-2. 安装 Python 3.11。在解压后的项目目录双击 **setup.bat**。脚本会创建项目专用的 `.venv` 并安装项目依赖、CnOCR、ONNX Runtime GPU 及 CUDA/cuDNN Python 运行库。若默认 PyPI 索引连接失败，会自动改用清华 PyPI 镜像；若两者都失败，窗口会显示错误并保持打开。
+2. 安装 Python 3.11。在解压后的项目目录双击 **setup.bat**。脚本会安装 Pillow、PyAutoGUI 和 OpenCV（用于带置信度的界面图片匹配）、CnOCR、ONNX Runtime GPU 及 CUDA/cuDNN Python 运行库。若默认 PyPI 索引连接失败，会自动改用清华 PyPI 镜像；若两者都失败，窗口会显示错误并保持打开。
 
    ```powershell
    py -3 -m venv .venv
-   .venv\Scripts\python.exe -m pip install -r requirements.txt
+   .venv\Scripts\python.exe -m pip install Pillow pyautogui opencv-python pydirectinput_rgx onnxruntime-gpu "cnocr[ort-gpu]" "cnstd[ort-gpu]"
    ```
 
 3. 双击 `run.bat`，或在同一目录运行 `.venv\Scripts\python.exe app.py`。`run.bat` 会优先使用 `.venv` 中的 Python。
@@ -59,10 +59,11 @@ Windows 桌面工具。使用 CnOCR 识别奇波名称和挑战界面，自动�
 - **滚轮时间**控制一次 `-10` 滚动分散发送的时长，初始化扫描和任务选宠共用；例如 `0.5` 秒会在约半秒内分 10 次发送。
 - **切换等待**控制各角色槽位的停留时间，**Q 连按间隔**控制每次点按 Q 后的等待时间。
 - **Esc 重试间隔**和**Esc 最大尝试次数**控制菜单确认重试节奏；次数耗尽仍未识别到重试按钮时任务会停止，不记本轮进度。
+- **界面图片匹配置信度**控制 Esc 后重试按钮、编队确认按钮及返回主页按钮的图片匹配阈值，默认 `0.8`；图片素材放在 `src` 目录。
 - 启动后找不到游戏窗口时，确认游戏未最小化，回到主界面点 **刷新** 并重新选择窗口。
 - 初始化前请在“编辑识别区”中分别框选宠物栏 6 行（每行从左到右覆盖 5 个名字）；前 4 行在列表顶部标定，后 2 行在滚动到底部后标定。程序会按每行平均切成 5 格，再逐格检测并识别文字。设置中的宠物名称最低置信度默认为 0.80，低于阈值的结果显示为 `(空)`。
 - 初始化识别不准时，检查 6 个行框是否完整覆盖名字，再适当增加 **初次延迟**、**切页延迟**或**滚轮延迟**。
 - 编队确认后停在选角界面时，检查“开始挑战”区域是否包含完整文字，程序用该按钮的 OCR 结果确认已回到选角界面。
 - 重新标定截图区域后，请再执行一次 **初始化**。排查 OCR 问题时可以在设置中开启 **debug**，运行日志和裁剪图会写入 `ocr_debug` 目录。
 
-任务进度保存在 `pet_progress.json`，例如重装工具前可备份这个文件。区域标定和初始化索引分别保存在 `ocr_debug/regions.json` 和 `ocr_debug/pet_index.json`。
+宠物位置和任务进度统一保存在项目根目录的 `pet_data.json`，重装工具前可备份此文件。区域标定保存在 `ocr_debug/regions.json`。
