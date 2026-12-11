@@ -33,13 +33,18 @@ REGIONS = [
     ("pet_page_left_arrow", "框选：宠物栏左切换箭头"),
     ("pet_page_arrow", "框选：宠物栏切换箭头（通常框右箭头即可）"),
     ("pet_page_number", "框选：宠物栏编号（例如 1号、13号）"),
-    ("pet_list", "框选：左侧宠物栏上半部分区域（包含可见名称标签）"),
+    ("pet_row_1", "框选：宠物栏第 1 行（左到右完整覆盖 5 个名字）"),
+    ("pet_row_2", "框选：宠物栏第 2 行（左到右完整覆盖 5 个名字）"),
+    ("pet_row_3", "框选：宠物栏第 3 行（左到右完整覆盖 5 个名字）"),
+    ("pet_row_4", "框选：宠物栏第 4 行（左到右完整覆盖 5 个名字）"),
+    ("pet_row_5", "框选：宠物栏第 5 行（左到右完整覆盖 5 个名字）"),
+    ("pet_row_6", "框选：宠物栏第 6 行（左到右完整覆盖 5 个名字）"),
     ("slot_1", "框选：1号角色旁的宠物槽位"),
     ("slot_2", "框选：2号角色旁的宠物槽位"),
     ("slot_3", "框选：3号角色旁的宠物槽位"),
     ("start_challenge", "框选：开始挑战按钮"),
 ]
-BOTTOM_ROWS = [("pet_list_bottom_rows", "框选：滚动到底部后新露出的两行，包含名称标签")]
+BOTTOM_ROWS = []
 CHALLENGE_REGIONS = [
     ('challenge_dismiss', '点击任意处关闭'),
     ('challenge_retry', '重新挑战本间'),
@@ -627,11 +632,10 @@ def run_ocr(image_path: Path) -> tuple[str, str]:
             _OCR_ENGINE = create_cnocr_engine()
         except RuntimeError as error:
             return f'{error}；请确认已在本程序使用的环境中安装 CnOCR。', ''
-    results = _OCR_ENGINE.ocr(str(image_path))
-    text = '\n'.join(
-        item['text'].strip() for item in results
-        if isinstance(item, dict) and item.get('text', '').strip()
-    )
+    result = _OCR_ENGINE.ocr_for_single_line(str(image_path))
+    if isinstance(result, list):
+        result = result[0] if result else {}
+    text = result.get('text', '').strip() if isinstance(result, dict) else ''
     return 'CnOCR', text
 
 
@@ -648,14 +652,16 @@ def main():
         if first_capture is None:
             return
         target, image = first_capture
-        regions = RegionPicker(root, image, REGIONS).pick()
+        bottom_definitions = REGIONS[7:9]
+        first_definitions = REGIONS[:7] + REGIONS[9:]
+        regions = RegionPicker(root, image, first_definitions).pick()
         if regions is None:
             return
-        second_capture = choose_capture(root, target, image.size)
-        if second_capture is None:
+        bottom_capture = choose_capture(root, target, image.size)
+        if bottom_capture is None:
             return
-        _, bottom_image = second_capture
-        bottom_regions = RegionPicker(root, bottom_image, BOTTOM_ROWS).pick()
+        _, bottom_image = bottom_capture
+        bottom_regions = RegionPicker(root, bottom_image, bottom_definitions).pick()
         if bottom_regions is None:
             return
         save_report(root, target[1], image, bottom_image, regions | bottom_regions)
@@ -677,7 +683,7 @@ def save_report(root, title, image, bottom_image, regions):
         "ocr": {},
     }
     for name, rect in regions.items():
-        source = bottom_image if name == BOTTOM_ROWS[0][0] else image
+        source = bottom_image if name in {'pet_row_5', 'pet_row_6'} else image
         left, top, width, height = (rect[key] for key in ("left", "top", "width", "height"))
         crop = source.crop((left, top, left + width, top + height))
         path = OUT_DIR / f"{timestamp}_{name}.png"

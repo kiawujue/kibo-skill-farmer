@@ -18,7 +18,7 @@ import numpy as np
 from PIL import Image, ImageOps
 
 import ocr_region_check as calibration
-from ocr_config import create_cnocr_engine
+from ocr_config import DEFAULT_PET_NAME_CONFIDENCE, create_cnocr_engine
 
 
 GOAL = 50
@@ -70,6 +70,8 @@ class Pet:
     name: str
     point: tuple[int, int]
     confidence: float
+    row: int = 1
+    column: int = 1
 
 
 def get_ocr_engine():
@@ -81,63 +83,145 @@ def get_ocr_engine():
 
 
 def read_pets(image, box, ocr_engine=None, rows=4, *, on_label=None):
-    """Read the 4x5 or 2x5 grid and optionally report each crop and raw OCR result."""
+    """Split the selected region evenly into a 4x5 or 2x5 grid and OCR every cell."""
     if rows not in (2, 4):
         raise ValueError('宠物栏 OCR 网格行数只能是 2 或 4。')
     x, y, right, bottom = box
     pets = []
     chinese_seen = False
+    cells = []
     cell_width = right - x
     cell_height = bottom - y
-    # The calibrated bottom viewport starts slightly higher within each row.
-    label_top_percent, label_bottom_percent = (73, 89) if rows == 2 else (66, 84)
     for row in range(rows):
         cell_top = y + cell_height * row // rows
         cell_bottom = y + cell_height * (row + 1) // rows
         for column in range(COLUMNS):
             cell_left = x + cell_width * column // COLUMNS
             cell_right = x + cell_width * (column + 1) // COLUMNS
-            cell_w = cell_right - cell_left
-            cell_h = cell_bottom - cell_top
-
-            # The pet name is the small plaque below the sprite. Exclude the
-            # sprite, level/crown badges and neighboring cells from OCR.
-            label_left = cell_left + cell_w * 3 // 100
-            label_top = cell_top + cell_h * label_top_percent // 100
-            label_right = cell_right - cell_w * 3 // 100
-            label_bottom = cell_top + cell_h * label_bottom_percent // 100
-            label_box = (label_left, label_top, label_right, label_bottom)
+            label_box = (cell_left, cell_top, cell_right, cell_bottom)
             label = image.crop(label_box)
-            result = ocr_text(label, ocr_engine)
-            raw_text = result.get('text') or ''
-            has_chinese = bool(CHINESE.search(raw_text))
-            chinese_seen |= has_chinese
-            text = re.sub(r'[‐‑‒–—−-]', '·', raw_text.strip())
-            name = normalize(text)
-            if not text:
-                rejection_reason = 'empty_text'
-            elif not NAME.fullmatch(''.join(text.split())):
-                rejection_reason = 'invalid_name_characters'
-            elif len(CHINESE.findall(name)) < 2:
-                rejection_reason = 'fewer_than_two_chinese_characters'
-            else:
-                rejection_reason = None
-            if on_label is not None:
-                on_label(label, {
-                    'row': row + 1,
-                    'column': column + 1,
-                    'box': label_box,
-                    'raw_text': raw_text,
-                    'score': float(result.get('score', 0.0)),
-                    'has_chinese': has_chinese,
-                    'accepted_name': name if rejection_reason is None else None,
-                    'rejection_reason': rejection_reason,
-                })
-            if rejection_reason is not None:
-                continue
-            point = ((label_left + label_right) // 2, (label_top + label_bottom) // 2)
-            pets.append(Pet(name, point, float(result.get('score', 0.0)) * 100))
+            cells.append((row, column, label_box, label))
+
+    engine = ocr_engine or get_ocr_engine()
+    # Keep full-cell detection: nameplates are not at a consistent enough
+    # vertical position to crop blindly. The detector filters text by position.
+    results = [ocr_cell(label, engine) for _row, _column, _box, label in cells]
+
+    for (row, column, label_box, label), result in zip(cells, results):
+        raw_text = result.get('text') or ''
+        has_chinese = bool(CHINESE.search(raw_text))
+        chinese_seen |= has_chinese
+        text = re.sub(r'[‐‑‒–—−-]', '·', raw_text.strip())
+        name = normalize(text)
+        if not text:
+            rejection_reason = 'empty_text'
+        elif not NAME.fullmatch(''.join(text.split())):
+            rejection_reason = 'invalid_name_characters'
+        elif len(CHINESE.findall(name)) < 2:
+            rejection_reason = 'fewer_than_two_chinese_characters'
+        else:
+            rejection_reason = None
+        if on_label is not None:
+            on_label(label, {
+                'row': row + 1,
+                'column': column + 1,
+                'box': label_box,
+                'raw_text': raw_text,
+                'score': float(result.get('score', 0.0)),
+                'has_chinese': has_chinese,
+                'accepted_name': name if rejection_reason is None else None,
+                'rejection_reason': rejection_reason,
+            })
+        if rejection_reason is not None:
+            continue
+        cell_left, cell_top, cell_right, cell_bottom = label_box
+        point = ((cell_left + cell_right) // 2, (cell_top + cell_bottom) // 2)
+        pets.append(Pet(name, point, float(result.get('score', 0.0)) * 100,
+                        row + 1, column + 1))
     return sorted(pets, key=lambda pet: (pet.point[1], pet.point[0])), chinese_seen
+
+
+def read_pet_line(image, box, ocr_engine=None, *, on_label=None, row_number=1,
+                  min_confidence=DEFAULT_PET_NAME_CONFIDENCE):
+    """Detect and recognize text in each name cell of a calibrated row."""
+    engine = ocr_engine or get_ocr_engine()
+    x, y, right, bottom = box
+    width = right - x
+    pets = []
+    chinese_seen = False
+    for column in range(COLUMNS):
+        left = x + width * column // COLUMNS
+        cell_right = x + width * (column + 1) // COLUMNS
+        cell_box = (left, y, cell_right, bottom)
+        cell = image.crop(cell_box)
+        result = ocr_cell(cell, engine, name_only=True, min_confidence=min_confidence)
+        raw_text = result.get('text') or ''
+        score = float(result.get('score', 0.0))
+        meets_threshold = min_confidence <= score <= 1
+        has_chinese = meets_threshold and bool(CHINESE.search(raw_text))
+        chinese_seen |= has_chinese
+        text = re.sub(r'[‐‑‒–—−-]', '·', raw_text.strip())
+        name = normalize(text)
+        if raw_text and not meets_threshold:
+            reason = 'below_confidence_threshold'
+        elif not NAME.fullmatch(''.join(text.split())) or len(CHINESE.findall(name)) < 2:
+            reason = 'invalid_or_short_name'
+        else:
+            reason = None
+        if on_label is not None:
+            on_label(cell, {
+                'row': row_number, 'column': column + 1, 'box': cell_box,
+                'raw_text': raw_text, 'score': score,
+                'has_chinese': has_chinese,
+                'accepted_name': name if reason is None else None,
+                'rejection_reason': reason or '',
+            })
+        if reason is None:
+            point = ((cell_box[0] + cell_box[2]) // 2, (y + bottom) // 2)
+            pets.append(Pet(name, point, score * 100, row_number, column + 1))
+    return pets, chinese_seen
+
+
+def ocr_cell(image, ocr_engine=None, *, name_only=False, min_confidence=0.0):
+    """Detect and recognize text in a name crop or a full pet cell."""
+    engine = ocr_engine or get_ocr_engine()
+    gray = ImageOps.autocontrast(ImageOps.grayscale(image))
+    enlarged = gray.resize((max(1, gray.width * 3), max(1, gray.height * 3)), Image.Resampling.LANCZOS)
+    padded = ImageOps.expand(enlarged, border=8, fill=255).convert('RGB')
+    result = engine.ocr(np.asarray(padded, dtype=np.uint8))
+    if isinstance(result, dict):
+        result = result.get('res', result.get('results', []))
+    if not isinstance(result, list):
+        return {}
+
+    candidates = []
+    nameplate_y = padded.height * 0.4
+    for item in result:
+        if not isinstance(item, dict):
+            continue
+        text = item.get('text') or ''
+        score = float(item.get('score', 0.0))
+        # CnOCR may return NumPy arrays for polygon coordinates; avoid boolean
+        # evaluation of the array when selecting between alternate fields.
+        box = item.get('position')
+        if box is None:
+            box = item.get('box')
+        # CnOCR returns positions in the supplied (enlarged and padded) image
+        # coordinate system. Nameplates are near the lower part of each cell.
+        if not name_only and box is not None and len(box) > 0:
+            try:
+                center_y = sum(float(point[1]) for point in box) / len(box)
+            except (TypeError, ValueError, IndexError):
+                center_y = image.height / 2
+            if center_y < nameplate_y:
+                continue
+        candidates.append((text, score))
+
+    if not candidates:
+        return {}
+    text, score = max(candidates, key=lambda item: (
+        min_confidence <= item[1] <= 1, len(CHINESE.findall(item[0])), item[1]))
+    return {'text': text, 'score': score}
 
 
 def ocr_text(image, ocr_engine=None):
@@ -178,13 +262,13 @@ def load_config(path, target_size=None):
         x, y, w, h = (rect[key] for key in ('left', 'top', 'width', 'height'))
         if not all(type(value) is int for value in (x, y, w, h)) or not (
             0 <= x < x + w <= width and 0 <= y < y + h <= height
-        ) or (name.startswith('pet_list') and w < COLUMNS):
+        ) or (name.startswith('pet_row_') and w < COLUMNS):
             raise ValueError(f'选区 {name} 超出客户区或尺寸无效。')
         regions[name] = (x, y, x + w, y + h)
     if target_size is not None:
         target_size = calibration.validate_resolution(tuple(target_size))
         regions = calibration.scale_regions(regions, (width, height), target_size)
-        if any(name.startswith('pet_list') and rect[2] - rect[0] < COLUMNS
+        if any(name.startswith('pet_row_') and rect[2] - rect[0] < COLUMNS
                for name, rect in regions.items()):
             raise ValueError('选区缩放后宠物列表宽度不足，无法执行 OCR。')
         width, height = target_size
@@ -345,7 +429,7 @@ class Game:
 
     def scroll_down(self):
         # The game only routes wheel input to the pet list while the pointer is over it.
-        pet_list_center = self.position(self.center('pet_list'))
+        pet_list_center = self.position(self.center('pet_row_1'))
         pyinput.moveTo(*pet_list_center, _pause=False)
         actual = tuple(pyinput.position())
         if max(abs(actual[i] - pet_list_center[i]) for i in range(2)) > 5:
@@ -357,39 +441,19 @@ class Game:
         pyinput.scroll(-10)
         time.sleep(self.pet_scroll_down_delay)
 
-    def switch_to_page(self, target_page, delay):
-        from pet_initializer import read_page_number
-
-        for attempt in range(4):
-            if getattr(self, 'debug', False):
-                logging.getLogger('select_pets').info(
-                    'pet page capture starting target=%s attempt=%s', target_page, attempt + 1,
-                )
-            image = calibration.capture_visible_client(self.hwnd)
-            if image.size != self.size:
-                raise RuntimeError('游戏客户区分辨率改变，请停止操作并重新运行。')
-            if getattr(self, 'debug', False):
-                logging.getLogger('select_pets').info('pet page capture complete size=%s', image.size)
-            page = read_page_number(image, self.regions['pet_page_number'], self.ocr_engine)
-            if getattr(self, 'debug', False):
-                logging.getLogger('select_pets').info(
-                    'pet page check target=%s current=%s attempt=%s', target_page, page, attempt + 1,
-                )
-            if page == target_page:
-                return
-            if attempt == 3:
-                break
-            arrow = 'pet_page_left_arrow' if page > target_page else 'pet_page_arrow'
-            point = self.center(arrow)
-            direction = -1 if page > target_page else 1
-            for _ in range(abs(target_page - page)):
-                self.click(point, page_turn_interval=delay)
-                if delay:
-                    time.sleep(delay)
-                page += direction
-                if page == target_page:
-                    break
-        raise RuntimeError(f'无法切换到初始化记录中的 {target_page} 号栏。')
+    def switch_to_page(self, target_page, delay, current_page=None):
+        if current_page is None:
+            raise ValueError('切换宠物栏必须提供槽位操作时识别到的当前栏号。')
+        if current_page == target_page:
+            return
+        arrow = 'pet_page_left_arrow' if current_page > target_page else 'pet_page_arrow'
+        point = self.center(arrow)
+        direction = -1 if current_page > target_page else 1
+        for _ in range(abs(target_page - current_page)):
+            self.click(point, page_turn_interval=delay)
+            if delay:
+                time.sleep(delay)
+            current_page += direction
 
     def slot_portrait(self, region):
         self.ensure_ready()
@@ -450,10 +514,19 @@ def select_initialized_team(game, records, progress, chosen_names, delay, select
         slot_region = f'slot_{slot}'
         if getattr(game, 'debug', False):
             logging.getLogger('select_pets').info(
-                'selection slot=%s name=%s target_page=%s viewport=%s recorded_point=(%s,%s)',
-                slot, name, record['page'], record.get('viewport', 'top'), record['x'], record['y'],
+                'selection slot=%s name=%s target_page=%s row=%s column=%s',
+                slot, name, record['page'], record['row'], record['column'],
             )
         game.click(game.center(slot_region))
+        # The page number is only needed to navigate after entering slot
+        # replacement mode; do not OCR it during the initialization scan.
+        from pet_initializer import read_page_number
+        image = calibration.capture_visible_client(game.hwnd)
+        if image.size != game.size:
+            raise RuntimeError('游戏客户区分辨率改变，请停止操作并重新运行。')
+        current_page = read_page_number(image, game.regions['pet_page_number'], game.ocr_engine)
+        if getattr(game, 'debug', False):
+            logging.getLogger('select_pets').info('slot selection current page=%s', current_page)
         if getattr(game, 'debug', False):
             logging.getLogger('select_pets').info('selection slot=%s slot click sent', slot)
         if selection_delay:
@@ -462,7 +535,7 @@ def select_initialized_team(game, records, progress, chosen_names, delay, select
                     'selection slot=%s waiting %.3fs for pet hut to open', slot, selection_delay,
                 )
             time.sleep(selection_delay)
-        game.switch_to_page(record['page'], delay)
+        game.switch_to_page(record['page'], delay, current_page=current_page)
         if getattr(game, 'debug', False):
             logging.getLogger('select_pets').info(
                 'selection slot=%s target page reached; waiting %.3fs before pet click',
@@ -472,9 +545,20 @@ def select_initialized_team(game, records, progress, chosen_names, delay, select
             time.sleep(selection_delay)
         if record.get('viewport') == 'bottom':
             game.scroll_down()
-        point = (record['x'], record['y'])
-        if coordinate_size is not None:
-            point = calibration.scale_point(point, coordinate_size, game.size)
+        viewport = record.get('viewport', 'top')
+        row, column = record.get('row'), record.get('column')
+        if row is None or column is None:
+            # Legacy schema-1 indices stored absolute client coordinates.
+            point = (record['x'], record['y'])
+            if coordinate_size is not None:
+                point = calibration.scale_point(point, coordinate_size, game.size)
+        else:
+            region = f'pet_row_{row}'
+            left, top, right, bottom = game.regions[region]
+            if not (1 <= row <= 6 and 1 <= column <= COLUMNS):
+                raise ValueError(f'宠物位置无效：{record}')
+            point = (left + (2 * column - 1) * (right - left) // (2 * COLUMNS),
+                     (top + bottom) // 2)
         try:
             previous = game.slot_portrait(slot_region)
             if getattr(game, 'debug', False):
@@ -570,7 +654,7 @@ def main():
     calibration.enable_dpi_awareness()
     import pet_initializer
 
-    parser = argparse.ArgumentParser(description='按标定坐标选宠并循环挑战，直到任务进度达标。')
+    parser = argparse.ArgumentParser(description='按宠物网格位置选宠并循环挑战，直到任务进度达标。')
     parser.add_argument('--regions', type=Path, default=calibration.CONFIG_PATH)
     parser.add_argument('--progress', type=Path, default=PROGRESS_PATH)
     parser.add_argument('--target', action='append', default=[], help='保留的任务筛选选项。')

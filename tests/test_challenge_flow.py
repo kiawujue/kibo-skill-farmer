@@ -10,8 +10,8 @@ from select_pets import Game
 class ChallengeFlowTests(unittest.TestCase):
     def setUp(self):
         self.records = [
-            {'name': '甲甲甲', 'page': 1, 'viewport': 'top', 'x': 10, 'y': 20},
-            {'name': '乙乙乙', 'page': 2, 'viewport': 'bottom', 'x': 30, 'y': 40},
+            {'name': '甲甲甲', 'page': 1, 'viewport': 'top', 'row': 1, 'column': 1},
+            {'name': '乙乙乙', 'page': 2, 'viewport': 'bottom', 'row': 1, 'column': 1},
         ]
         self.game = Mock()
         self.game.progress_path = 'progress.json'
@@ -22,7 +22,8 @@ class ChallengeFlowTests(unittest.TestCase):
         game = Mock()
         game.center.side_effect = lambda region: region
         game.size = (1280, 720)
-        records = [{'name': '甲甲甲', 'page': 4, 'x': 10, 'y': 20, 'viewport': 'top'}]
+        game.regions = {'pet_list': (100, 100, 600, 500)}
+        records = [{'name': '甲甲甲', 'page': 4, 'row': 3, 'column': 5, 'viewport': 'top'}]
 
         select_initialized_team(game, records, {'甲甲甲': 0}, ['甲甲甲'], 0.25, 0.4, (1920, 1080))
 
@@ -30,7 +31,7 @@ class ChallengeFlowTests(unittest.TestCase):
         self.assertEqual(sleep.call_args_list, [call(0.4), call(0.4)])
         game.assert_has_calls([
             call.slot_portrait('slot_1'),
-            call.click((7, 13)),
+            call.click((550, 350)),
             call.wait_for_slot_change('slot_1', game.slot_portrait.return_value),
             call.click_challenge_button('start_challenge', '开始挑战'),
         ])
@@ -40,16 +41,17 @@ class ChallengeFlowTests(unittest.TestCase):
         )
         self.assertLess(
             game.mock_calls.index(call.switch_to_page(4, 0.25)),
-            game.mock_calls.index(call.click((7, 13))),
+            game.mock_calls.index(call.click((550, 350))),
         )
 
     def test_unconfirmed_pet_click_does_not_advance_to_next_slot(self):
         game = Mock()
         game.center.side_effect = lambda region: region
+        game.regions = {'pet_list': (0, 0, 500, 400)}
         game.wait_for_slot_change.side_effect = RuntimeError('点击后未检测到槽位头像变化。')
         with self.assertRaisesRegex(RuntimeError, '1 号槽选择「甲甲甲」失败'):
             select_initialized_team(game, self.records, {}, ['甲甲甲', '乙乙乙'], 0.25, 0)
-        self.assertEqual(game.click.call_args_list, [call('slot_1'), call((10, 20))])
+        self.assertEqual(game.click.call_args_list, [call('slot_1'), call((50, 50))])
         game.click_challenge_button.assert_not_called()
 
     @patch('select_pets.time.sleep')

@@ -2090,3 +2090,103 @@
 2026-12-10 18:41:52,072 INFO OCR region=challenge_dismiss text='点击任意处关闭'
 2026-12-10 18:41:52,354 INFO OCR region=challenge_dismiss text=''
 2026-12-10 18:41:52,628 INFO OCR region=challenge_dismiss text=''
+2026-12-11 17:18:11,452 INFO 挑战脚本启动，参数={'regions': WindowsPath('D:/ai项目/自动刷奇波特技/ocr_debug/regions.json'), 'progress': WindowsPath('D:/ai项目/自动刷奇波特技/pet_progress.json'), 'target': ['目绒兔'], 'max_pages': 20, 'window_title': 'AzurPromilia', 'smart_match': False, 'debug': True, 'page_turn_interval': 0.2, 'entry_delay': 0.1, 'forward_duration': 0.9, 'selection_delay': 0.5, 'slot_switch_delay': 0.4, 'interface_load_delay': 0.3, 'esc_retry_interval': 0.5, 'pet_scroll_down_delay': 0.5, 'shift_tap_interval': 0.25, 'q_repeat_interval': 0.1, 'ocr_poll_interval': 0.25, 'ocr_wait_timeout': 15.0, 'window_activation_delay': 0.25, 'esc_retry_count': 5}
+2026-12-11 18:06:18,466 INFO 挑战脚本启动，参数={'regions': WindowsPath('D:/ai项目/自动刷奇波特技/ocr_debug/regions.json'), 'progress': WindowsPath('D:/ai项目/自动刷奇波特技/pet_progress.json'), 'target': ['乌尔', '乐乐蛙', '伶牙狼', '加多利', '咩仔', '哈加', '导电螳', '小夜蝠', '小浮蝶', '小芽狐', '幽幽稻草人', '库库', '库库尔克', '影蝠', '星云伊欧', '星云依欧', '松野鹿', '椒鸡', '水灵仔', '波河狸', '滚地', '火岩灵', '火灵仔', '火灵偶', '炎灼角羊', '烈豹', '焰哞哞', '焰灵偶', '焰翎龙', '爆爆鲨', '瞬啪丁', '秋日守望者', '笑般若', '绒心布里尼', '绒翼鼠', '耶罗达', '蒜绒', '覆甲犰', '辣鸡', '铁球蜥', '霆羽兽', '霜刀狼', '风灵仔', '飞鳐', '驮驮龙', '猪古力', '目绒兔'], 'max_pages': 20, 'window_title': 'AzurPromilia', 'smart_match': False, 'debug': True, 'page_turn_interval': 0.2, 'entry_delay': 0.1, 'forward_duration': 0.9, 'selection_delay': 0.5, 'slot_switch_delay': 0.4, 'interface_load_delay': 0.3, 'esc_retry_interval': 0.5, 'pet_scroll_down_delay': 0.5, 'shift_tap_interval': 0.25, 'q_repeat_interval': 0.1, 'ocr_poll_interval': 0.25, 'ocr_wait_timeout': 15.0, 'window_activation_delay': 0.25, 'esc_retry_count': 5}
+2026-12-11 18:06:24,041 INFO use model: C:\Users\Rin\AppData\Roaming\cnocr\2.3\ppocr\ch_PP-OCRv5\ch_PP-OCRv5_rec_infer.onnx
+2026-12-11 18:06:24,606 INFO use rec model: name=ch_PP-OCRv5, backend=onnx, lang_type=ch, fp=C:\Users\Rin\AppData\Roaming\cnocr\2.3\ppocr\ch_PP-OCRv5\ch_PP-OCRv5_rec_infer.onnx
+2026-12-11 18:06:25,263 INFO OCR region=start_challenge text='开始挑战'
+2026-12-11 18:06:25,265 INFO selection slot=1 name=乌尔 target_page=1 row=5 column=4
+2026-12-11 18:06:25,363 INFO slot selection current page=2
+2026-12-11 18:06:25,364 INFO selection slot=1 slot click sent
+2026-12-11 18:06:25,364 INFO selection slot=1 waiting 0.500s for pet hut to open
+2026-12-11 18:06:26,270 INFO selection slot=1 target page reached; waiting 0.500s before pet click
+2026-12-11 18:06:27,331 INFO selection slot=1 clicking pet client=(777, 929) coordinate_size=(2560, 1440) game_size=(2560, 1440)
+2026-12-11 18:06:27,399 INFO slot confirmation region=slot_1 difference=0.00 threshold=12
+2026-12-11 18:06:27,707 INFO slot confirmation region=slot_1 difference=64.19 threshold=12
+2026-12-11 18:06:27,707 INFO selection slot=2 name=乐乐蛙 target_page=6 row=6 column=4
+2026-12-11 18:06:27,781 INFO slot selection current page=1
+2026-12-11 18:06:27,781 INFO selection slot=2 slot click sent
+2026-12-11 18:06:27,782 INFO selection slot=2 waiting 0.500s for pet hut to open
+2026-12-11 18:06:30,296 INFO selection slot=2 target page reached; waiting 0.500s before pet click
+2026-12-11 18:06:31,363 INFO selection slot=2 clicking pet client=(774, 1123) coordinate_size=(2560, 1440) game_size=(2560, 1440)
+2026-12-11 18:06:31,427 INFO slot confirmation region=slot_2 difference=0.00 threshold=12
+2026-12-11 18:06:31,738 INFO slot confirmation region=slot_2 difference=0.00 threshold=12
+2026-12-11 18:06:32,052 INFO slot confirmation region=slot_2 difference=0.00 threshold=12
+2026-12-11 18:06:32,365 INFO slot confirmation region=slot_2 difference=0.00 threshold=12
+2026-12-11 18:06:32,678 INFO slot confirmation region=slot_2 difference=0.00 threshold=12
+2026-12-11 18:06:32,990 INFO slot confirmation region=slot_2 difference=0.00 threshold=12
+2026-12-11 18:06:33,308 INFO slot confirmation region=slot_2 difference=0.00 threshold=12
+2026-12-11 18:06:33,623 INFO slot confirmation region=slot_2 difference=0.00 threshold=12
+2026-12-11 18:06:33,934 INFO slot confirmation region=slot_2 difference=0.00 threshold=12
+2026-12-11 18:06:34,248 INFO slot confirmation region=slot_2 difference=0.00 threshold=12
+2026-12-11 18:06:34,560 INFO slot confirmation region=slot_2 difference=0.00 threshold=12
+2026-12-11 18:06:34,873 INFO slot confirmation region=slot_2 difference=0.00 threshold=12
+2026-12-11 18:06:35,186 INFO slot confirmation region=slot_2 difference=0.00 threshold=12
+2026-12-11 18:06:35,499 INFO slot confirmation region=slot_2 difference=0.00 threshold=12
+2026-12-11 18:06:35,815 INFO slot confirmation region=slot_2 difference=0.00 threshold=12
+2026-12-11 18:07:26,118 INFO 挑战脚本启动，参数={'regions': WindowsPath('D:/ai项目/自动刷奇波特技/ocr_debug/regions.json'), 'progress': WindowsPath('D:/ai项目/自动刷奇波特技/pet_progress.json'), 'target': ['乌尔', '乐乐蛙', '伶牙狼', '加多利', '咩仔', '哈加', '导电螳', '小夜蝠', '小浮蝶', '小芽狐', '幽幽稻草人', '库库', '库库尔克', '影蝠', '星云伊欧', '星云依欧', '松野鹿', '椒鸡', '水灵仔', '波河狸', '滚地', '火岩灵', '火灵仔', '火灵偶', '炎灼角羊', '烈豹', '焰哞哞', '焰灵偶', '焰翎龙', '爆爆鲨', '瞬啪丁', '秋日守望者', '笑般若', '绒心布里尼', '绒翼鼠', '耶罗达', '蒜绒', '覆甲犰', '辣鸡', '铁球蜥', '霆羽兽', '霜刀狼', '风灵仔', '飞鳐', '驮驮龙', '猪古力', '目绒兔'], 'max_pages': 20, 'window_title': 'AzurPromilia', 'smart_match': False, 'debug': True, 'page_turn_interval': 0.4, 'entry_delay': 0.2, 'forward_duration': 0.9, 'selection_delay': 0.75, 'slot_switch_delay': 0.4, 'interface_load_delay': 0.3, 'esc_retry_interval': 0.5, 'pet_scroll_down_delay': 0.75, 'shift_tap_interval': 0.25, 'q_repeat_interval': 0.1, 'ocr_poll_interval': 0.25, 'ocr_wait_timeout': 15.0, 'window_activation_delay': 0.25, 'esc_retry_count': 5}
+2026-12-11 18:07:30,123 INFO use model: C:\Users\Rin\AppData\Roaming\cnocr\2.3\ppocr\ch_PP-OCRv5\ch_PP-OCRv5_rec_infer.onnx
+2026-12-11 18:07:30,428 INFO use rec model: name=ch_PP-OCRv5, backend=onnx, lang_type=ch, fp=C:\Users\Rin\AppData\Roaming\cnocr\2.3\ppocr\ch_PP-OCRv5\ch_PP-OCRv5_rec_infer.onnx
+2026-12-11 18:07:31,107 INFO OCR region=start_challenge text='开始挑战'
+2026-12-11 18:07:31,109 INFO selection slot=1 name=乌尔 target_page=1 row=5 column=4
+2026-12-11 18:07:31,191 INFO slot selection current page=1
+2026-12-11 18:07:31,191 INFO selection slot=1 slot click sent
+2026-12-11 18:07:31,191 INFO selection slot=1 waiting 0.750s for pet hut to open
+2026-12-11 18:07:31,942 INFO selection slot=1 target page reached; waiting 0.750s before pet click
+2026-12-11 18:07:33,507 INFO selection slot=1 clicking pet client=(777, 929) coordinate_size=(2560, 1440) game_size=(2560, 1440)
+2026-12-11 18:07:33,575 INFO slot confirmation region=slot_1 difference=0.00 threshold=12
+2026-12-11 18:07:33,889 INFO slot confirmation region=slot_1 difference=86.63 threshold=12
+2026-12-11 18:07:33,889 INFO selection slot=2 name=乐乐蛙 target_page=6 row=6 column=4
+2026-12-11 18:07:33,965 INFO slot selection current page=1
+2026-12-11 18:07:33,965 INFO selection slot=2 slot click sent
+2026-12-11 18:07:33,965 INFO selection slot=2 waiting 0.750s for pet hut to open
+2026-12-11 18:07:38,727 INFO selection slot=2 target page reached; waiting 0.750s before pet click
+2026-12-11 18:07:40,299 INFO selection slot=2 clicking pet client=(774, 1123) coordinate_size=(2560, 1440) game_size=(2560, 1440)
+2026-12-11 18:07:40,367 INFO slot confirmation region=slot_2 difference=0.00 threshold=12
+2026-12-11 18:07:40,682 INFO slot confirmation region=slot_2 difference=76.47 threshold=12
+2026-12-11 18:07:40,682 INFO selection slot=3 name=伶牙狼 target_page=8 row=3 column=5
+2026-12-11 18:07:40,759 INFO slot selection current page=6
+2026-12-11 18:07:40,759 INFO selection slot=3 slot click sent
+2026-12-11 18:07:40,759 INFO selection slot=3 waiting 0.750s for pet hut to open
+2026-12-11 18:07:43,114 INFO selection slot=3 target page reached; waiting 0.750s before pet click
+2026-12-11 18:07:43,925 INFO selection slot=3 clicking pet client=(966, 859) coordinate_size=(2560, 1440) game_size=(2560, 1440)
+2026-12-11 18:07:43,992 INFO slot confirmation region=slot_3 difference=0.00 threshold=12
+2026-12-11 18:07:44,305 INFO slot confirmation region=slot_3 difference=91.48 threshold=12
+2026-12-11 18:07:44,386 INFO OCR region=start_challenge text='开始挑战'
+2026-12-11 18:07:44,732 INFO OCR region=start_challenge text='开始跳战'
+2026-12-11 18:07:45,085 INFO OCR region=start_challenge text='开始跳战'
+2026-12-11 18:07:45,182 INFO OCR region=challenge_dismiss text='每周只会在新芽山'
+2026-12-11 18:07:45,518 INFO OCR region=challenge_dismiss text='每周只会在新芽山'
+2026-12-11 18:07:45,851 INFO OCR region=challenge_dismiss text='每周只会在新芽山'
+2026-12-11 18:07:46,195 INFO OCR region=challenge_dismiss text='每周只会在新芽山'
+2026-12-11 18:07:46,535 INFO OCR region=challenge_dismiss text='每周只会在新芽山'
+2026-12-11 18:07:46,885 INFO OCR region=challenge_dismiss text='每周只会在新芽山'
+2026-12-11 18:07:47,243 INFO OCR region=challenge_dismiss text='每周只会在新芽山'
+2026-12-11 18:07:47,574 INFO OCR region=challenge_dismiss text='每周只会在新芽山'
+2026-12-11 18:07:47,910 INFO OCR region=challenge_dismiss text='每周只会在新芽山'
+2026-12-11 18:07:48,255 INFO OCR region=challenge_dismiss text='每周只会在新芽山'
+2026-12-11 18:07:48,596 INFO OCR region=challenge_dismiss text='每周只会在新芽山'
+2026-12-11 18:07:48,934 INFO OCR region=challenge_dismiss text='每周只会在新芽山'
+2026-12-11 18:07:49,273 INFO OCR region=challenge_dismiss text='每周只会在新芽山'
+2026-12-11 18:07:49,618 INFO OCR region=challenge_dismiss text='每周只会在新芽山'
+2026-12-11 18:07:49,945 INFO OCR region=challenge_dismiss text='每周只会在新芽山'
+2026-12-11 18:07:50,272 INFO OCR region=challenge_dismiss text='每周只会在新芽山'
+2026-12-11 18:07:50,604 INFO OCR region=challenge_dismiss text='每周只会在新芽山'
+2026-12-11 18:07:50,942 INFO OCR region=challenge_dismiss text='每周只会在新芽山'
+2026-12-11 18:07:51,290 INFO OCR region=challenge_dismiss text='每周只会在新芽山'
+2026-12-11 18:07:51,639 INFO OCR region=challenge_dismiss text='点击任意处关闭'
+2026-12-11 18:07:51,986 INFO OCR region=challenge_dismiss text=''
+2026-12-11 18:07:52,317 INFO OCR region=challenge_dismiss text=''
+2026-12-11 18:07:55,013 INFO OCR region=challenge_retry text='重新挑战本间'
+2026-12-11 18:07:55,014 INFO escape menu check attempt=1/5 text='重新挑战本间'
+2026-12-11 18:07:55,405 INFO OCR region=challenge_retry text='重新挑战本间'
+2026-12-11 18:07:55,757 INFO OCR region=challenge_retry text='重新排战本间'
+2026-12-11 18:07:56,110 INFO OCR region=challenge_retry text=''
+2026-12-11 18:07:56,203 INFO OCR region=challenge_dismiss text='实，可以尝试在家'
+2026-12-11 18:07:56,538 INFO OCR region=challenge_dismiss text='实，可以尝试在家'
+2026-12-11 18:07:56,872 INFO OCR region=challenge_dismiss text='实，可以尝试在家'
+2026-12-11 18:07:57,206 INFO OCR region=challenge_dismiss text='实，可以尝试在家'
+2026-12-11 18:07:57,544 INFO OCR region=challenge_dismiss text=''
+2026-12-11 18:07:57,876 INFO OCR region=challenge_dismiss text='点击任意处关闭'
+2026-12-11 18:07:58,216 INFO OCR region=challenge_dismiss text=''
+2026-12-11 18:07:58,547 INFO OCR region=challenge_dismiss text=''

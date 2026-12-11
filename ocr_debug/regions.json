@@ -19,22 +19,10 @@
       "height": 44
     },
     "pet_page_number": {
-      "left": 378,
-      "top": 193,
-      "width": 128,
-      "height": 44
-    },
-    "pet_list": {
-      "left": 76,
-      "top": 247,
-      "width": 721,
-      "height": 580
-    },
-    "pet_list_bottom_rows": {
-      "left": 68,
-      "top": 594,
-      "width": 727,
-      "height": 292
+      "left": 384,
+      "top": 200,
+      "width": 116,
+      "height": 32
     },
     "slot_1": {
       "left": 1247,
@@ -83,6 +71,42 @@
       "top": 628,
       "width": 302,
       "height": 69
+    },
+    "pet_row_1": {
+      "left": 87,
+      "top": 344,
+      "width": 700,
+      "height": 19
+    },
+    "pet_row_2": {
+      "left": 91,
+      "top": 491,
+      "width": 705,
+      "height": 18
+    },
+    "pet_row_3": {
+      "left": 85,
+      "top": 635,
+      "width": 711,
+      "height": 18
+    },
+    "pet_row_4": {
+      "left": 83,
+      "top": 782,
+      "width": 711,
+      "height": 18
+    },
+    "pet_row_5": {
+      "left": 83,
+      "top": 689,
+      "width": 714,
+      "height": 16
+    },
+    "pet_row_6": {
+      "left": 82,
+      "top": 833,
+      "width": 712,
+      "height": 19
     }
   },
   "ocr": {},

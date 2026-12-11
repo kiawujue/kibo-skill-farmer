@@ -1,2 +1,5 @@
-pip install -r requirements.txt
-cmd
+pip install onnxruntime-gpu
+pip install Pillow
+pip install cnocr[ort-gpu]
+pip install cnstd[ort-gpu]
+pause

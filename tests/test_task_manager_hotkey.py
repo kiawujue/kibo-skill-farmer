@@ -1,4 +1,5 @@
 import unittest
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -6,6 +7,23 @@ import task_manager
 
 
 class TaskManagerHotkeyTests(unittest.TestCase):
+    def test_task_position_text_shows_unset_when_location_missing(self):
+        self.assertIsNone(task_manager._record_location(None))
+        self.assertEqual(task_manager._location_text(None), '未设定')
+        self.assertEqual(task_manager._location_text((2, 5, 3)), '2号5行3列')
+
+    def test_settings_keep_all_existing_groups_and_initialization_delays(self):
+        manager = object.__new__(task_manager.TaskManager)
+        with patch.object(task_manager.calibration, 'ROOT', Path('.')):
+            with patch('pathlib.Path.exists', return_value=False):
+                settings = manager.load_settings()
+
+        for key in (
+            'window_activation_delay', 'init_page_turn_interval', 'recognition_delay',
+            'page_turn_interval', 'selection_delay', 'entry_delay', 'stop_hotkey',
+        ):
+            self.assertIn(key, settings)
+
     def test_parses_default_hotkey(self):
         self.assertEqual(
             task_manager._parse_hotkey('Ctrl+Alt+F12'),
@@ -43,13 +61,9 @@ class TaskManagerHotkeyTests(unittest.TestCase):
         manager.selected_window = lambda: (123, 'Test game')
         manager.settings = {
             'debug': False,
-            'page_switch_delay': 1,
             'init_page_turn_interval': 1,
-            'scroll_delay': 1,
             'window_activation_delay': 1,
-            'activation_retry_interval': 1,
-            'activation_timeout': 1,
-            'initial_delay': 1,
+            'recognition_delay': 1,
         }
         manager.progress = {'旧奇波': 50}
         manager.loaded_ok = True
@@ -76,13 +90,9 @@ class TaskManagerHotkeyTests(unittest.TestCase):
         manager.selected_window = lambda: (123, 'Test game')
         manager.settings = {
             'debug': False,
-            'page_switch_delay': 1,
             'init_page_turn_interval': 1,
-            'scroll_delay': 1,
             'window_activation_delay': 1,
-            'activation_retry_interval': 1,
-            'activation_timeout': 1,
-            'initial_delay': 1,
+            'recognition_delay': 1,
         }
         manager.progress = {'旧奇波': 50}
         manager.loaded_ok = True

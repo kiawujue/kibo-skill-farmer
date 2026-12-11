@@ -1,8 +1,9 @@
+device: gpu
+pet_name_confidence: 0.35
 cnocr:
-  rec_model_name: multi_PP-OCRv6_small
+  rec_model_name: ch_PP-OCRv5
   det_model_name: naive_det
   rec_model_backend: onnx
-  context: gpu
   det_model_backend: onnx
   cand_alphabet: null
   rec_model_fp: null
