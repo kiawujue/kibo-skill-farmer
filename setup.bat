@@ -1,3 +1,4 @@
+pip install requests
 pip install onnxruntime-gpu
 pip install Pillow
 pip install cnocr[ort-gpu]
